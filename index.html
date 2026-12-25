@@ -689,7 +689,7 @@
           </ul>
           <div class="card-actions">
             <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('library'), 'Continue with your Google account.')">Preview Screens</button>
-            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library.html'; }, 'Continue with your Google account.')">Open Live Demo</button>
+            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Continue with your Google account.')">Open Live Demo</button>
           </div>
         </article>
 
@@ -1189,7 +1189,7 @@
     const APP_PREVIEWS = {
       library: {
         title: "Library Management App",
-        demoUrl: "library.html",
+        demoUrl: "library",
         slides: [
           {
             caption: "Dashboard — Seat Occupancy & Monthly Revenue",
