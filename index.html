@@ -1,51 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "KINACHI TECH",
-  "url": "https://kinachitech.in",
-  "logo": "https://kinachitech.in/kinachitech-icon.svg",
-  "founder": {
-    "@type": "Person",
-    "name": "Aniket Kumar"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Daltonganj",
-    "addressCountry": "IN"
-  },
-  "sameAs": [
-    "https://github.com/aniketkkkr-art/kinachitech",
-    "https://www.linkedin.com/in/kinachi-tech-351534456"
-  ]
-}
-</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KinachiTech — Custom Management Apps &amp; Business Software</title>
-  <meta name="description" content="KinachiTech, founded by Aniket Kumar, builds reliable custom management web apps for libraries, dance academies, gyms, and local businesses starting at ₹6,999 one-time with optional yearly maintenance." />
+  <meta name="description" content="KinachiTech, founded by Aniket Kumar, builds reliable custom management web apps for libraries, dance academies, gyms, and local businesses starting at ₹6,999 one-time with 100% Google Drive data ownership." />
   <meta name="author" content="Aniket Kumar" />
   <meta name="robots" content="index, follow" />
-<link rel="icon" type="image/svg+xml" href="kinachitech-icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="kinachitech-icon.svg" />
+
   <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- SEO Structured Data -->
+  <!-- Unified SEO Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "KinachiTech",
-    "alternateName": "KINACHI TECH",
+    "name": "KINACHI TECH",
+    "alternateName": "KinachiTech",
     "url": "https://kinachitech.in",
+    "logo": "https://kinachitech.in/kinachitech-icon.svg",
     "email": "kinachitech@gmail.com",
     "telephone": "+91-9189363717",
-    "sameAs": [
-      "https://www.instagram.com/kinachitech"
-    ],
     "founder": {
       "@type": "Person",
       "name": "Aniket Kumar",
@@ -59,6 +36,11 @@
       "postalCode": "822101",
       "addressCountry": "IN"
     },
+    "sameAs": [
+      "https://github.com/aniketkkkr-art/kinachitech",
+      "https://www.linkedin.com/in/kinachi-tech-351534456",
+      "https://www.instagram.com/kinachitech"
+    ],
     "description": "Custom management web applications for libraries, dance academies, gyms, and local businesses built on Google Sheets and Google Drive."
   }
   </script>
@@ -220,7 +202,7 @@
       color: var(--navy);
       margin-bottom: 18px;
     }
-    .hero p { font-size: 1.06rem; color: var(--navy-muted); max-width: 590px; margin: 0 auto 30px; }
+    .hero p { font-size: 1.06rem; color: var(--navy-muted); max-width: 600px; margin: 0 auto 30px; }
     .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
     .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 0.85rem; color: var(--navy-muted); font-weight: 500; }
     .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
@@ -229,7 +211,7 @@
     /* ===== SECTIONS ===== */
     section.section { padding: 80px 0; }
     section.section-soft { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { max-width: 620px; margin: 0 auto 48px; text-align: center; }
+    .section-header { max-width: 640px; margin: 0 auto 48px; text-align: center; }
     .section-label { display: block; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 10px; }
     .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; color: var(--navy); margin-bottom: 12px; }
     .section-header p { font-size: 0.96rem; color: var(--navy-muted); }
@@ -299,6 +281,42 @@
       color: var(--navy-muted);
     }
     .maintenance-item strong { display: block; color: var(--navy); font-size: 0.88rem; margin-bottom: 3px; }
+
+    /* ===== FAQ ACCORDION ===== */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.18s ease;
+    }
+    .faq-item:hover { border-color: #cbd5e1; }
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--blue);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item[open] summary { border-bottom: 1px solid var(--border); background: #f8fbff; }
+    .faq-answer { padding: 16px 20px 18px; font-size: 0.9rem; color: var(--navy-muted); line-height: 1.65; }
 
     /* ===== CONTACT & ROUND SOCIAL ICONS ===== */
     .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
@@ -391,7 +409,6 @@
     }
     .preview-backdrop.open { display: flex; }
 
-    /* Google Sign-In Popup Modal */
     .auth-modal-card {
       background: var(--white);
       border-radius: 18px;
@@ -432,14 +449,7 @@
     #googleBtnModalWrap { display: flex; justify-content: center; min-height: 44px; }
     .auth-hint { font-size: 0.76rem; color: var(--navy-muted); margin-top: 14px; }
 
-    .preview-dialog {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      max-width: 340px;
-      width: 100%;
-    }
+    .preview-dialog { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; width: 100%; }
     .preview-topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; color: var(--white); padding: 0 4px; }
     .preview-topbar-title { font-size: 0.94rem; font-weight: 600; }
     .preview-close {
@@ -455,47 +465,18 @@
       place-items: center;
       line-height: 1;
     }
-
-    .phone-frame {
-      width: 312px;
-      max-width: 100%;
-      background: #0f172a;
-      border-radius: 36px;
-      padding: 11px;
-      border: 2px solid #334155;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-    }
+    .phone-frame { width: 312px; max-width: 100%; background: #0f172a; border-radius: 36px; padding: 11px; border: 2px solid #334155; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); }
     .phone-notch { width: 92px; height: 15px; background: #0f172a; border-radius: 0 0 11px 11px; margin: 0 auto 6px; }
-    .phone-screen {
-      background: #f4f6f8;
-      border-radius: 24px;
-      overflow-y: auto;
-      height: 495px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      font-family: 'Inter', sans-serif;
-    }
+    .phone-screen { background: #f4f6f8; border-radius: 24px; overflow-y: auto; height: 495px; position: relative; display: flex; flex-direction: column; font-family: 'Inter', sans-serif; }
     .phone-screen::-webkit-scrollbar { width: 3px; }
     .phone-screen::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-
     .phone-caption { font-size: 0.83rem; color: #e2e8f0; text-align: center; font-weight: 500; }
     .preview-controls { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .nav-slide-btn {
-      padding: 8px 16px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .nav-slide-btn { padding: 8px 16px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.14); color: var(--white); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .nav-slide-btn.next-btn { background: var(--blue); border-color: var(--blue); }
     .slide-counter { font-size: 0.82rem; color: #cbd5e1; font-weight: 600; }
 
-    /* ===== BUILT-IN LIBRARY MOCKUP STYLES ===== */
+    /* ===== BUILT-IN LIBRARY & DANCE MOCKUP STYLES ===== */
     .lib-ui { background: #f4f6f8; min-height: 100%; color: #111827; padding-bottom: 14px; font-size: 11px; }
     .lib-hdr { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 12px 0; }
     .lib-hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -542,7 +523,6 @@
     .lib-m-title { font-size: 12.5px; font-weight: 800; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; margin-bottom: 8px; display: flex; justify-content: space-between; }
     .lib-inp { border: 1px solid #d1d5db; border-radius: 7px; padding: 7px 9px; font-size: 10px; background: #fff; width: 100%; margin-top: 3px; color: #374151; }
 
-    /* ===== BUILT-IN DANCE MOCKUP STYLES ===== */
     .dn-ui { background: #faf5f0; min-height: 100%; color: #3b1720; padding-bottom: 58px; font-size: 11px; position: relative; }
     .dn-login-bg { background: #4a121b; min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .dn-login-card { background: #fdfaf5; border-radius: 20px; padding: 20px 16px; width: 100%; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
@@ -561,21 +541,7 @@
     .dn-av { width: 32px; height: 32px; border-radius: 50%; background: #fdf2f4; border: 2px solid #d97706; color: #5a1824; display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
     .dn-tag-ok { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 99px; margin-top: 3px; }
     .dn-tag-due { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 99px; margin-top: 3px; }
-    .dn-bnav {
-      position: sticky;
-      bottom: 6px;
-      margin: 8px 10px 0;
-      background: #fff;
-      border-radius: 22px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(90,24,36,0.12);
-      font-size: 8px;
-      font-weight: 600;
-      color: #6b7280;
-    }
+    .dn-bnav { position: sticky; bottom: 6px; margin: 8px 10px 0; background: #fff; border-radius: 22px; padding: 5px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; box-shadow: 0 6px 20px rgba(90,24,36,0.12); font-size: 8px; font-weight: 600; color: #6b7280; }
     .dn-bnav div { padding: 5px 2px; border-radius: 16px; }
     .dn-bnav div.on { background: #5a1824; color: #fff; }
     .dn-gold { background: #c27803; color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 9px; font-weight: 700; text-align: center; }
@@ -635,6 +601,7 @@
         <a href="#why-us">Why Us</a>
         <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -659,6 +626,7 @@
       <a href="#why-us" onclick="toggleMenu()">Why Us</a>
       <a href="#process" onclick="toggleMenu()">Process</a>
       <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
       <a href="#contact" onclick="toggleMenu()">Contact</a>
     </div>
   </header>
@@ -666,13 +634,13 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="container hero-inner">
-      <div class="eyebrow">Custom Web Apps &amp; Business Portals</div>
-      <h1>Software Built for Modern Local Businesses</h1>
+      <div class="eyebrow">Custom Management Web Apps &amp; Business Portals</div>
+      <h1>Run Your Business Without Registers or Monthly Rent</h1>
       <p>
-        Fast, clean management web applications for libraries, dance academies, gyms, and growing businesses—running directly on your own Google Sheets and Google Drive.
+        Fast, mobile-first management apps for libraries, dance academies, gyms, and local businesses—running directly on your own Google Sheets and Google Drive so you always own 100% of your data.
       </p>
       <div class="hero-cta">
-        <a href="#products" class="btn btn-primary">View Products &amp; Previews</a>
+        <a href="#products" class="btn btn-primary">Explore Products &amp; Previews</a>
         <a href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20discuss%20a%20management%20app%20for%20my%20business." target="_blank" class="btn btn-outline">
           Chat on WhatsApp
         </a>
@@ -690,8 +658,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-label">Products</span>
-        <h2>Management Software Solutions</h2>
-        <p>Browse interactive mobile previews or test the live demos directly.</p>
+        <h2>Management Software Built for Daily Operations</h2>
+        <p>Preview mobile screens interactively or launch the live demos to test every feature firsthand.</p>
       </div>
 
       <div class="grid-2">
@@ -702,10 +670,10 @@
             <span class="screen-count">4 Mobile Screens</span>
           </div>
           <h3>Library Management App</h3>
-          <p>Seat occupancy, shift admissions, 30-day fee validity, revenue breakdown, and PIN-protected controls.</p>
+          <p>Track seat occupancy, shift admissions, 30-day fee validity, monthly revenue, and PIN-protected renewals in seconds.</p>
           <ul class="check-list">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Live seat occupancy &amp; vacant counter</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Automatic +30 days validity &amp; expiry tracking</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Live seat occupancy &amp; vacant seat counter</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Automatic +30 days validity &amp; expiry alerts</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>1-tap WhatsApp fee reminders</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>3-digit PIN protection for Renew &amp; Delete</li>
           </ul>
@@ -722,12 +690,12 @@
             <span class="screen-count">6 Mobile Screens</span>
           </div>
           <h3>Dance Class Management App</h3>
-          <p>Student profiles with photos, batch-wise attendance, expiring alerts, trial enquiries, and revenue tracking.</p>
+          <p>Manage student profiles with photos, batch-wise attendance, expiring fees, trial enquiries, and UPI/Cash collections.</p>
           <ul class="check-list">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Digital student profiles &amp; photo upload</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Digital student profiles with photo upload</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Batch-wise daily attendance history</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Trial &amp; enquiries with WhatsApp follow-up</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Monthly revenue &amp; UPI/Cash summary</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Trial &amp; enquiry follow-ups via WhatsApp</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Monthly revenue &amp; UPI/Cash breakdown</li>
           </ul>
           <div class="card-actions">
             <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('dance'), 'Continue with your Google account.')">Preview Screens</button>
@@ -735,14 +703,14 @@
           </div>
         </article>
 
-        <!-- 3. Gym (Coming Soon) -->
+        <!-- 3. Gym -->
         <article class="product-card">
           <div class="product-top">
             <span class="product-tag soon">Gym Management</span>
             <span class="screen-count">Coming Soon</span>
           </div>
           <h3>Gym Management App</h3>
-          <p>Membership plans, renewal alerts, attendance logs, trainer batches, and monthly fee collection tracking.</p>
+          <p>Built for fitness centers needing membership plans, renewal alerts, attendance logs, and monthly collection tracking.</p>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Active, expiring &amp; expired member filters</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>1-month, 3-month &amp; yearly package tracking</li>
@@ -761,7 +729,7 @@
             <span class="screen-count">Tailored Workflow</span>
           </div>
           <h3>Custom Business Software</h3>
-          <p>Need a dedicated portal for your coaching center, hostel, clinic, or local shop? We build around your workflow.</p>
+          <p>Need a dedicated portal for your coaching center, hostel, clinic, or local shop? We build around your exact workflow.</p>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Custom forms, tables &amp; revenue dashboards</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>100% Google Sheets &amp; Drive data ownership</li>
@@ -781,24 +749,24 @@
     <div class="container">
       <div class="section-header">
         <span class="section-label">Why KinachiTech</span>
-        <h2>Built for Ownership, Speed &amp; Clarity</h2>
-        <p>Practical software designed for real business operations—without unnecessary complexity.</p>
+        <h2>Built for Ownership, Security &amp; Speed</h2>
+        <p>Practical software designed for real business operations—with zero vendor lock-in.</p>
       </div>
       <div class="grid-3">
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <h3>100% Data Ownership</h3>
-          <p>Your records live directly in your own Google Sheets and Google Drive. Only you control access to your customer data.</p>
+          <h3>100% Data Ownership &amp; Backup</h3>
+          <p>Every record lives directly in your own Google Sheets and Google Drive. We never store, access, or sell your customer data.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h3>No Monthly Software Rent</h3>
-          <p>Pay once for your setup instead of heavy monthly SaaS fees. Optional yearly maintenance keeps everything updated.</p>
+          <h3>No Heavy Monthly Rent</h3>
+          <p>Pay once for your setup instead of recurring per-user SaaS charges. Optional yearly maintenance covers updates and priority support.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
           <h3>Mobile &amp; Desktop Ready</h3>
-          <p>Clean, responsive interfaces that work smoothly across Android, iPhone, tablets, and desktop browsers.</p>
+          <p>Fast, responsive web apps that work smoothly on Android, iPhone, tablets, and laptops—no heavy downloads required.</p>
         </div>
       </div>
     </div>
@@ -815,22 +783,21 @@
         <div class="step-card">
           <div class="step-num">STEP 01</div>
           <h3>Discuss Requirements</h3>
-          <p>Share your business type, fee structure, shifts, or custom workflow details over WhatsApp or the inquiry form.</p>
+          <p>Share your business type, fee plans, shifts, or custom workflow over WhatsApp or the inquiry form.</p>
         </div>
         <div class="step-card">
           <div class="step-num">STEP 02</div>
           <h3>Build &amp; Review Demo</h3>
-          <p>We configure your branded web app and share a working demo so you can test every screen before handover.</p>
+          <p>We configure your branded app and share a working demo so you can verify every screen before final handover.</p>
         </div>
         <div class="step-card">
           <div class="step-num">STEP 03</div>
           <h3>Live Handover</h3>
-          <p>The finalized app is deployed directly to your Google Sheet and Google Drive, giving you complete control.</p>
+          <p>Your finalized app is connected directly to your own Google Sheet and Google Drive, giving you full control from day one.</p>
         </div>
       </div>
     </div>
   </section>
-
   <!-- PRICING -->
   <section class="section section-soft" id="pricing">
     <div class="container">
@@ -863,8 +830,8 @@
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Responsive mobile &amp; desktop design</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Inquiry form linked to Google Sheet</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>WhatsApp chat &amp; basic SEO schema</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Netlify or custom domain setup</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>WhatsApp chat &amp; SEO schema</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Cloudflare Pages or custom domain setup</li>
           </ul>
           <a href="#contact" class="btn btn-outline" style="width:100%;">Request Quote</a>
         </div>
@@ -887,7 +854,7 @@
       <div class="maintenance-grid">
         <div class="maintenance-item">
           <strong>Hosting &amp; Domain</strong>
-          Free hosting included on Netlify subdomain. Optional custom domain (e.g. .in / .com) is billed directly by the registrar.
+          Standard web hosting is included. Optional custom domains (e.g. .in / .com) are registered and renewed directly with your registrar.
         </div>
         <div class="maintenance-item">
           <strong>Customization Charges</strong>
@@ -897,6 +864,61 @@
           <strong>Optional Yearly Maintenance</strong>
           Covers priority WhatsApp support, minor UI updates, bug fixes, and Google Sheet integration health checks.
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq" style="padding-top:0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:32px;">
+        <span class="section-label">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about data ownership, pricing, Play Store publishing, and setup.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Where is my student, member, or payment data stored?</summary>
+          <div class="faq-answer">
+            Directly in your own Google Sheets and Google Drive. KinachiTech does not lock your records inside a third-party database—you keep full ownership, exportability, and backup control at all times.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is there a mandatory monthly fee after setup?</summary>
+          <div class="faq-answer">
+            No. Starter Management Apps start at ₹6,999 one-time with no forced monthly rent. An optional annual maintenance plan is available if you want ongoing priority support, minor updates, and health checks.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use the app on Android, iPhone, and desktop?</summary>
+          <div class="faq-answer">
+            Yes. Every app is responsive and works in mobile and desktop browsers, and you can add it to your home screen for quick daily access.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can you publish the app on the Google Play Store?</summary>
+          <div class="faq-answer">
+            Yes, if you need a Play Store listing, it can be published under your developer account (Google Play charges a one-time $25 registration fee directly, with no recurring per-app publishing fee from Google).
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why does testing live demos or submitting an inquiry ask for Google Sign-In?</summary>
+          <div class="faq-answer">
+            Google Sign-In helps prevent automated spam inquiries and keeps demo access organized. You can also message us directly on WhatsApp at +91 91893 63717 for quick questions.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can we customize batches, fee cycles, or add new modules later?</summary>
+          <div class="faq-answer">
+            Yes. Shifts, fee amounts, branding, and custom workflows are tailored during setup, and additional features can be quoted transparently whenever your business grows.
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1020,6 +1042,7 @@
             <li><a href="#why-us">Why Us</a></li>
             <li><a href="#process">Process</a></li>
             <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
