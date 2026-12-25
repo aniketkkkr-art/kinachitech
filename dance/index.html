@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+   <!-- Block direct access without Google Sign-In -->
+  <script>
+    (function () {
+      try {
+        const user = localStorage.getItem('kinachi_user');
+        if (!user) {
+          window.location.replace('/');
+        }
+      } catch (e) {
+        window.location.replace('/');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>Dance Class Demo</title>
