@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>KINACHI DANCE MANAGEMENT DEMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE4;
+      --maroon: #6B1D2A;
+      --maroon-dark: #4A111B;
+      --maroon-soft: #F6E9EB;
+      --gold: #E39D2E;
+      --gold-dark: #C27E15;
+      --gold-soft: #FDF3E1;
+      --ink: #241619;
+      --muted: #766468;
+      --border: #EAE0D5;
+      --green: #0F766E;
+      --green-bg: #CCFBF1;
+      --red: #BE123C;
+      --red-bg: #FFE4E6;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(107, 29, 42, 0.08);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #FDF3E1 0%, var(--bg) 52%, #F6E9EB 120%);
+      background-attachment: fixed;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== PANDA LOGIN SCREEN ==================== */
+    #loginScreen {
+      position: fixed; inset: 0; z-index: 1000;
+      background: linear-gradient(155deg, #4A111B 0%, #6B1D2A 55%, #B8731B 130%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    #loginScreen.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+
+    .login-card {
+      width: 100%; max-width: 390px;
+      background: var(--bg);
+      border: 2px solid rgba(227, 157, 46, 0.35);
+      border-radius: 30px;
+      padding: 26px 24px 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+      text-align: center;
+      animation: popIn 0.5s var(--spring);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* CUTE SYMMETRICAL PANDA */
+    .panda-wrap {
+      width: 160px; height: 138px; margin: 0 auto 6px;
+      position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    #pandaSvg {
+      width: 150px; height: 134px; overflow: visible;
+      transform-origin: bottom center;
+      transition: transform 0.3s var(--spring);
+    }
+    .paw-l, .paw-r {
+      transition: transform 0.36s var(--spring);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .blush { opacity: 0; transition: opacity 0.3s ease; }
+    .eyes-open { opacity: 1; transition: opacity 0.2s ease; }
+
+    .panda-dance #pandaSvg { animation: pandaDance 0.52s ease-in-out infinite alternate; }
+    .panda-dance .paw-l { animation: pawWaveL 0.52s ease-in-out infinite alternate; }
+    .panda-dance .paw-r { animation: pawWaveR 0.52s ease-in-out infinite alternate; }
+    @keyframes pandaDance {
+      0% { transform: rotate(-5deg) translateY(0); }
+      50% { transform: rotate(0deg) translateY(-6px); }
+      100% { transform: rotate(5deg) translateY(0); }
+    }
+    @keyframes pawWaveL {
+      from { transform: translate(-4px, -4px) rotate(-14deg); }
+      to { transform: translate(-8px, -16px) rotate(-26deg); }
+    }
+    @keyframes pawWaveR {
+      from { transform: translate(4px, -4px) rotate(14deg); }
+      to { transform: translate(8px, -16px) rotate(26deg); }
+    }
+
+    .panda-hide .paw-l { transform: translate(19px, -38px) rotate(8deg); }
+    .panda-hide .paw-r { transform: translate(-19px, -38px) rotate(-8deg); }
+    .panda-hide .eyes-open { opacity: 0.2; }
+
+    .panda-peek .paw-l { transform: translate(19px, -38px) rotate(8deg); }
+    .panda-peek .paw-r { transform: translate(-6px, -14px) rotate(10deg); }
+    .panda-peek .blush { opacity: 0.95; }
+    .panda-peek .eyes-open { opacity: 1; }
+    .panda-peek #pandaSvg { transform: rotate(4deg); }
+
+    .panda-happy #pandaSvg { animation: happyJump 0.5s var(--spring); }
+    @keyframes happyJump {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-18px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .login-title { font-size: 20px; font-weight: 800; color: var(--maroon); letter-spacing: 0.2px; }
+    .login-sub { font-size: 12px; color: var(--muted); margin: 2px 0 18px; font-weight: 600; }
+
+    .field { text-align: left; margin-bottom: 13px; position: relative; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%; height: 46px; padding: 0 14px;
+      border-radius: 14px; border: 1.5px solid var(--border);
+      background: #FFFFFF; color: var(--ink);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      outline: none; transition: all 0.2s var(--ease);
+    }
+    .input[readonly] {
+      background: var(--surface-soft);
+      color: var(--maroon);
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+    .input:focus { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(107, 29, 42, 0.12); }
+    .toggle-pass {
+      position: absolute; right: 12px; top: 34px;
+      border: none; background: none; color: var(--maroon);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .demo-note {
+      font-size: 11px; color: var(--muted); font-weight: 600;
+      background: var(--gold-soft); border: 1px solid rgba(227, 157, 46, 0.35);
+      padding: 7px 10px; border-radius: 10px; margin-bottom: 10px;
+    }
+
+    .btn-login {
+      width: 100%; height: 50px; margin-top: 8px;
+      border: none; border-radius: 15px;
+      background: linear-gradient(135deg, var(--maroon), #8B2635, var(--gold));
+      background-size: 180% auto;
+      color: #fff; font-family: inherit; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 24px rgba(107, 29, 42, 0.32);
+      transition: all 0.28s var(--spring);
+    }
+    .btn-login:active { transform: scale(0.95); }
+    .btn-login.success { background: var(--green); }
+    .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #fff; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==================== APP SHELL ==================== */
+    #app { display: none; max-width: 520px; margin: 0 auto; padding-bottom: 98px; }
+    #app.show { display: block; animation: fadeUp 0.45s var(--ease); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 10px 24px rgba(74, 17, 27, 0.25);
+    }
+    .h-left { display: flex; align-items: center; gap: 10px; }
+    .h-logo { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+    .h-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+    .h-sub { font-size: 11px; color: #F5D59B; font-weight: 600; }
+    .h-actions { display: flex; gap: 6px; }
+    .h-btn {
+      border: 1px solid rgba(227, 157, 46, 0.45); background: rgba(255,255,255,0.12);
+      color: #fff; font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 8px 11px; border-radius: 12px; cursor: pointer; text-decoration: none;
+    }
+
+    .container { padding: 14px 16px 10px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px 8px; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    .date-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 15px; padding: 8px 12px; margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(107, 29, 42, 0.05);
+    }
+    .date-bar label { font-size: 12px; font-weight: 800; color: var(--maroon); white-space: nowrap; }
+    .date-input {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px;
+      font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ink);
+      background: var(--bg); outline: none;
+    }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 8px 14px; border-radius: 99px;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+    .chip.active {
+      background: var(--maroon); border-color: var(--maroon); color: #fff;
+      box-shadow: 0 6px 14px rgba(107, 29, 42, 0.28);
+    }
+
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-box { flex: 1; }
+    .btn-primary {
+      border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff; font-family: inherit; font-size: 13px; font-weight: 800;
+      padding: 0 16px; border-radius: 14px; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(227, 157, 46, 0.35);
+    }
+
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      box-shadow: 0 6px 18px rgba(36, 22, 25, 0.05);
+      animation: popIn 0.3s var(--spring);
+    }
+    .card-row { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: var(--maroon-soft); color: var(--maroon);
+      font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border: 2px solid var(--gold);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .c-info { flex: 1; min-width: 0; }
+    .c-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-meta { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
+    .b-paid { background: var(--green-bg); color: var(--green); }
+    .b-due { background: var(--red-bg); color: var(--red); }
+    .b-soon { background: var(--amber-bg); color: var(--amber); }
+
+    .att-toggle { display: flex; gap: 5px; flex-shrink: 0; }
+    .att-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s var(--spring);
+    }
+    .att-btn:active { transform: scale(0.84); }
+    .att-btn.p-active { background: var(--green); border-color: var(--green); color: #fff; }
+    .att-btn.a-active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .card-actions { display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .btn-sm {
+      flex: 1; height: 38px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sm.pay { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border: none; color: #fff; }
+    .btn-sm.wa { background: #DCFCE7; border-color: #86EFAC; color: #15803D; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-sm.del { flex: 0 0 40px; color: var(--red); background: var(--red-bg); border-color: #FECDD3; }
+
+    .rev-hero {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon), #A36818);
+      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(107, 29, 42, 0.25);
+    }
+    .rev-lbl { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; }
+    .rev-val { font-size: 30px; font-weight: 900; margin: 4px 0 10px; color: #FDE68A; }
+    .rev-split { display: flex; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.92); }
+
+    nav {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 496px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px;
+      box-shadow: 0 12px 30px rgba(74, 17, 27, 0.16); z-index: 60;
+    }
+    .nav-btn {
+      border: none; background: none; color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 0; cursor: pointer; border-radius: 18px;
+      transition: all 0.2s var(--spring);
+    }
+    .nav-btn.active { color: #fff; background: var(--maroon); box-shadow: 0 6px 14px rgba(107, 29, 42, 0.28); }
+    .nav-ico { font-size: 17px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 200; background: rgba(36, 22, 25, 0.55);
+      display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(5px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg); border-radius: 28px 28px 0 0;
+      padding: 20px 20px 28px; animation: slideUp 0.32s var(--spring);
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .m-title { font-size: 17px; font-weight: 800; color: var(--maroon); }
+    .m-close { border: none; background: var(--maroon-soft); color: var(--maroon); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+    .photo-picker-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 18px; }
+    .photo-circle {
+      width: 104px; height: 104px; border-radius: 50%;
+      background: var(--maroon-soft); border: 3px dashed var(--maroon);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(107, 29, 42, 0.14);
+    }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--maroon); font-size: 11px; font-weight: 800; }
+    .photo-cam-badge {
+      position: absolute; bottom: 0; right: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg);
+    }
+    .photo-hint { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 8px; }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-90px);
+      background: var(--maroon-dark); color: #FDE68A; font-size: 13px; font-weight: 800;
+      padding: 11px 20px; border-radius: 99px; z-index: 2000;
+      transition: transform 0.32s var(--spring); box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <!-- CUTE SYMMETRICAL PANDA LOGIN SCREEN -->
+  <section id="loginScreen">
+    <div id="loginCard" class="login-card">
+      <div id="pandaStage" class="panda-wrap">
+        <svg id="pandaSvg" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="46" cy="30" r="15" fill="#231B1C"/>
+          <circle cx="114" cy="30" r="15" fill="#231B1C"/>
+          <circle cx="46" cy="30" r="7.5" fill="#5B4D4F"/>
+          <circle cx="114" cy="30" r="7.5" fill="#5B4D4F"/>
+          <ellipse cx="80" cy="116" rx="34" ry="22" fill="#FFFFFF" stroke="#E7DDD2" stroke-width="2"/>
+          <ellipse cx="80" cy="116" rx="22" ry="14" fill="#6B1D2A"/>
+          <ellipse cx="80" cy="62" rx="44" ry="38" fill="#FFFFFF" stroke="#E7DDD2" stroke-width="2"/>
+          <ellipse cx="61" cy="58" rx="13" ry="11" transform="rotate(-10 61 58)" fill="#231B1C"/>
+          <ellipse cx="99" cy="58" rx="13" ry="11" transform="rotate(10 99 58)" fill="#231B1C"/>
+          <g class="eyes-open">
+            <circle cx="62" cy="57" r="5.5" fill="#FFFFFF"/>
+            <circle cx="98" cy="57" r="5.5" fill="#FFFFFF"/>
+            <circle cx="62" cy="57" r="2.8" fill="#231B1C"/>
+            <circle cx="98" cy="57" r="2.8" fill="#231B1C"/>
+            <circle cx="63.5" cy="55.5" r="1" fill="#FFFFFF"/>
+            <circle cx="99.5" cy="55.5" r="1" fill="#FFFFFF"/>
+          </g>
+          <ellipse class="blush" cx="46" cy="72" rx="8" ry="4.5" fill="#F472B6"/>
+          <ellipse class="blush" cx="114" cy="72" rx="8" ry="4.5" fill="#F472B6"/>
+          <ellipse cx="80" cy="70" rx="5.5" ry="3.8" fill="#231B1C"/>
+          <path d="M72 77 Q80 84 88 77" stroke="#231B1C" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="paw-l">
+            <ellipse cx="42" cy="96" rx="14" ry="13" fill="#231B1C"/>
+            <ellipse cx="42" cy="98" rx="5.5" ry="4.5" fill="#FBCFE8"/>
+            <circle cx="36" cy="91" r="2.4" fill="#FBCFE8"/>
+            <circle cx="42" cy="89" r="2.4" fill="#FBCFE8"/>
+            <circle cx="48" cy="91" r="2.4" fill="#FBCFE8"/>
+          </g>
+          <g class="paw-r">
+            <ellipse cx="118" cy="96" rx="14" ry="13" fill="#231B1C"/>
+            <ellipse cx="118" cy="98" rx="5.5" ry="4.5" fill="#FBCFE8"/>
+            <circle cx="112" cy="91" r="2.4" fill="#FBCFE8"/>
+            <circle cx="118" cy="89" r="2.4" fill="#FBCFE8"/>
+            <circle cx="124" cy="91" r="2.4" fill="#FBCFE8"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="login-title">KINACHI DANCE MANAGEMENT DEMO</div>
+      <div class="login-sub">Studio Admin & Fee Portal</div>
+      <div class="demo-note">🔒 Demo ID & Password pre-filled hai — bas <strong>Sign In</strong> dabayein</div>
+
+      <div class="field">
+        <label>Admin ID (Demo Locked)</label>
+        <input id="loginId" class="input" type="text" value="demo" readonly onfocus="setPanda('dance')" onblur="setPanda('idle')" />
+      </div>
+      <div class="field">
+        <label>Password (Demo Locked)</label>
+        <input id="loginPass" class="input" type="password" value="demo123" readonly onfocus="updatePassPanda()" onblur="setPanda('idle')" />
+        <button type="button" id="showPassBtn" class="toggle-pass" onclick="playSound('tap'); togglePass()">Show</button>
+      </div>
+      <button id="loginBtn" class="btn-login" onclick="handleLogin()">Sign In</button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app">
+    <header>
+      <div class="h-left">
+        <svg class="h-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#6B1D2A"/>
+          <circle cx="50" cy="24" r="7" fill="#FFFFFF"/>
+          <path d="M28 24 C32 38 40 42 50 40 C60 42 68 38 74 28" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M46 40 L54 40 L52 52 L48 52 Z" fill="#FFFFFF"/>
+          <path d="M48 50 Q38 68 20 74 Q36 80 50 76 Q64 80 80 74 Q62 68 52 50 Z" fill="#E39D2E"/>
+        </svg>
+        <div>
+          <div class="h-title">KINACHI DANCE DEMO</div>
+          <div class="h-sub" id="todayLabel">Interactive Local Demo</div>
+        </div>
+      </div>
+      <div class="h-actions">
+        <button id="soundToggle" class="h-btn" onclick="toggleSound()">🔊</button>
+        <a href="/" class="h-btn">← Home</a>
+      </div>
+    </header>
+
+    <!-- VIEW: STUDENTS & DATE-WISE ATTENDANCE -->
+    <section id="view-students" class="container">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-val" id="kpiStudents" style="color:var(--maroon)">0</div><div class="kpi-lbl">Students</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiPresent" style="color:var(--green)">0</div><div class="kpi-lbl">Present</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiDue" style="color:var(--red)">₹0</div><div class="kpi-lbl">Pending Fee</div></div>
+      </div>
+
+      <div class="date-bar">
+        <label for="attDatePicker">📅 Attendance Date:</label>
+        <input id="attDatePicker" type="date" class="date-input" onchange="onDateChange()" />
+      </div>
+
+      <div id="batchChips" class="chips"></div>
+
+      <div class="toolbar">
+        <input id="searchInput" class="input search-box" placeholder="Search student..." oninput="renderStudents()" />
+        <button class="btn-primary" onclick="playSound('pop'); openAddStudentModal()">+ Add</button>
+      </div>
+
+      <div id="studentList" class="list"></div>
+    </section>
+
+    <!-- VIEW: EXPIRING SOON -->
+    <section id="view-expiring" class="container hidden">
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="kpi"><div class="kpi-val" id="kpiExpiringCount" style="color:var(--amber)">0</div><div class="kpi-lbl">Expiring in 5 Days</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiExpiredCount" style="color:var(--red)">0</div><div class="kpi-lbl">Already Due</div></div>
+      </div>
+      <div id="expiringList" class="list"></div>
+    </section>
+
+    <!-- VIEW: ENQUIRIES -->
+    <section id="view-enquiries" class="container hidden">
+      <div class="toolbar">
+        <div style="flex:1; font-size:15px; font-weight:800; align-self:center; color:var(--maroon);">Trial & Enquiries</div>
+        <button class="btn-primary" onclick="playSound('pop'); openEnquiryModal()">+ New</button>
+      </div>
+      <div id="enquiryList" class="list"></div>
+    </section>
+
+    <!-- VIEW: REVENUE -->
+    <section id="view-revenue" class="container hidden">
+      <div class="date-bar">
+        <label for="revMonthSelect">📅 Select Month:</label>
+        <select id="revMonthSelect" class="date-input" onchange="playSound('tap'); renderRevenue()"></select>
+      </div>
+
+      <div class="rev-hero">
+        <div class="rev-lbl" id="revHeroLabel">This Month's Collection</div>
+        <div class="rev-val" id="revThisMonth">₹0</div>
+        <div class="rev-split">
+          <span>UPI: <strong id="revUPI">₹0</strong></span>
+          <span>Cash: <strong id="revCash">₹0</strong></span>
+          <span>All-Time: <strong id="revAllTime">₹0</strong></span>
+        </div>
+      </div>
+
+      <div style="font-size:13px; font-weight:800; margin:14px 0 8px; color:var(--maroon);">Payment Transactions</div>
+      <div id="revTxList" class="list"></div>
+
+      <div style="font-size:13px; font-weight:800; margin:18px 0 8px; color:var(--maroon);">Month-by-Month Summary</div>
+      <div id="monthHistoryList" class="list"></div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="hidden">
+    <button class="nav-btn active" onclick="switchTab('students', this)"><span class="nav-ico">👥</span>Students</button>
+    <button class="nav-btn" onclick="switchTab('expiring', this)"><span class="nav-ico">⏳</span>Expiring</button>
+    <button class="nav-btn" onclick="switchTab('enquiries', this)"><span class="nav-ico">💬</span>Enquiries</button>
+    <button class="nav-btn" onclick="switchTab('revenue', this)"><span class="nav-ico">₹</span>Revenue</button>
+  </nav>
+
+  <!-- MODAL: ADD STUDENT -->
+  <div id="addStudentModal" class="modal-bg">
+    <div class="modal">
+      <div class="m-head">
+        <div class="m-title">Add New Student</div>
+        <button class="m-close" onclick="playSound('tap'); closeModal('addStudentModal')">×</button>
+      </div>
+      <div class="photo-picker-wrap">
+        <label for="stPhoto" class="photo-circle" onclick="playSound('tap')">
+          <img id="photoPreview" class="hidden" alt="Preview" />
+          <div id="photoPlaceholder" class="photo-placeholder"><span style="font-size:28px;">👤</span><span>Add Photo</span></div>
+          <div class="photo-cam-badge">📷</div>
+        </label>
+        <input id="stPhoto" type="file" accept="image/*" capture="user" class="hidden" onchange="previewStudentPhoto(this)" />
+        <div class="photo-hint">Tap circle for Camera / Gallery</div>
+      </div>
+      <div class="field"><label>Full Name</label><input id="stName" class="input" placeholder="e.g. DEMO 5" /></div>
+      <div class="field">
+        <label>Phone / Parent WhatsApp (10 Digits)</label>
+        <input id="stPhone" class="input" type="tel" maxlength="10" inputmode="numeric" placeholder="1234567890"
+               oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
+      </div>
+      <div class="field"><label>Batch</label><select id="stBatch" class="input"></select></div>
+      <div class="field"><label>Monthly Fee (₹)</label><input id="stFee" class="input" type="number" placeholder="1500" /></div>
+      <div class="field"><label>Admission Date</label><input id="stJoinDate" class="input" type="date" /></div>
+      <button id="saveStBtn" class="btn-login" onclick="submitStudent()">Save Student</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ENQUIRY -->
+  <div id="enquiryModal" class="modal-bg">
+    <div class="modal">
+      <div class="m-head">
+        <div class="m-title">New Enquiry / Trial</div>
+        <button class="m-close" onclick="playSound('tap'); closeModal('enquiryModal')">×</button>
+      </div>
+      <div class="field"><label>Name</label><input id="enqName" class="input" placeholder="e.g. DEMO 6" /></div>
+      <div class="field">
+        <label>Phone (10 Digits)</label>
+        <input id="enqPhone" class="input" type="tel" maxlength="10" inputmode="numeric" placeholder="1234567890"
+               oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
+      </div>
+      <div class="field"><label>Interested Batch</label><select id="enqBatch" class="input"></select></div>
+      <div class="field">
+        <label>Validity (Days)</label>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(3)">3 Days</button>
+          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(7)">7 Days</button>
+          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(15)">15 Days</button>
+        </div>
+        <input id="enqDays" class="input" type="number" value="7" placeholder="Custom days" />
+      </div>
+      <button id="saveEnqBtn" class="btn-login" onclick="submitEnquiry()">Save Enquiry</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PAY FEE (PRE-FILLED DEMO PIN 779) -->
+  <div id="payModal" class="modal-bg">
+    <div class="modal">
+      <div class="m-head">
+        <div class="m-title">Collect Fee</div>
+        <button class="m-close" onclick="playSound('tap'); closeModal('payModal')">×</button>
+      </div>
+      <div id="payStudentInfo" style="font-size:13px; color:var(--muted); font-weight:600; margin-bottom:12px;"></div>
+      <div class="field"><label>Payment Mode</label><select id="payMode" class="input"><option value="UPI">UPI</option><option value="Cash">Cash</option></select></div>
+      <div class="field"><label>Paid PIN (Demo Locked)</label><input id="payPin" class="input" type="password" value="779" readonly /></div>
+      <button id="confirmPayBtn" class="btn-login" onclick="confirmPay()">Confirm Mark Paid (+30 Days Cycle)</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE STUDENT (PRE-FILLED DEMO PIN 1234) -->
+  <div id="delModal" class="modal-bg">
+    <div class="modal">
+      <div class="m-head">
+        <div class="m-title" style="color:var(--red)">Delete Student</div>
+        <button class="m-close" onclick="playSound('tap'); closeModal('delModal')">×</button>
+      </div>
+      <div id="delStudentInfo" style="font-size:13px; color:var(--muted); font-weight:600; margin-bottom:12px;"></div>
+      <div class="field"><label>Delete PIN (Demo Locked)</label><input id="delPin" class="input" type="password" value="1234" readonly /></div>
+      <button id="confirmDelBtn" class="btn-login" style="background:var(--red);" onclick="confirmDelete()">Permanently Delete</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kinachi_dance_demo_v3";
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function todayIso() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function addDaysIso(iso, days) {
+      const d = new Date(iso + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function shortDate(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return val || '';
+      const [y, m, d] = val.split('-');
+      return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
+    }
+    function formatMonthLabel(mk) {
+      if (!/^\d{4}-\d{2}$/.test(mk)) return mk;
+      const [y, m] = mk.split('-');
+      return `${MONTHS[Number(m) - 1]} ${y}`;
+    }
+
+    const TODAY = todayIso();
+
+    function getSeedData() {
+      const mk = TODAY.substring(0, 7);
+      return {
+        batches: [
+          { name: "Hip-Hop (6 PM)" },
+          { name: "Classical (5 PM)" },
+          { name: "Zumba (7 PM)" }
+        ],
+        students: [
+          { id: "S1", name: "DEMO 1", phone: "1234567890", batch: "Hip-Hop (6 PM)", fee: 1500, joinDate: addDaysIso(TODAY, -20), validTill: addDaysIso(TODAY, 10), photoUrl: "" },
+          { id: "S2", name: "DEMO 2", phone: "1234567891", batch: "Classical (5 PM)", fee: 1200, joinDate: addDaysIso(TODAY, -34), validTill: addDaysIso(TODAY, -4), photoUrl: "" },
+          { id: "S3", name: "DEMO 3", phone: "1234567892", batch: "Zumba (7 PM)", fee: 1000, joinDate: addDaysIso(TODAY, -27), validTill: addDaysIso(TODAY, 3), photoUrl: "" }
+        ],
+        attendance: {
+          [TODAY]: { S1: "P", S3: "P" }
+        },
+        payments: [
+          { studentName: "DEMO 1", amount: 1500, mode: "UPI", paidDate: addDaysIso(TODAY, -20), monthKey: mk },
+          { studentName: "DEMO 3", amount: 1000, mode: "Cash", paidDate: addDaysIso(TODAY, -27), monthKey: mk }
+        ],
+        enquiries: [
+          { name: "DEMO 4", phone: "1234567893", batch: "Hip-Hop (6 PM)", createdDate: TODAY, expiryDate: addDaysIso(TODAY, 5) }
+        ]
+      };
+    }
+
+    let DB = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || getSeedData();
+    let ACTIVE_BATCH = "ALL";
+    let SELECTED_DATE = TODAY;
+    let ACTIVE_STUDENT_ID = null;
+    let PENDING_PHOTO = "";
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+    }
+
+    let SOUND_ON = true;
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playSound(type) {
+      if (!SOUND_ON) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === 'tap') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === 'pop') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.11);
+        } else if (type === 'success') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.08); osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.linearRampToValueAtTime(140, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        }
+      } catch (e) {}
+    }
+    function toggleSound() {
+      SOUND_ON = !SOUND_ON;
+      document.getElementById('soundToggle').textContent = SOUND_ON ? '🔊' : '🔇';
+      if (SOUND_ON) playSound('pop');
+    }
+
+    function setPanda(state) {
+      const stage = document.getElementById('pandaStage');
+      stage.classList.remove('panda-dance', 'panda-hide', 'panda-peek', 'panda-happy');
+      if (state === 'dance') stage.classList.add('panda-dance');
+      if (state === 'hide') stage.classList.add('panda-hide');
+      if (state === 'peek') stage.classList.add('panda-peek');
+      if (state === 'happy') stage.classList.add('panda-happy');
+    }
+    function updatePassPanda() {
+      const p = document.getElementById('loginPass');
+      setPanda(p.type === 'text' ? 'peek' : 'hide');
+    }
+    function togglePass() {
+      const p = document.getElementById('loginPass');
+      const b = document.getElementById('showPassBtn');
+      if (p.type === 'password') { p.type = 'text'; b.textContent = 'Hide'; setPanda('peek'); }
+      else { p.type = 'password'; b.textContent = 'Show'; setPanda('hide'); }
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function handleLogin() {
+      const btn = document.getElementById('loginBtn');
+      btn.innerHTML = '<div class="spinner"></div> Entering Demo...';
+      btn.disabled = true;
+      setTimeout(() => {
+        playSound('success');
+        setPanda('happy');
+        btn.classList.add('success');
+        btn.innerHTML = '✓ Welcome!';
+        setTimeout(() => {
+          document.getElementById('loginScreen').classList.add('hide');
+          document.getElementById('app').classList.add('show');
+          document.getElementById('bottomNav').classList.remove('hidden');
+          initApp();
+        }, 420);
+      }, 300);
+    }
+
+    function initApp() {
+      document.getElementById('todayLabel').textContent = 'Today: ' + shortDate(TODAY);
+      const dp = document.getElementById('attDatePicker');
+      dp.max = TODAY;
+      dp.value = SELECTED_DATE;
+      populateBatchOptions();
+      renderBatchChips();
+      renderAll();
+    }
+
+    function onDateChange() {
+      playSound('tap');
+      const dp = document.getElementById('attDatePicker');
+      if (!dp.value) return;
+      if (dp.value > TODAY) {
+        playSound('error');
+        dp.value = TODAY;
+        SELECTED_DATE = TODAY;
+        toast('Aage ki date mein attendance nahi laga sakte!');
+        return;
+      }
+      SELECTED_DATE = dp.value;
+      renderStudents();
+      toast('Loaded ' + shortDate(SELECTED_DATE) + ' ✓');
+    }
+
+    function daysDiff(target) {
+      const t = new Date(TODAY + 'T00:00:00');
+      const d = new Date(target + 'T00:00:00');
+      return Math.round((d - t) / 86400000);
+    }
+    function initials(name) {
+      return (name || 'D').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+    function populateBatchOptions() {
+      const opts = DB.batches.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+      document.getElementById('stBatch').innerHTML = opts;
+      document.getElementById('enqBatch').innerHTML = opts;
+      document.getElementById('stJoinDate').value = TODAY;
+    }
+    function renderBatchChips() {
+      const wrap = document.getElementById('batchChips');
+      let html = `<button class="chip ${ACTIVE_BATCH === 'ALL' ? 'active' : ''}" onclick="playSound('tap'); setBatch('ALL')">All Batches</button>`;
+      DB.batches.forEach(b => {
+        html += `<button class="chip ${ACTIVE_BATCH === b.name ? 'active' : ''}" onclick="playSound('tap'); setBatch('${b.name}')">${b.name}</button>`;
+      });
+      wrap.innerHTML = html;
+    }
+    function setBatch(name) {
+      ACTIVE_BATCH = name;
+      renderBatchChips();
+      renderStudents();
+    }
+
+    function renderAll() {
+      renderStudents();
+      renderExpiring();
+      renderEnquiries();
+      renderRevenue();
+    }
+
+    function renderStudents() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const dayMap = DB.attendance[SELECTED_DATE] || {};
+      let presentCount = 0, dueTotal = 0;
+
+      DB.students.forEach(s => {
+        if (dayMap[s.id] === 'P') presentCount++;
+        if (daysDiff(s.validTill) < 0) dueTotal += Number(s.fee || 0);
+      });
+
+      document.getElementById('kpiStudents').textContent = DB.students.length;
+      document.getElementById('kpiPresent').textContent = presentCount;
+      document.getElementById('kpiDue').textContent = '₹' + dueTotal.toLocaleString('en-IN');
+
+      const filtered = DB.students.filter(s => {
+        const matchBatch = ACTIVE_BATCH === 'ALL' || s.batch === ACTIVE_BATCH;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || String(s.phone).includes(q);
+        return matchBatch && matchQ;
+      });
+
+      const list = document.getElementById('studentList');
+      if (!filtered.length) { list.innerHTML = '<div class="empty">No students found.</div>'; return; }
+
+      list.innerHTML = filtered.map(s => {
+        const diff = daysDiff(s.validTill);
+        const isExpired = diff < 0;
+        const isSoon = diff >= 0 && diff <= 5;
+        const att = dayMap[s.id] || '';
+        const avatarHtml = s.photoUrl ? `<img src="${s.photoUrl}" alt="${s.name}" />` : initials(s.name);
+        const cleanDate = shortDate(s.validTill);
+
+        let badgeHtml = `<span class="badge b-paid">PAID • Till ${cleanDate}</span>`;
+        if (isExpired) badgeHtml = `<span class="badge b-due">DUE ₹${s.fee} • Expired ${cleanDate}</span>`;
+        else if (isSoon) badgeHtml = `<span class="badge b-soon">Expiring in ${diff === 0 ? 'Today' : diff + 'd'} • ${cleanDate}</span>`;
+
+        const waText = encodeURIComponent(`Namaste ${s.name} ji, aapki ${s.batch} dance class fee (₹${s.fee}) ka reminder hai. Valid till: ${cleanDate}.`);
+
+        const actionHtml = (isExpired || isSoon) ? `
+          <div class="card-actions">
+            ${isExpired ? `<button class="btn-sm pay" onclick="playSound('pop'); openPayModal('${s.id}')">Mark Paid (PIN)</button>` : ''}
+            <a class="btn-sm wa" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}">WhatsApp Reminder</a>
+            <button class="btn-sm del" onclick="playSound('tap'); openDelModal('${s.id}')">🗑</button>
+          </div>` : `
+          <div class="card-actions">
+            <span style="flex:1;font-size:11px;color:var(--muted);font-weight:600;align-self:center;">Joined: ${shortDate(s.joinDate)}</span>
+            <a class="btn-sm wa" style="flex:0 0 42px;" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}" title="WhatsApp">💬</a>
+            <button class="btn-sm del" onclick="playSound('tap'); openDelModal('${s.id}')">🗑</button>
+          </div>`;
+
+        return `
+          <div class="card">
+            <div class="card-row">
+              <div class="avatar">${avatarHtml}</div>
+              <div class="c-info">
+                <div class="c-name">${s.name}</div>
+                <div class="c-meta">${s.batch} • ₹${s.fee}/mo</div>
+                <div class="badges">${badgeHtml}</div>
+              </div>
+              <div class="att-toggle">
+                <button class="att-btn ${att === 'P' ? 'p-active' : ''}" onclick="setAtt('${s.id}','P')">P</button>
+                <button class="att-btn ${att === 'A' ? 'a-active' : ''}" onclick="setAtt('${s.id}','A')">A</button>
+              </div>
+            </div>
+            ${actionHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function renderExpiring() {
+      const soon = DB.students.filter(s => { const d = daysDiff(s.validTill); return d >= 0 && d <= 5; });
+      const expired = DB.students.filter(s => daysDiff(s.validTill) < 0);
+      document.getElementById('kpiExpiringCount').textContent = soon.length;
+      document.getElementById('kpiExpiredCount').textContent = expired.length;
+
+      const combined = [...expired, ...soon];
+      const list = document.getElementById('expiringList');
+      if (!combined.length) { list.innerHTML = '<div class="empty">Sabki fees clear hai! 🎉</div>'; return; }
+
+      list.innerHTML = combined.map(s => {
+        const diff = daysDiff(s.validTill);
+        const cleanDate = shortDate(s.validTill);
+        const badge = diff < 0
+          ? `<span class="badge b-due">Expired ${Math.abs(diff)}d ago • ${cleanDate}</span>`
+          : `<span class="badge b-soon">${diff === 0 ? 'Expires Today' : 'Expires in ' + diff + 'd'} • ${cleanDate}</span>`;
+        const waText = encodeURIComponent(`Namaste ${s.name} ji, aapki ${s.batch} dance class fee (₹${s.fee}) ${diff < 0 ? 'expire ho chuki hai' : 'jald expire hone wali hai'}. Valid till: ${cleanDate}.`);
+        return `
+          <div class="card">
+            <div class="card-row">
+              <div class="avatar">${s.photoUrl ? `<img src="${s.photoUrl}" alt="${s.name}" />` : initials(s.name)}</div>
+              <div class="c-info">
+                <div class="c-name">${s.name}</div>
+                <div class="c-meta">${s.batch} • ₹${s.fee}/mo</div>
+                <div class="badges">${badge}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              ${diff < 0 ? `<button class="btn-sm pay" onclick="playSound('pop'); openPayModal('${s.id}')">Mark Paid</button>` : ''}
+              <a class="btn-sm wa" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}">WhatsApp Reminder</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderEnquiries() {
+      const list = document.getElementById('enquiryList');
+      if (!DB.enquiries.length) { list.innerHTML = '<div class="empty">No enquiries yet.</div>'; return; }
+      list.innerHTML = DB.enquiries.map(e => {
+        const diff = daysDiff(e.expiryDate);
+        const cleanExp = shortDate(e.expiryDate);
+        const badge = diff < 0
+          ? `<span class="badge b-due">Expired (${cleanExp})</span>`
+          : `<span class="badge b-soon">Expires in ${diff === 0 ? 'Today' : diff + 'd'} (${cleanExp})</span>`;
+        const waText = encodeURIComponent(`Namaste ${e.name} ji, ${e.batch} trial class kaisi lagi? Seat book karne ke liye reply karein.`);
+        return `
+          <div class="card">
+            <div class="c-info">
+              <div class="c-name">${e.name}</div>
+              <div class="c-meta">${e.batch} • ${e.phone}</div>
+              <div class="badges">${badge}</div>
+            </div>
+            <div class="card-actions">
+              <a class="btn-sm wa" target="_blank" href="https://wa.me/91${e.phone}?text=${waText}">WhatsApp Follow-up</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRevenue() {
+      const thisMonthKey = TODAY.substring(0, 7);
+      const byMonth = {};
+      let allTime = 0;
+
+      DB.payments.forEach(p => {
+        const amt = Number(p.amount || 0);
+        allTime += amt;
+        byMonth[p.monthKey] = (byMonth[p.monthKey] || 0) + amt;
+      });
+
+      const sel = document.getElementById('revMonthSelect');
+      const prevVal = sel.value || thisMonthKey;
+      const monthKeys = Object.keys(byMonth);
+      if (!monthKeys.includes(thisMonthKey)) monthKeys.push(thisMonthKey);
+      monthKeys.sort().reverse();
+
+      sel.innerHTML = `<option value="ALL">All Months</option>` + monthKeys.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join('');
+      sel.value = (prevVal === 'ALL' || monthKeys.includes(prevVal)) ? prevVal : thisMonthKey;
+
+      const activeMonth = sel.value;
+      const filteredTx = DB.payments.filter(p => activeMonth === 'ALL' || p.monthKey === activeMonth);
+      let total = 0, upi = 0, cash = 0;
+      filteredTx.forEach(p => {
+        total += Number(p.amount || 0);
+        if (String(p.mode).toUpperCase() === 'UPI') upi += Number(p.amount || 0);
+        else cash += Number(p.amount || 0);
+      });
+
+      document.getElementById('revHeroLabel').textContent = activeMonth === 'ALL' ? 'All-Time Total Collection' : `${formatMonthLabel(activeMonth)} Collection`;
+      document.getElementById('revThisMonth').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('revUPI').textContent = '₹' + upi.toLocaleString('en-IN');
+      document.getElementById('revCash').textContent = '₹' + cash.toLocaleString('en-IN');
+      document.getElementById('revAllTime').textContent = '₹' + allTime.toLocaleString('en-IN');
+
+      const txList = document.getElementById('revTxList');
+      txList.innerHTML = !filteredTx.length ? '<div class="empty">Is mahine koi payment record nahi hai.</div>' :
+        filteredTx.slice().reverse().map(p => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${p.studentName}</div>
+              <div style="font-size:11px;color:var(--muted);font-weight:600;">${shortDate(p.paidDate)} • ${p.mode}</div>
+            </div>
+            <div style="font-size:16px;font-weight:900;color:var(--green);">+₹${Number(p.amount).toLocaleString('en-IN')}</div>
+          </div>`).join('');
+
+      const sumKeys = Object.keys(byMonth).sort().reverse();
+      document.getElementById('monthHistoryList').innerHTML = !sumKeys.length ? '<div class="empty">No payments recorded yet.</div>' :
+        sumKeys.map(k => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+               onclick="document.getElementById('revMonthSelect').value='${k}'; renderRevenue();">
+            <div style="font-weight:800;">${formatMonthLabel(k)}</div>
+            <div style="font-size:17px;font-weight:900;color:var(--maroon);">₹${byMonth[k].toLocaleString('en-IN')}</div>
+          </div>`).join('');
+    }
+
+    function setAtt(studentId, status) {
+      playSound('pop');
+      if (!DB.attendance[SELECTED_DATE]) DB.attendance[SELECTED_DATE] = {};
+      DB.attendance[SELECTED_DATE][studentId] = status;
+      saveDB();
+      renderStudents();
+      toast('Saved for ' + shortDate(SELECTED_DATE) + ' ✓');
+    }
+
+    function switchTab(tab, btn) {
+      playSound('tap');
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function previewStudentPhoto(input) {
+      const preview = document.getElementById('photoPreview');
+      const placeholder = document.getElementById('photoPlaceholder');
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          PENDING_PHOTO = e.target.result;
+          preview.src = PENDING_PHOTO;
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          playSound('pop');
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function openAddStudentModal() {
+      PENDING_PHOTO = "";
+      document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoPlaceholder').classList.remove('hidden');
+      document.getElementById('stPhoto').value = '';
+      document.getElementById('stName').value = '';
+      document.getElementById('stPhone').value = '';
+      document.getElementById('stFee').value = '';
+      document.getElementById('stJoinDate').value = TODAY;
+      document.getElementById('addStudentModal').classList.add('open');
+    }
+    function openEnquiryModal() {
+      document.getElementById('enqName').value = '';
+      document.getElementById('enqPhone').value = '';
+      document.getElementById('enqDays').value = '7';
+      document.getElementById('enquiryModal').classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function setEnqDays(d) { document.getElementById('enqDays').value = d; }
+
+    function submitStudent() {
+      const name = document.getElementById('stName').value.trim();
+      const phone = document.getElementById('stPhone').value.replace(/\D/g, '');
+      const batch = document.getElementById('stBatch').value;
+      const fee = Number(document.getElementById('stFee').value);
+      const joinDate = document.getElementById('stJoinDate').value || TODAY;
+
+      if (!name || !fee) { playSound('error'); toast('Fill Name & Fee'); return; }
+      if (phone.length !== 10) { playSound('error'); toast('Valid 10-digit number daalo!'); return; }
+
+      DB.students.unshift({
+        id: 'S' + Date.now(),
+        name, phone, batch, fee,
+        joinDate,
+        validTill: addDaysIso(joinDate, 30),
+        photoUrl: PENDING_PHOTO
+      });
+      DB.payments.push({
+        studentName: name, amount: fee, mode: 'UPI',
+        paidDate: joinDate, monthKey: joinDate.substring(0, 7)
+      });
+      saveDB();
+      playSound('success');
+      closeModal('addStudentModal');
+      renderAll();
+      toast('Student Added ✓');
+    }
+
+    function submitEnquiry() {
+      const name = document.getElementById('enqName').value.trim();
+      const phone = document.getElementById('enqPhone').value.replace(/\D/g, '');
+      const batch = document.getElementById('enqBatch').value;
+      const validityDays = Number(document.getElementById('enqDays').value || 7);
+
+      if (!name) { playSound('error'); toast('Fill Name'); return; }
+      if (phone.length !== 10) { playSound('error'); toast('Valid 10-digit number daalo!'); return; }
+
+      DB.enquiries.unshift({
+        name, phone, batch,
+        createdDate: TODAY,
+        expiryDate: addDaysIso(TODAY, validityDays)
+      });
+      saveDB();
+      playSound('success');
+      closeModal('enquiryModal');
+      renderEnquiries();
+      toast('Enquiry Saved ✓');
+    }
+
+    function openPayModal(id) {
+      ACTIVE_STUDENT_ID = id;
+      const s = DB.students.find(x => x.id === id);
+      document.getElementById('payStudentInfo').textContent = `${s.name} • Fee: ₹${s.fee} • Valid Till: ${shortDate(s.validTill)}`;
+      document.getElementById('payModal').classList.add('open');
+    }
+
+    function confirmPay() {
+      const mode = document.getElementById('payMode').value;
+      const s = DB.students.find(x => x.id === ACTIVE_STUDENT_ID);
+      if (!s) return;
+      const base = daysDiff(s.validTill) < 0 ? TODAY : s.validTill;
+      s.validTill = addDaysIso(base, 30);
+      DB.payments.push({
+        studentName: s.name, amount: Number(s.fee), mode,
+        paidDate: TODAY, monthKey: TODAY.substring(0, 7)
+      });
+      saveDB();
+      playSound('success');
+      closeModal('payModal');
+      renderAll();
+      toast('Paid ✓ Valid Till: ' + shortDate(s.validTill));
+    }
+
+    function openDelModal(id) {
+      ACTIVE_STUDENT_ID = id;
+      const s = DB.students.find(x => x.id === id);
+      document.getElementById('delStudentInfo').textContent = `Delete ${s.name}? This cannot be undone.`;
+      document.getElementById('delModal').classList.add('open');
+    }
+
+    function confirmDelete() {
+      DB.students = DB.students.filter(s => s.id !== ACTIVE_STUDENT_ID);
+      saveDB();
+      playSound('success');
+      closeModal('delModal');
+      renderAll();
+      toast('Deleted ✓');
+    }
+  </script>
+</body>
+</html>
