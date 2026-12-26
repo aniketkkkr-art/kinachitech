@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KinachiTech — Custom Management Apps &amp; Business Software</title>
-  <meta name="description" content="KinachiTech, founded by Aniket Kumar, builds reliable custom management web apps for libraries, dance academies, gyms, and local businesses starting at ₹6,999 one-time with 100% Google Drive data ownership." />
+  <title>KinachiTech — Smart Software for Business Operations</title>
+  <meta name="description" content="KinachiTech, founded by Aniket Kumar in Daltonganj, Palamu, Jharkhand, builds custom management web apps for libraries, dance academies, gyms, and local businesses. One-time setup starting at ₹6,999, 100% Google Drive ownership, 3 months free support, and optional ₹2,000+/yr care." />
   <meta name="author" content="Aniket Kumar" />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kinachitech.in/" />
   <link rel="icon" type="image/svg+xml" href="kinachitech-icon.svg" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:title" content="KinachiTech — Smart Software for Business Operations" />
+  <meta property="og:description" content="Custom management web apps for libraries, dance academies, gyms &amp; local businesses. 100% Google Drive data ownership, 7–10 business days delivery, 3 months free support." />
+  <meta property="og:url" content="https://kinachitech.in/" />
+  <meta property="og:type" content="website" />
 
   <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -26,22 +33,22 @@
     "founder": {
       "@type": "Person",
       "name": "Aniket Kumar",
-      "jobTitle": "Founder & CEO"
+      "jobTitle": "Founder & Developer"
     },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Ranchi Road, Redma",
       "addressLocality": "Daltonganj",
       "addressRegion": "Palamu, Jharkhand",
       "postalCode": "822101",
       "addressCountry": "IN"
     },
+    "areaServed": "IN",
     "sameAs": [
       "https://github.com/aniketkkkr-art/kinachitech",
       "https://www.linkedin.com/in/kinachi-tech-351534456",
       "https://www.instagram.com/kinachitech"
     ],
-    "description": "Custom management web applications for libraries, dance academies, gyms, and local businesses built on Google Sheets and Google Drive."
+    "description": "Custom management web applications for libraries, dance academies, gyms, and local businesses built on Google Sheets and Google Drive with 100% client data ownership."
   }
   </script>
 
@@ -101,7 +108,7 @@
     .brand-name { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; color: var(--navy); }
     .brand-name span { color: var(--blue); }
 
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.9rem; font-weight: 500; color: var(--navy-muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; font-weight: 500; color: var(--navy-muted); }
     .nav-links a:hover { color: var(--navy); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
@@ -169,18 +176,17 @@
     .mobile-drawer.open { display: flex; }
     .mobile-drawer a { font-size: 0.95rem; font-weight: 500; color: var(--navy); }
 
-    @media (max-width: 880px) {
+    @media (max-width: 940px) {
       .nav-links, .nav-actions .btn-primary { display: none; }
       .menu-toggle { display: inline-flex; }
     }
-
     /* ===== HERO ===== */
     .hero {
       padding: 84px 0 72px;
       background: linear-gradient(180deg, var(--white) 0%, var(--surface) 100%);
       border-bottom: 1px solid var(--border);
     }
-    .hero-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .hero-inner { max-width: 780px; margin: 0 auto; text-align: center; }
     .eyebrow {
       display: inline-block;
       font-size: 0.76rem;
@@ -202,16 +208,16 @@
       color: var(--navy);
       margin-bottom: 18px;
     }
-    .hero p { font-size: 1.06rem; color: var(--navy-muted); max-width: 600px; margin: 0 auto 30px; }
+    .hero p { font-size: 1.06rem; color: var(--navy-muted); max-width: 640px; margin: 0 auto 30px; }
     .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
-    .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 0.85rem; color: var(--navy-muted); font-weight: 500; }
+    .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; font-size: 0.85rem; color: var(--navy-muted); font-weight: 500; }
     .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
     .hero-meta svg { color: var(--blue); }
 
     /* ===== SECTIONS ===== */
     section.section { padding: 80px 0; }
     section.section-soft { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+    .section-header { max-width: 680px; margin: 0 auto 48px; text-align: center; }
     .section-label { display: block; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 10px; }
     .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; color: var(--navy); margin-bottom: 12px; }
     .section-header p { font-size: 0.96rem; color: var(--navy-muted); }
@@ -245,6 +251,74 @@
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .card-actions.single { grid-template-columns: 1fr; }
     @media (max-width: 480px) { .card-actions { grid-template-columns: 1fr; } }
+
+    /* ===== ABOUT US (DETAILED AGENCY SECTION) ===== */
+    .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; margin-bottom: 26px; }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card, .founder-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-xs);
+    }
+    .about-card h3, .founder-card h3 { font-size: 1.22rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .about-card p { font-size: 0.94rem; color: var(--navy-muted); margin-bottom: 14px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .mv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    @media (max-width: 560px) { .mv-grid { grid-template-columns: 1fr; } }
+    .mv-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+    .mv-box strong { display: block; font-size: 0.9rem; color: var(--navy); margin-bottom: 4px; }
+    .mv-box span { font-size: 0.85rem; color: var(--navy-muted); }
+
+    .founder-quote {
+      font-size: 0.93rem;
+      color: var(--navy);
+      background: #f8fbff;
+      border-left: 3px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0 16px;
+    }
+    .founder-meta { font-size: 0.86rem; color: var(--navy-muted); }
+    .founder-meta strong { display: block; color: var(--navy); font-size: 0.95rem; }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+    @media (max-width: 980px) { .pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .pillars-grid { grid-template-columns: 1fr; } }
+    .pillar-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-xs); }
+    .pillar-num { font-size: 0.74rem; font-weight: 700; color: var(--blue); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .pillar-card h4 { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .pillar-card p { font-size: 0.86rem; color: var(--navy-muted); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    @media (max-width: 820px) { .trust-strip { grid-template-columns: repeat(2, 1fr); } }
+    .trust-stat b { display: block; font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .trust-stat span { font-size: 0.82rem; color: var(--navy-muted); }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-wrap {
+      margin-top: 34px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-xs);
+    }
+    table.compare-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.88rem; }
+    table.compare-table th, table.compare-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    table.compare-table th { background: var(--surface); color: var(--navy); font-weight: 700; font-size: 0.84rem; }
+    table.compare-table tr:last-child td { border-bottom: none; }
+    table.compare-table td.hi { background: #eff6ff; color: var(--navy); font-weight: 600; }
 
     /* ===== FEATURES / PROCESS / PRICING ===== */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -281,6 +355,12 @@
       color: var(--navy-muted);
     }
     .maintenance-item strong { display: block; color: var(--navy); font-size: 0.88rem; margin-bottom: 3px; }
+    .pricing-footnote {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--navy-muted);
+    }
 
     /* ===== FAQ ACCORDION ===== */
     .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
@@ -330,7 +410,7 @@
     .c-row span, .c-row a { color: var(--navy-muted); font-size: 0.9rem; }
     .c-row a:hover { color: var(--blue); }
 
-    .social-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .social-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
     .social-circle {
       width: 42px;
       height: 42px;
@@ -390,7 +470,7 @@
     footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; color: var(--navy-muted); }
     footer ul a:hover { color: var(--navy); }
     .foot-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--navy-muted); }
-    .foot-legal { display: flex; gap: 18px; }
+    .foot-legal { display: flex; gap: 18px; flex-wrap: wrap; }
     .legal-link { background: none; border: none; padding: 0; font-family: inherit; font-size: 0.82rem; color: var(--navy-muted); cursor: pointer; }
     .legal-link:hover { color: var(--blue); text-decoration: underline; }
 
@@ -549,7 +629,7 @@
     .dn-rev-hero { background: linear-gradient(135deg, #5a1824 0%, #9b5a0c 100%); color: #fff; border-radius: 14px; padding: 14px; }
 
     /* Legal Modal */
-    .legal-card { background: var(--white); border-radius: var(--radius); max-width: 620px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 28px 30px; box-shadow: var(--shadow-md); color: var(--navy); }
+    .legal-card { background: var(--white); border-radius: var(--radius); max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 28px 30px; box-shadow: var(--shadow-md); color: var(--navy); }
     .legal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .legal-head h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); }
     .legal-x { background: var(--surface); border: 1px solid var(--border); color: var(--navy); width: 32px; height: 32px; border-radius: 8px; font-size: 20px; cursor: pointer; display: grid; place-items: center; line-height: 1; }
@@ -576,7 +656,6 @@
   </style>
 </head>
 <body>
-
   <!-- NAVBAR -->
   <header>
     <div class="container nav">
@@ -599,7 +678,7 @@
       <nav class="nav-links">
         <a href="#products">Products</a>
         <a href="#why-us">Why Us</a>
-        <a href="#process">Process</a>
+        <a href="#about">About</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -624,7 +703,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#products" onclick="toggleMenu()">Products</a>
       <a href="#why-us" onclick="toggleMenu()">Why Us</a>
-      <a href="#process" onclick="toggleMenu()">Process</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
       <a href="#pricing" onclick="toggleMenu()">Pricing</a>
       <a href="#faq" onclick="toggleMenu()">FAQ</a>
       <a href="#contact" onclick="toggleMenu()">Contact</a>
@@ -635,20 +714,21 @@
   <section class="hero" id="top">
     <div class="container hero-inner">
       <div class="eyebrow">Custom Management Web Apps &amp; Business Portals</div>
-      <h1>Run Your Business Without Registers or Monthly Rent</h1>
+      <h1>Smart Software for Business Operations</h1>
       <p>
         Fast, mobile-first management apps for libraries, dance academies, gyms, and local businesses—running directly on your own Google Sheets and Google Drive so you always own 100% of your data.
       </p>
       <div class="hero-cta">
         <a href="#products" class="btn btn-primary">Explore Products &amp; Previews</a>
-        <a href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20discuss%20a%20management%20app%20for%20my%20business." target="_blank" class="btn btn-outline">
+        <a href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20request%20a%20free%20demo%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-outline">
           Chat on WhatsApp
         </a>
       </div>
       <div class="hero-meta">
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Starts at ₹6,999 One-Time</span>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>100% Google Drive Ownership</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Optional Yearly Maintenance</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>3 Months Free Support</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>₹2,000+/yr Optional Care</span>
       </div>
     </div>
   </section>
@@ -659,7 +739,7 @@
       <div class="section-header">
         <span class="section-label">Products</span>
         <h2>Management Software Built for Daily Operations</h2>
-        <p>Preview mobile screens interactively or launch the live demos to test every feature firsthand.</p>
+        <p>Preview mobile screens interactively or launch the live demos to test every feature firsthand. Note: Sample/dummy records are shown in demos for preview only.</p>
       </div>
 
       <div class="grid-2">
@@ -743,7 +823,6 @@
       </div>
     </div>
   </section>
-
   <!-- WHY CHOOSE US -->
   <section class="section section-soft" id="why-us">
     <div class="container">
@@ -756,55 +835,190 @@
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <h3>100% Data Ownership &amp; Backup</h3>
-          <p>Every record lives directly in your own Google Sheets and Google Drive. We never store, access, or sell your customer data.</p>
+          <p>Every record lives directly in your own Google Sheets and Google Drive. You keep full access, version history, and CSV export control at all times.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h3>No Heavy Monthly Rent</h3>
-          <p>Pay once for your setup instead of recurring per-user SaaS charges. Optional yearly maintenance covers updates and priority support.</p>
+          <h3>One-Time Setup + Optional Care</h3>
+          <p>Pay once for your setup with 3 months of free initial support after handover. From Year 2, optional annual care starts at ₹2,000+/yr.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
           <h3>Mobile &amp; Desktop Ready</h3>
-          <p>Fast, responsive web apps that work smoothly on Android, iPhone, tablets, and laptops—no heavy downloads required.</p>
+          <p>Works smoothly on Android, iPhone, tablets, and laptops—no heavy downloads or expensive computer upgrades required.</p>
+        </div>
+      </div>
+
+      <!-- COMPARISON TABLE -->
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Paper Registers</th>
+              <th>Generic Monthly Apps</th>
+              <th>KinachiTech</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data Ownership</strong></td>
+              <td>Risk of loss or damage</td>
+              <td>Stored on vendor server</td>
+              <td class="hi">100% Your Google Drive &amp; Sheets</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing Model</strong></td>
+              <td>Low upfront, high time cost</td>
+              <td>Heavy recurring monthly rent</td>
+              <td class="hi">One-time setup + optional ₹2,000+/yr care</td>
+            </tr>
+            <tr>
+              <td><strong>Fee Reminders</strong></td>
+              <td>Manual calls / tracking</td>
+              <td>Often paid add-on</td>
+              <td class="hi">1-tap WhatsApp reminders included</td>
+            </tr>
+            <tr>
+              <td><strong>Security</strong></td>
+              <td>Anyone can edit/tear pages</td>
+              <td>Shared login risks</td>
+              <td class="hi">Google Sign-In + 3-Digit Admin PIN</td>
+            </tr>
+            <tr>
+              <td><strong>Support</strong></td>
+              <td>None</td>
+              <td>Slow ticket queues</td>
+              <td class="hi">3 months free + direct WhatsApp support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US (DETAILED) -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About Us</span>
+        <h2>Empowering Local Businesses with Ownership-First Software</h2>
+        <p>Independent software studio built on transparency, data control, and direct founder-led support.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Who We Are</h3>
+          <p>
+            Founded by <strong>Aniket Kumar</strong> in <strong>Daltonganj, Palamu, Jharkhand</strong>, <strong>KinachiTech</strong> is an independent software studio focused on building fast, reliable, and easy-to-use management web applications for growing local businesses across India. From study libraries and dance academies to gyms, coaching centers, and local service brands, we help business owners move away from messy paper registers, scattered WhatsApp chats, and error-prone spreadsheets—without forcing them into expensive, complicated software subscriptions.
+          </p>
+          <p>
+            We believe modern technology should simplify daily operations, not lock you into another heavy monthly bill. Every solution we craft is mobile-first, tailored to your real workflow, and built around a single core promise: <strong>your business data should always remain 100% yours.</strong>
+          </p>
+
+          <div class="mv-grid">
+            <div class="mv-box">
+              <strong>Our Mission</strong>
+              <span>To digitize local Indian businesses with clean, custom-built web software that saves hours of manual tracking, improves fee collections, and works smoothly on any smartphone or computer.</span>
+            </div>
+            <div class="mv-box">
+              <strong>Our Vision</strong>
+              <span>To become the most trusted technology partner for independent business owners who value data ownership, transparent pricing, and direct human support over bloated enterprise platforms.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <h3>Founder's Note</h3>
+          <blockquote class="founder-quote">
+            "When I started KinachiTech, I noticed that most small business owners had only two choices: stick with paper registers or pay heavy monthly rent for generic software they didn't truly control. My goal is to give every library, academy, and local brand clean, custom-built software they can actually own—backed by honest pricing and direct support."
+          </blockquote>
+          <div class="founder-meta">
+            <strong>Aniket Kumar</strong>
+            Founder &amp; Developer, KinachiTech<br />
+            Daltonganj, Palamu, Jharkhand – 822101
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 01</div>
+          <h4>100% Google Drive Ownership</h4>
+          <p>Your records run directly on your own Google Sheets and Google Drive. Full access, exportability, and backup control stay with you.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 02</div>
+          <h4>Transparent Pricing</h4>
+          <p>Clear one-time setup fee with 3 months free initial support and optional ₹2,000+/yr annual care—no surprise per-user charges.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 03</div>
+          <h4>Security &amp; Controlled Access</h4>
+          <p>Google Identity Services authentication and 3-digit PIN protection for sensitive actions like fee renewals and record deletions.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 04</div>
+          <h4>Real-World Workflows</h4>
+          <p>Seat occupancy, batch-wise attendance, 30-day validity tracking, and 1-tap WhatsApp reminders built for daily business use.</p>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-stat">
+          <b>100%</b>
+          <span>Client Data Ownership</span>
+        </div>
+        <div class="trust-stat">
+          <b>7–10 Days</b>
+          <span>Business Days Delivery</span>
+        </div>
+        <div class="trust-stat">
+          <b>3 Months</b>
+          <span>Free Initial Support</span>
+        </div>
+        <div class="trust-stat">
+          <b>24-Hour SLA</b>
+          <span>WhatsApp &amp; Email (Mon–Sat)</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PROCESS -->
-  <section class="section" id="process">
+  <section class="section section-soft" id="process">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Process</span>
+        <span class="section-label">How It Works</span>
         <h2>Simple Three-Step Deployment</h2>
+        <p>From first demo to live handover in <strong>7–10 business days</strong> after approval.</p>
       </div>
       <div class="grid-3">
         <div class="step-card">
-          <div class="step-num">STEP 01</div>
-          <h3>Discuss Requirements</h3>
-          <p>Share your business type, fee plans, shifts, or custom workflow over WhatsApp or the inquiry form.</p>
+          <div class="step-num">STEP 01 • DAY 1</div>
+          <h3>View Demo &amp; Share Details</h3>
+          <p>Test our live demo and share your business name, fee plans, shifts, or custom workflow over WhatsApp or the inquiry form.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 02</div>
-          <h3>Build &amp; Review Demo</h3>
-          <p>We configure your branded app and share a working demo so you can verify every screen before final handover.</p>
+          <div class="step-num">STEP 02 • 7–10 BUSINESS DAYS</div>
+          <h3>Custom Build &amp; Sheet Setup</h3>
+          <p>We configure your branded app, connect your Google Sheet &amp; Drive, and verify every workflow before final handover.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 03</div>
-          <h3>Live Handover</h3>
-          <p>Your finalized app is connected directly to your own Google Sheet and Google Drive, giving you full control from day one.</p>
+          <div class="step-num">STEP 03 • HANDOVER</div>
+          <h3>Live Launch &amp; 3 Months Support</h3>
+          <p>Receive your live app with admin PIN control plus <strong>3 months of free initial support</strong> for bug fixes and sync checks.</p>
         </div>
       </div>
     </div>
   </section>
   <!-- PRICING -->
-  <section class="section section-soft" id="pricing">
+  <section class="section" id="pricing">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Pricing</span>
         <h2>Transparent One-Time Pricing</h2>
-        <p>Clear upfront costs with no hidden monthly software fees.</p>
+        <p>Clear upfront setup cost with <strong>3 months free initial support</strong> and optional <strong>₹2,000+/yr</strong> annual care.</p>
       </div>
       <div class="grid-3">
         <div class="price-card featured">
@@ -812,12 +1026,12 @@
           <h3>Starter Management App</h3>
           <p class="price-desc">Ideal for libraries, dance academies, and small studios.</p>
           <div class="price-amount">₹6,999</div>
-          <div class="price-sub">One-time setup cost</div>
+          <div class="price-sub">One-time setup • 3 months free support</div>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Complete Library or Dance web app</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Google Sheets &amp; Drive integration</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>1-tap WhatsApp fee reminders</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Custom branding &amp; admin login</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Custom branding &amp; admin PIN login</li>
           </ul>
           <a href="#contact" class="btn btn-primary" style="width:100%;">Get Started</a>
         </div>
@@ -826,7 +1040,7 @@
           <h3>Business Website</h3>
           <p class="price-desc">Clean corporate presence for local brands and services.</p>
           <div class="price-amount">₹5,999</div>
-          <div class="price-sub">Starting one-time cost</div>
+          <div class="price-sub">Starting one-time cost • 3 months free support</div>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Responsive mobile &amp; desktop design</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Inquiry form linked to Google Sheet</li>
@@ -840,7 +1054,7 @@
           <h3>Custom Business App</h3>
           <p class="price-desc">Built for gyms, coaching centers, hostels, or shops.</p>
           <div class="price-amount">₹9,999+</div>
-          <div class="price-sub">Based on required modules</div>
+          <div class="price-sub">Based on required modules • 3 months free support</div>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Custom dashboards &amp; multi-role access</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tailored billing, attendance &amp; reports</li>
@@ -853,28 +1067,31 @@
 
       <div class="maintenance-grid">
         <div class="maintenance-item">
-          <strong>Hosting &amp; Domain</strong>
-          Standard web hosting is included. Optional custom domains (e.g. .in / .com) are registered and renewed directly with your registrar.
+          <strong>Delivery Timeline</strong>
+          Final app handover takes 7–10 business days after demo approval and complete business details are received.
         </div>
         <div class="maintenance-item">
-          <strong>Customization Charges</strong>
-          Logo, business name, and fee plans are included. Extra modules beyond standard scope are quoted transparently before work begins.
+          <strong>No Hidden Customization Charges</strong>
+          Logo, business name, and fee plans are included. Extra modules beyond standard scope are quoted in writing before work starts.
         </div>
         <div class="maintenance-item">
-          <strong>Optional Yearly Maintenance</strong>
-          Covers priority WhatsApp support, minor UI updates, bug fixes, and Google Sheet integration health checks.
+          <strong>Optional Annual Care (₹2,000+/yr)</strong>
+          After 3 months free support, optional Year 2+ care covers priority WhatsApp support, minor updates, and Sheet/Script health checks.
         </div>
+      </div>
+      <div class="pricing-footnote">
+        Works on Android • iPhone • Tablet • Laptop &nbsp;|&nbsp; Optional Google Play Store publishing uses your own developer account ($25 one-time Google fee paid directly to Google).
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section section-soft" id="faq" style="padding-top:0;">
+  <section class="section section-soft" id="faq">
     <div class="container">
       <div class="section-header" style="margin-bottom:32px;">
         <span class="section-label">FAQ</span>
         <h2>Frequently Asked Questions</h2>
-        <p>Quick answers about data ownership, pricing, Play Store publishing, and setup.</p>
+        <p>Quick answers about data ownership, delivery time, support, and setup.</p>
       </div>
 
       <div class="faq-list">
@@ -888,7 +1105,14 @@
         <details class="faq-item">
           <summary>Is there a mandatory monthly fee after setup?</summary>
           <div class="faq-answer">
-            No. Starter Management Apps start at ₹6,999 one-time with no forced monthly rent. An optional annual maintenance plan is available if you want ongoing priority support, minor updates, and health checks.
+            No. First-year setup is one-time with <strong>3 months of free initial support</strong> after handover. From Year 2, optional annual care starts at <strong>₹2,000+/year</strong> (depending on scope) for priority WhatsApp support, minor updates, and Google Sheet/Script health checks.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How long does delivery take after I approve the demo?</summary>
+          <div class="faq-answer">
+            Standard delivery and live handover take <strong>7–10 business days</strong> after demo approval and receipt of your business details, logo, and fee plans.
           </div>
         </details>
 
@@ -909,14 +1133,7 @@
         <details class="faq-item">
           <summary>Why does testing live demos or submitting an inquiry ask for Google Sign-In?</summary>
           <div class="faq-answer">
-            Google Sign-In helps prevent automated spam inquiries and keeps demo access organized. You can also message us directly on WhatsApp at +91 91893 63717 for quick questions.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Can we customize batches, fee cycles, or add new modules later?</summary>
-          <div class="faq-answer">
-            Yes. Shifts, fee amounts, branding, and custom workflows are tailored during setup, and additional features can be quoted transparently whenever your business grows.
+            Google Sign-In helps prevent automated spam inquiries and keeps demo access organized. We store only essential session data in your browser (no ad-tracking cookies). You can also message us directly on WhatsApp at +91 91893 63717.
           </div>
         </details>
       </div>
@@ -929,17 +1146,17 @@
       <div class="section-header">
         <span class="section-label">Contact</span>
         <h2>Request a Demo or Custom Quote</h2>
-        <p>Send us your requirement or reach out directly via WhatsApp, email, or Instagram.</p>
+        <p>WhatsApp &amp; email inquiries answered within 24 hours (Mon–Sat).</p>
       </div>
 
       <div class="contact-grid">
         <div class="contact-info">
           <h3>Get in Touch</h3>
-          <p>We respond quickly on WhatsApp for demos, pricing details, and custom project discussions.</p>
+          <p>Reach out directly for live demo links, pricing details, or custom project discussions.</p>
 
           <div class="c-row">
             <div class="c-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-            <div><strong>WhatsApp / Phone</strong><a href="https://wa.me/919189363717" target="_blank">+91 91893 63717</a></div>
+            <div><strong>WhatsApp / Phone</strong><a href="tel:+919189363717">+91 91893 63717</a></div>
           </div>
 
           <div class="c-row">
@@ -949,16 +1166,16 @@
 
           <div class="c-row">
             <div class="c-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div><strong>Location</strong><span>Ranchi Road, Redma, Daltonganj, Palamu, Jharkhand 822101</span></div>
+            <div><strong>Location</strong><span>Daltonganj, Palamu, Jharkhand – 822101</span></div>
           </div>
 
           <div class="social-row" aria-label="Connect on social platforms">
-            <a class="social-circle" href="https://wa.me/919189363717" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+            <a class="social-circle" href="https://wa.me/919189363717" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
               </svg>
             </a>
-            <a class="social-circle" href="https://www.instagram.com/kinachitech" target="_blank" aria-label="Instagram" title="Instagram @kinachitech">
+            <a class="social-circle" href="https://www.instagram.com/kinachitech" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram @kinachitech">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="2" width="20" height="20" rx="5.5"/>
                 <circle cx="12" cy="12" r="4.5"/>
@@ -1003,7 +1220,8 @@
               <label for="inqMsg">Project Details</label>
               <textarea id="inqMsg" rows="3" placeholder="Tell us about your business or required features..."></textarea>
             </div>
-            <button type="submit" id="inqSubmitBtn" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
+            <button type="submit" id="inqSubmitBtn" class="btn btn-primary" style="width:100%; margin-bottom:10px;">Send Inquiry</button>
+            <a href="https://wa.me/919189363717?text=Hi%20Aniket%2C%20I%20saw%20KinachiTech%20and%20want%20a%20demo%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Chat on WhatsApp Instead</a>
             <div class="form-msg" id="inqStatus"></div>
           </form>
         </div>
@@ -1040,7 +1258,7 @@
           <ul>
             <li><a href="#products">Products</a></li>
             <li><a href="#why-us">Why Us</a></li>
-            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -1049,10 +1267,10 @@
         <div>
           <h4>Connect</h4>
           <ul>
-            <li><a href="https://wa.me/919189363717" target="_blank">+91 91893 63717</a></li>
+            <li><a href="https://wa.me/919189363717" target="_blank" rel="noopener">+91 91893 63717</a></li>
             <li><a href="mailto:kinachitech@gmail.com">kinachitech@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/kinachitech" target="_blank">Instagram: @kinachitech</a></li>
-            <li>Daltonganj, Jharkhand 822101</li>
+            <li><a href="https://www.instagram.com/kinachitech" target="_blank" rel="noopener">Instagram: @kinachitech</a></li>
+            <li>Daltonganj, Palamu, Jharkhand – 822101</li>
           </ul>
         </div>
       </div>
@@ -1078,7 +1296,7 @@
       <h3>Sign in with Google</h3>
       <p id="authModalReason">Continue with your Google account.</p>
       <div id="googleBtnModalWrap"></div>
-      <div class="auth-hint">Secure sign-in powered by Google.</div>
+      <div class="auth-hint">Secure sign-in powered by Google. Essential session storage only; no ad-tracking cookies.</div>
     </div>
   </div>
 
@@ -1118,12 +1336,11 @@
   </div>
 
   <!-- FLOATING WHATSAPP -->
-  <a class="wa-float" href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20know%20more%20about%20your%20management%20apps." target="_blank" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+  <a class="wa-float" href="https://wa.me/919189363717?text=Hi%20Aniket%2C%20I%20saw%20KinachiTech%20and%20want%20a%20demo%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
     </svg>
   </a>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyyPE3PIjNrN1ZbBu1tjkNqEDnBT9apgTmEiyBcQjX2KJwD5MhsxCvLdhnhQFCx81Lk/exec";
     const GOOGLE_CLIENT_ID = "702351139314-b80vvvpnpjoqfiobe7cpi0lr35a1fn96.apps.googleusercontent.com";
@@ -1237,7 +1454,7 @@
         demoUrl: "library",
         slides: [
           {
-            caption: "Dashboard — Seat Occupancy & Monthly Revenue",
+            caption: "Dashboard — Seat Occupancy & Monthly Revenue (Sample Data)",
             html: `
               <div class="lib-ui">
                 <div class="lib-hdr">
@@ -1352,7 +1569,7 @@
         demoUrl: "dance",
         slides: [
           {
-            caption: "Studio Admin & Fee Portal Login",
+            caption: "Studio Admin & Fee Portal Login (Sample Data)",
             html: `
               <div class="dn-login-bg">
                 <div class="dn-login-card">
@@ -1482,27 +1699,33 @@
       privacy: {
         title: "Privacy Policy",
         html: `
-          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech</p>
+          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech (Founded by Aniket Kumar)</p>
           <h4>1. Inquiry Information</h4>
-          <p>When you sign in with Google and submit our inquiry form, we collect your name, Google email, mobile number, business type, and project details solely to contact you regarding your requested software demo or quote.</p>
-          <h4>2. Client App Data Ownership</h4>
-          <p>All management web applications built by KinachiTech run directly on the client's own Google Sheets and Google Drive. KinachiTech does not store, sell, or share your customer, student, or payment records.</p>
-          <h4>3. Contact</h4>
-          <p>For any privacy questions, email us at <strong>kinachitech@gmail.com</strong> or message on WhatsApp at <strong>+91 91893 63717</strong>.</p>
+          <p>When you sign in with Google and submit our inquiry form, we collect your name, Google email, mobile number, business type, and project details solely to respond to your demo request or quote within 24 hours (Mon–Sat).</p>
+          <h4>2. Cookies &amp; Local Storage (Essential Only)</h4>
+          <p>We use essential browser <code>localStorage</code> (<code>kinachi_user</code>) strictly to keep your Google Sign-In session active. KinachiTech does not use ad-tracking cookies or third-party behavioral ad networks.</p>
+          <h4>3. Google Drive &amp; Sheets Access Permissions</h4>
+          <p>Client management apps operate directly on the client's own Google Sheets and Google Drive using only the permissions required for their configured spreadsheets and scripts. KinachiTech does not sell, rent, or monetize client records.</p>
+          <h4>4. Data Backup &amp; Recovery</h4>
+          <p>Because data resides in your own Google Drive, clients should maintain periodic CSV/Excel exports and use Google Sheets Version History. KinachiTech is not liable for accidental deletions, unauthorized PIN sharing, or external script edits.</p>
+          <h4>5. Demo Disclaimer &amp; Contact</h4>
+          <p>Live previews and demos display sample/dummy records for preview only. For privacy requests, contact <strong>kinachitech@gmail.com</strong> or <strong>+91 91893 63717</strong>.</p>
         `
       },
       terms: {
         title: "Terms & Conditions",
         html: `
-          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech</p>
-          <h4>1. Pricing &amp; Ownership</h4>
-          <p>Standard management apps start at ₹6,999 one-time setup cost with no mandatory monthly software subscription. Custom modules and business websites are quoted based on scope.</p>
-          <h4>2. Optional Yearly Maintenance</h4>
-          <p>Ongoing support, minor updates, bug fixes, and Google Sheet integration checks are available under an optional annual maintenance plan.</p>
-          <h4>3. Delivery &amp; Handover</h4>
-          <p>After demo approval and full payment, the final application is configured on the client's Google account. Major feature additions beyond the agreed scope will be quoted separately.</p>
-          <h4>4. Contact</h4>
-          <p>KinachiTech — Ranchi Road, Redma, Daltonganj, Palamu, Jharkhand 822101.</p>
+          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech (Founded by Aniket Kumar)</p>
+          <h4>1. Pricing &amp; Data Ownership</h4>
+          <p>Standard management apps start at ₹6,999 one-time setup with <strong>3 months of free initial support</strong> after handover. Clients retain 100% ownership of their Google Sheets and Google Drive records.</p>
+          <h4>2. Delivery Timeline &amp; Scope Changes</h4>
+          <p>Standard delivery and live handover take <strong>7–10 business days</strong> after demo approval and receipt of required business details. Extra modules or custom workflows beyond the agreed scope require a written quote before work begins.</p>
+          <h4>3. Refund &amp; Cancellation Boundary</h4>
+          <p>Once a demo is approved and custom setup/configuration has started, one-time setup fees are non-refundable for completed milestones. Unused pre-build deposits (if any) are handled case-by-case in writing.</p>
+          <h4>4. Optional Annual Care (₹2,000+/yr)</h4>
+          <p>After the initial 3-month free support period, optional Year 2+ annual care starts at <strong>₹2,000+/year</strong> (depending on scope) for priority WhatsApp support, minor updates, and Sheet/Script health checks. Ongoing fixes are not guaranteed without an active care plan.</p>
+          <h4>5. Liability &amp; Location</h4>
+          <p>KinachiTech is not responsible for third-party outages (Google Workspace, telecom, or registrar downtime) or data loss from unbacked edits. Jurisdiction: <strong>Daltonganj, Palamu, Jharkhand – 822101</strong>.</p>
         `
       }
     };
@@ -1588,7 +1811,7 @@
       })
       .then(() => {
         status.className = 'form-msg ok';
-        status.textContent = 'Inquiry received. We will contact you on WhatsApp shortly.';
+        status.textContent = 'Inquiry received. We will contact you on WhatsApp within 24 hours.';
         status.style.display = 'block';
         document.getElementById('inquiryForm').reset();
       })
