@@ -307,6 +307,12 @@
     .form-msg.ok { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
     .form-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
+    /* IMAGE CAPTCHA BOX */
+    .captcha-box { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .captcha-canvas { flex: 1; height: 54px; border-radius: 9px; border: 1px solid var(--border); background: #f8fafc; display: block; }
+    .captcha-refresh { height: 54px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--navy); font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .captcha-refresh:hover { background: #e2e8f0; }
+
     footer { background: var(--surface); border-top: 1px solid var(--border); padding: 52px 0 26px; }
     .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
     @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
@@ -831,7 +837,7 @@
     </div>
   </section>
 
-  <!-- CONTACT (WITH HONEYPOT + FAKE NUMBER BLOCKER + MATH CAPTCHA MODAL + SVG SOCIAL LOGOS) -->
+  <!-- CONTACT (WITH HONEYPOT + FAKE NUMBER BLOCKER + IMAGE CAPTCHA MODAL + SVG SOCIAL LOGOS) -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header">
@@ -1024,18 +1030,21 @@
     </div>
   </div>
 
-  <!-- CAPTCHA MODAL (BOT CHECK ON SEND INQUIRY) -->
+  <!-- IMAGE CAPTCHA MODAL (CANVAS DISTORTED CODE) -->
   <div class="preview-backdrop" id="captchaModal" onclick="if(event.target === this) closeCaptchaModal()">
     <div class="auth-modal-card">
       <button type="button" class="auth-modal-close" onclick="closeCaptchaModal()" aria-label="Close">&times;</button>
       <div class="auth-modal-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
-      <h3>Quick Bot Check</h3>
-      <p>Solve this to confirm you're human and send your inquiry.</p>
+      <h3>Image Bot Check</h3>
+      <p>Type the distorted characters shown in the image below.</p>
       <form class="auth-form" onsubmit="verifyCaptchaAndSend(event)">
-        <label id="captchaQuestion" for="captchaAnswer">Loading...</label>
-        <input id="captchaAnswer" class="input" type="number" inputmode="numeric" required placeholder="Enter answer" />
+        <div class="captcha-box">
+          <canvas id="captchaCanvas" class="captcha-canvas" width="240" height="54"></canvas>
+          <button type="button" class="captcha-refresh" onclick="drawImageCaptcha()">↻ New</button>
+        </div>
+        <input id="captchaAnswer" class="input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter captcha text" />
         <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Confirm &amp; Send Inquiry</button>
       </form>
       <div id="captchaStatus" class="auth-status"></div>
@@ -1106,7 +1115,7 @@
     let pendingAction = null;
     let authMode = "login";
     let gisInitialized = false;
-    let expectedCaptchaSum = null;
+    let expectedCaptchaCode = "";
 
     /* ===== EXTRA SAFETY LAYER ===== */
     document.addEventListener("contextmenu", (e) => {
@@ -1488,7 +1497,7 @@
     /* ===== PHONE VALIDATION (BLOCKS 0000000000, REPEATS & FAKE SEQUENCES) ===== */
     function isValidIndianPhone(digits) {
       if (!/^[6-9]\d{9}$/.test(digits)) return false;
-      if (/^(\d)\1{9}$/.test(digits)) return false; // 0000000000, 9999999999, etc.
+      if (/^(\d)\1{9}$/.test(digits)) return false;
       const blocked = new Set([
         "1234567890",
         "0123456789",
@@ -1500,19 +1509,68 @@
       return !blocked.has(digits);
     }
 
-    /* ===== CAPTCHA MODAL ===== */
-    function openCaptchaModal() {
-      const a = Math.floor(Math.random() * 8) + 2;
-      const b = Math.floor(Math.random() * 8) + 1;
-      expectedCaptchaSum = a + b;
+    /* ===== REAL IMAGE CAPTCHA (CANVAS) ===== */
+    window.drawImageCaptcha = function() {
+      const canvas = document.getElementById("captchaCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      expectedCaptchaCode = code;
 
-      const q = document.getElementById("captchaQuestion");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Background tint
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#eff6ff");
+      grad.addColorStop(1, "#f8fafc");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Noise lines
+      for (let i = 0; i < 7; i++) {
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(37,99,235,0.28)" : "rgba(11,31,58,0.22)";
+        ctx.lineWidth = 1.2 + Math.random() * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * w, Math.random() * h);
+        ctx.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h);
+        ctx.stroke();
+      }
+
+      // Noise dots
+      for (let i = 0; i < 45; i++) {
+        ctx.fillStyle = "rgba(11,31,58,0.25)";
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+
+      // Distorted characters
+      for (let i = 0; i < code.length; i++) {
+        const ch = code.charAt(i);
+        const x = 24 + i * 33 + (Math.random() * 6 - 3);
+        const y = 34 + (Math.random() * 8 - 4);
+        const angle = (Math.random() * 0.44 - 0.22);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.font = `800 ${24 + Math.floor(Math.random() * 5)}px Inter, sans-serif`;
+        ctx.fillStyle = i % 2 === 0 ? "#0b1f3a" : "#1d4ed8";
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      }
+    };
+
+    function openCaptchaModal() {
       const ans = document.getElementById("captchaAnswer");
       const st = document.getElementById("captchaStatus");
-      q.textContent = `What is ${a} + ${b}? *`;
       ans.value = "";
       st.className = "auth-status";
       st.textContent = "";
+      drawImageCaptcha();
 
       document.getElementById("captchaModal").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -1526,21 +1584,23 @@
 
     window.verifyCaptchaAndSend = function(e) {
       e.preventDefault();
-      const userAns = Number(document.getElementById("captchaAnswer").value);
+      const userCode = document.getElementById("captchaAnswer").value.trim().toUpperCase();
       const st = document.getElementById("captchaStatus");
 
-      if (expectedCaptchaSum === null || userAns !== expectedCaptchaSum) {
+      if (!expectedCaptchaCode || userCode !== expectedCaptchaCode) {
         st.className = "auth-status err";
-        st.textContent = "Incorrect answer. Please try again.";
+        st.textContent = "Incorrect image captcha. A new image has been generated.";
+        drawImageCaptcha();
+        document.getElementById("captchaAnswer").value = "";
         return;
       }
 
-      expectedCaptchaSum = null;
+      expectedCaptchaCode = "";
       closeCaptchaModal();
       sendInquiryPayload(true);
     };
 
-    /* ===== INQUIRY FORM WITH SAFETY LAYER + FAKE NUMBER BLOCKER + CAPTCHA ===== */
+    /* ===== INQUIRY FORM WITH SAFETY LAYER + FAKE NUMBER BLOCKER + IMAGE CAPTCHA ===== */
     function validateInquiryFields() {
       const status = document.getElementById("inqStatus");
       const honeypot = document.getElementById("inqWebsite");
@@ -1609,6 +1669,7 @@
           phone: phoneVal,
           phoneVerified: false,
           captchaVerified: true,
+          captchaType: "image_canvas",
           business: bizVal,
           message: msgVal.slice(0, 1000),
           source: location.hostname || "kinachitech.in"
