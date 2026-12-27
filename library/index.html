@@ -122,12 +122,12 @@
     .login-card h2 { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
     .login-card p { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
     .demo-hint {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #374151;
       font-size: 12px;
-      font-weight: 600;
-      padding: 8px 10px;
+      font-weight: 500;
+      padding: 9px 12px;
       border-radius: 10px;
       text-align: center;
       margin-bottom: 14px;
@@ -541,16 +541,16 @@
       </div>
       <h2>DEMO LIBRARY</h2>
       <p>Owner &amp; Admin Management Login</p>
-      <div class="demo-hint">✨ Demo Mode: ID &amp; Password pehle se bhara hai — seedha Sign In dabayein (PIN: 229)</div>
-      <div class="login-error" id="loginError">Invalid Admin ID or Password!</div>
+      <div class="demo-hint">Protected demo workspace. Enter your Admin ID, password, and authorization PIN to continue.</div>
+      <div class="login-error" id="loginError">Invalid Admin ID or Password.</div>
       <form onsubmit="handleLogin(event)">
         <div class="login-field">
-          <label>Admin User ID</label>
-          <input type="text" id="loginUser" class="input" value="KINACHI TECH" required autocomplete="username" />
+          <label for="loginUser">Admin User ID</label>
+          <input type="text" id="loginUser" class="input" value="" placeholder="Enter Admin User ID" required autocomplete="username" />
         </div>
         <div class="login-field">
-          <label>Password / PIN</label>
-          <input type="password" id="loginPass" class="input" value="KINACHI DEMO" required autocomplete="current-password" />
+          <label for="loginPass">Password / PIN</label>
+          <input type="password" id="loginPass" class="input" value="" placeholder="Enter password or PIN" required autocomplete="current-password" />
         </div>
         <button type="submit" class="act-btn act-paid" style="width:100%; padding:12px; font-size:14px; margin-top:4px;">Sign In</button>
       </form>
@@ -684,14 +684,14 @@
       <form id="memberForm" onsubmit="saveMember(event)">
         <input type="hidden" id="memberId" />
         <div class="form-grid">
-          <div class="fg full"><label>Student Full Name *</label><input type="text" id="mName" class="input" required placeholder="e.g. Gautam Ravi" /></div>
-          <div class="fg"><label>WhatsApp Mobile *</label><input type="tel" id="mMobile" class="input" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" /></div>
-          <div class="fg"><label>Seat Number</label><input type="text" id="mSeat" class="input" placeholder="e.g. 12" /></div>
-          <div class="fg"><label>Batch Shift *</label><input type="text" id="mShift" class="input" required placeholder="e.g. 8AM-8PM" /></div>
-          <div class="fg"><label>Monthly Fee (₹) *</label><input type="number" id="mFee" class="input" required value="800" min="0" /></div>
-          <div class="fg"><label>Joined Date *</label><input type="date" id="mJoin" class="input" required onchange="autoSetExpiry()" /></div>
-          <div class="fg"><label>Valid Till *</label><input type="date" id="mExpiry" class="input" required /></div>
-          <div class="fg full"><label>Payment Mode</label><select id="mMode"><option value="Cash">Cash</option><option value="UPI">UPI / Online</option></select></div>
+          <div class="fg full"><label for="mName">Student Full Name *</label><input type="text" id="mName" class="input" required placeholder="e.g. Demo Member 4" /></div>
+          <div class="fg"><label for="mMobile">WhatsApp Mobile *</label><input type="tel" id="mMobile" class="input" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" /></div>
+          <div class="fg"><label for="mSeat">Seat Number</label><input type="text" id="mSeat" class="input" placeholder="e.g. 12" /></div>
+          <div class="fg"><label for="mShift">Batch Shift *</label><input type="text" id="mShift" class="input" required placeholder="e.g. 8AM-8PM" /></div>
+          <div class="fg"><label for="mFee">Monthly Fee (₹) *</label><input type="number" id="mFee" class="input" required value="800" min="0" /></div>
+          <div class="fg"><label for="mJoin">Joined Date *</label><input type="date" id="mJoin" class="input" required onchange="autoSetExpiry()" /></div>
+          <div class="fg"><label for="mExpiry">Valid Till *</label><input type="date" id="mExpiry" class="input" required /></div>
+          <div class="fg full"><label for="mMode">Payment Mode</label><select id="mMode"><option value="Cash">Cash</option><option value="UPI">UPI / Online</option></select></div>
         </div>
         <div class="modal-foot">
           <button type="button" class="h-btn" onclick="closeModal('memberModal')">Cancel</button>
@@ -711,12 +711,12 @@
       <div class="modal-sub" id="renewSubText"></div>
       <form onsubmit="confirmRenew(event)">
         <div class="form-grid" style="margin-bottom: 14px;">
-          <div class="fg"><label>Amount Received (₹)</label><input type="number" id="rAmount" class="input" required min="0" /></div>
-          <div class="fg"><label>Payment Mode</label><select id="rMode"><option value="Cash">Cash</option><option value="UPI">UPI / Online</option></select></div>
+          <div class="fg"><label for="rAmount">Amount Received (₹)</label><input type="number" id="rAmount" class="input" required min="0" /></div>
+          <div class="fg"><label for="rMode">Payment Mode</label><select id="rMode"><option value="Cash">Cash</option><option value="UPI">UPI / Online</option></select></div>
           <div class="fg full">
-            <label>Authorization PIN (229) *</label>
-            <input type="password" id="rPin" class="input" value="229" inputmode="numeric" maxlength="6" required />
-            <div class="pin-err" id="rPinErr">Invalid Authorization PIN!</div>
+            <label for="rPin">Authorization PIN *</label>
+            <input type="password" id="rPin" class="input" value="" placeholder="Enter PIN" inputmode="numeric" maxlength="6" required />
+            <div class="pin-err" id="rPinErr">Invalid Authorization PIN.</div>
           </div>
         </div>
         <button type="submit" class="act-btn act-emerald" style="width:100%; padding:13px; font-size:14.5px; border-radius:12px;">Confirm Payment &amp; Extend Validity</button>
@@ -741,9 +741,9 @@
       <form id="delStep2" style="display:none;" onsubmit="confirmDelete(event)">
         <p class="modal-sub" id="delPinText"></p>
         <div class="fg" style="margin-bottom:14px;">
-          <label>Authorization PIN (229) *</label>
-          <input type="password" id="dPin" class="input" value="229" inputmode="numeric" maxlength="6" required />
-          <div class="pin-err" id="dPinErr">Invalid Authorization PIN!</div>
+          <label for="dPin">Authorization PIN *</label>
+          <input type="password" id="dPin" class="input" value="" placeholder="Enter PIN" inputmode="numeric" maxlength="6" required />
+          <div class="pin-err" id="dPinErr">Invalid Authorization PIN.</div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:10px;">
           <button type="button" class="act-btn" style="padding:11px;" onclick="closeModal('deleteModal')">Cancel</button>
@@ -763,9 +763,8 @@
           <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
       </div>
-      <h3>Sign in with Google</h3>
       <h3>Access Live Demo</h3>
-<p>Sign in with your Google account to continue.</p>
+      <p>Sign in with your Google account to continue.</p>
       <div id="ktGoogleBtn"></div>
       <a href="/" class="kt-gate-home">← Back to KinachiTech Home</a>
     </div>
@@ -779,7 +778,8 @@
       ACTION_PIN: "229"
     };
 
-    const STORE_KEY = "kinachi_lib_demo_data_v1";
+    const STORE_KEY = "kinachi_lib_demo_data_v2";
+    const SAFE_DUMMY_MOBILE = "0000000000";
 
     function addDaysYMD(days) {
       const d = new Date();
@@ -790,13 +790,13 @@
     function getSeedData() {
       return {
         members: [
-          { id: "LIB-101", name: "Rohan Kumar", mobile: "9876543210", seat_no: "12", shift: "8AM-8PM", join_date: addDaysYMD(-10), expiry_date: addDaysYMD(20), fee_amount: 800, payment_mode: "UPI" },
-          { id: "LIB-102", name: "Priya Sharma", mobile: "9876501234", seat_no: "07", shift: "6AM-2PM", join_date: addDaysYMD(-27), expiry_date: addDaysYMD(3), fee_amount: 600, payment_mode: "Cash" },
-          { id: "LIB-103", name: "Amit Verma", mobile: "9123456789", seat_no: "24", shift: "2PM-10PM", join_date: addDaysYMD(-35), expiry_date: addDaysYMD(-5), fee_amount: 700, payment_mode: "UPI" }
+          { id: "LIB-101", name: "Demo Member 1", mobile: SAFE_DUMMY_MOBILE, seat_no: "12", shift: "8AM-8PM", join_date: addDaysYMD(-10), expiry_date: addDaysYMD(20), fee_amount: 800, payment_mode: "UPI" },
+          { id: "LIB-102", name: "Demo Member 2", mobile: SAFE_DUMMY_MOBILE, seat_no: "07", shift: "6AM-2PM", join_date: addDaysYMD(-27), expiry_date: addDaysYMD(3), fee_amount: 600, payment_mode: "Cash" },
+          { id: "LIB-103", name: "Demo Member 3", mobile: SAFE_DUMMY_MOBILE, seat_no: "24", shift: "2PM-10PM", join_date: addDaysYMD(-35), expiry_date: addDaysYMD(-5), fee_amount: 700, payment_mode: "UPI" }
         ],
         payments: [
-          { member_id: "LIB-101", member_name: "Rohan Kumar", amount: 800, payment_mode: "UPI", payment_date: addDaysYMD(-10), valid_till: addDaysYMD(20) },
-          { member_id: "LIB-102", member_name: "Priya Sharma", amount: 600, payment_mode: "Cash", payment_date: addDaysYMD(-2), valid_till: addDaysYMD(3) }
+          { member_id: "LIB-101", member_name: "Demo Member 1", amount: 800, payment_mode: "UPI", payment_date: addDaysYMD(-10), valid_till: addDaysYMD(20) },
+          { member_id: "LIB-102", member_name: "Demo Member 2", amount: 600, payment_mode: "Cash", payment_date: addDaysYMD(-2), valid_till: addDaysYMD(3) }
         ]
       };
     }
@@ -826,7 +826,7 @@
       saveState();
       populateMonthDropdown();
       renderAll();
-      showToast("Demo data reset!");
+      showToast("Demo data reset.");
     }
 
     function toYMD(raw) {
@@ -847,7 +847,7 @@
     }
 
     function getInitials(name) {
-      const parts = String(name || "ST").trim().split(/\s+/);
+      const parts = String(name || "DM").trim().split(/\s+/);
       return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
@@ -875,6 +875,8 @@
 
     function logout() {
       sessionStorage.removeItem("lib_demo_auth");
+      document.getElementById("loginUser").value = "";
+      document.getElementById("loginPass").value = "";
       document.getElementById("appWrapper").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
     }
@@ -887,13 +889,13 @@
     }
 
     function configureSeats() {
-      const val = prompt("Total Library Seats enter karein:", CONFIG.TOTAL_SEATS);
+      const val = prompt("Enter total library seats:", CONFIG.TOTAL_SEATS);
       const num = parseInt(val, 10);
       if (num && num > 0) {
         CONFIG.TOTAL_SEATS = num;
         localStorage.setItem("demo_total_seats", num);
         renderAll();
-        showToast(`Total seats updated to ${num}`);
+        showToast(`Total seats updated to ${num}.`);
       }
     }
 
@@ -1000,6 +1002,20 @@
         </div>`).join("");
     }
 
+    function sendDemoReminder(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const digits = String(m.mobile || "").replace(/\D/g, "");
+      if (!digits || /^0+$/.test(digits)) {
+        showToast("Demo placeholder number — external WhatsApp redirect disabled.");
+        return;
+      }
+      const seatLabel = m.seat_no ? `Seat #${m.seat_no}` : "Unassigned";
+      const msg = `Hello *${m.name}*,\nYour library fee (₹${m.fee_amount}) is due/expiring on ${formatDisplayDate(m.expiry_date)}.\n*Seat:* ${seatLabel}\nThank you — DEMO LIBRARY`;
+      const waUrl = `https://wa.me/91${digits}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+    }
+
     function renderMembers() {
       const container = document.getElementById("memberCardsContainer");
       const q = document.getElementById("searchBox").value.toLowerCase().trim();
@@ -1016,8 +1032,6 @@
       container.innerHTML = filtered.map(m => {
         const st = getStatus(m.expiry_date);
         const seatLabel = m.seat_no ? `Seat #${escapeHtml(m.seat_no)}` : "Unassigned";
-        const msg = `Namaste *${m.name}*\nAapki library fee (₹${m.fee_amount}) due/expiring hai (${formatDisplayDate(m.expiry_date)}).\n*Seat:* ${seatLabel}\nDhanyawad! — DEMO LIBRARY`;
-        const waUrl = `https://wa.me/91${String(m.mobile).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
         const mJson = JSON.stringify(m).replace(/'/g, "&#39;");
         return `
           <div class="member-card">
@@ -1039,7 +1053,7 @@
             </div>
             <div class="mc-actions">
               <button class="act-btn act-paid" onclick='openRenewModal(${mJson})'>✓ Paid</button>
-              <a href="${waUrl}" target="_blank" class="act-btn act-wa">Reminder</a>
+              <button type="button" class="act-btn act-wa" onclick="sendDemoReminder('${escapeHtml(m.id)}')">Reminder</button>
               <button class="act-btn" onclick='openEditModal(${mJson})'>Edit</button>
               <button class="act-btn act-del" onclick='openDeleteModal(${mJson})'>Delete</button>
             </div>
@@ -1096,11 +1110,11 @@
       };
       if (id) {
         state.members = state.members.map(x => x.id === id ? obj : x);
-        showToast("Member updated!");
+        showToast("Member updated.");
       } else {
         state.members.unshift(obj);
         state.payments.push({ member_id: obj.id, member_name: obj.name, amount: obj.fee_amount, payment_mode: obj.payment_mode, payment_date: obj.join_date, valid_till: obj.expiry_date });
-        showToast("New member saved!");
+        showToast("New member saved.");
       }
       saveState();
       populateMonthDropdown();
@@ -1113,7 +1127,7 @@
       document.getElementById("renewSubText").innerHTML = `Member: <strong>${escapeHtml(m.name)}</strong> • Current Validity: <strong>${formatDisplayDate(m.expiry_date)}</strong> (+30 days).`;
       document.getElementById("rAmount").value = Number(m.fee_amount) || 0;
       document.getElementById("rMode").value = m.payment_mode === "UPI" ? "UPI" : "Cash";
-      document.getElementById("rPin").value = "229";
+      document.getElementById("rPin").value = "";
       document.getElementById("rPinErr").style.display = "none";
       document.getElementById("renewModal").classList.add("open");
     }
@@ -1121,7 +1135,8 @@
     function confirmRenew(e) {
       e.preventDefault();
       if (document.getElementById("rPin").value.trim() !== CONFIG.ACTION_PIN) {
-        document.getElementById("rPinErr").style.display = "block"; return;
+        document.getElementById("rPinErr").style.display = "block";
+        return;
       }
       const m = selectedRenewMember;
       const amt = Number(document.getElementById("rAmount").value) || 0;
@@ -1133,7 +1148,7 @@
       populateMonthDropdown();
       renderAll();
       closeModal("renewModal");
-      showToast(`Validity extended till ${formatDisplayDate(newExp)}`);
+      showToast(`Validity extended till ${formatDisplayDate(newExp)}.`);
     }
 
     function openDeleteModal(m) {
@@ -1142,14 +1157,14 @@
       document.getElementById("delConfirmText").innerHTML = `Delete <strong>${escapeHtml(m.name)}</strong>?`;
       document.getElementById("delStep1").style.display = "block";
       document.getElementById("delStep2").style.display = "none";
-      document.getElementById("dPin").value = "229";
+      document.getElementById("dPin").value = "";
       document.getElementById("dPinErr").style.display = "none";
       document.getElementById("deleteModal").classList.add("open");
     }
 
     function showDeletePinStep() {
       document.getElementById("delModalTitle").textContent = "Authorization Required";
-      document.getElementById("delPinText").innerHTML = `Enter PIN (229) to delete <strong>${escapeHtml(selectedDeleteMember.name)}</strong>:`;
+      document.getElementById("delPinText").innerHTML = `Enter authorization PIN to delete <strong>${escapeHtml(selectedDeleteMember.name)}</strong>:`;
       document.getElementById("delStep1").style.display = "none";
       document.getElementById("delStep2").style.display = "block";
     }
@@ -1157,14 +1172,15 @@
     function confirmDelete(e) {
       e.preventDefault();
       if (document.getElementById("dPin").value.trim() !== CONFIG.ACTION_PIN) {
-        document.getElementById("dPinErr").style.display = "block"; return;
+        document.getElementById("dPinErr").style.display = "block";
+        return;
       }
       state.members = state.members.filter(x => x.id !== selectedDeleteMember.id);
       state.payments = state.payments.filter(p => p.member_id !== selectedDeleteMember.id);
       saveState();
       renderAll();
       closeModal("deleteModal");
-      showToast("Member deleted!");
+      showToast("Member deleted.");
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
