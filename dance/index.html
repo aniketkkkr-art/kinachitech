@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dance Class App Demo — KINACHI TECH</title>
-  <meta name="description" content="Explore the live Dance Class Management App demo by KINACHI TECH. Manage students, photo profiles, batch attendance, fee renewals, and WhatsApp reminders." />
+  <meta name="description" content="Explore the live Dance Class Management App demo by KINACHI TECH. Manage students, photo profiles, batch attendance, fee renewals, enquiries, and WhatsApp reminders." />
   <link rel="icon" type="image/svg+xml" href="/kinachitech-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,14 +38,15 @@
       animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .kt-gate-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       background: #5a1824;
       color: #fbbf24;
       display: grid;
       place-items: center;
       margin: 0 auto 14px;
+      font-size: 26px;
     }
     .kt-gate-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
     .kt-gate-card p { font-size: 13px; color: #6b5359; margin-bottom: 20px; line-height: 1.5; }
@@ -97,7 +98,6 @@
     }
     input, textarea, select { -webkit-user-select: text; user-select: text; }
 
-    /* ANIMATIONS */
     @keyframes popIn {
       from { opacity: 0; transform: translateY(14px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -107,9 +107,9 @@
       50% { transform: translateY(-5px); }
     }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(90, 24, 36, 0.35); }
-      70% { box-shadow: 0 0 0 10px rgba(90, 24, 36, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(90, 24, 36, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
     /* LOGIN SCREEN */
@@ -132,17 +132,17 @@
       animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .login-icon {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: var(--maroon);
       color: var(--gold);
       display: grid;
       place-items: center;
       margin: 0 auto 14px;
-      font-size: 28px;
+      font-size: 32px;
       animation: floatSlow 3.6s ease-in-out infinite;
-      border: 2px solid rgba(251, 191, 36, 0.45);
+      border: 2px solid rgba(251, 191, 36, 0.55);
     }
     .login-card h2 { text-align: center; font-size: 20px; font-weight: 800; color: var(--maroon); }
     .login-card p { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
@@ -203,15 +203,15 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.7);
       color: var(--gold);
       display: grid;
       place-items: center;
-      font-size: 21px;
+      font-size: 24px;
       flex-shrink: 0;
     }
     .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: 0.01em; }
@@ -537,7 +537,6 @@
     }
     .fab-btn:hover { transform: translateY(-3px) scale(1.02); }
 
-    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -566,13 +565,7 @@
     .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
     .modal-sub { font-size: 13px; color: #5c464c; margin-bottom: 16px; line-height: 1.5; }
 
-    /* PHOTO PICKER (MATCHING UPLOADED SCREENSHOT) */
-    .photo-picker-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+    .photo-picker-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
     .photo-circle {
       position: relative;
       width: 96px;
@@ -585,18 +578,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #2563eb;
       transition: transform 0.2s ease, border-color 0.2s ease;
       overflow: visible;
     }
     .photo-circle:hover { transform: scale(1.04); border-color: var(--maroon); }
-    .photo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: none;
-    }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; }
     .photo-circle.has-photo img { display: block; }
     .photo-circle.has-photo .photo-placeholder { display: none; }
     .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: #1d4ed8; }
@@ -659,7 +645,7 @@
   <!-- LOGIN SCREEN (LOCKED DEMO CREDENTIALS) -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
-      <div class="login-icon">💃</div>
+      <div class="login-icon">🐼</div>
       <h2>KINACHI DANCE DEMO</h2>
       <p>Studio Owner &amp; Admin Management Login</p>
       <div class="demo-hint">Demo credentials are pre-filled and locked. Click <strong>Sign In</strong> to continue.</div>
@@ -686,7 +672,7 @@
     <header>
       <div class="header-top">
         <div class="brand">
-          <div class="brand-icon">💃</div>
+          <div class="brand-icon">🐼</div>
           <div>
             <h1>KINACHI DANCE DEMO</h1>
             <div class="sync-line">
@@ -804,16 +790,19 @@
       <!-- ENQUIRIES TAB -->
       <section id="enquiriesTab" class="tab-panel">
         <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">Trial &amp; Batch Enquiries</div>
+          <div class="card-head">
+            <div class="card-title">Trial &amp; Batch Enquiries</div>
+            <button class="act-btn act-paid" style="padding:8px 14px; font-size:12.5px;" onclick="openEnquiryModal()">+ Add Enquiry</button>
+          </div>
           <div id="enquiriesContainer"></div>
         </div>
       </section>
     </main>
 
-    <button class="fab-btn" onclick="openAddModal()"><span style="font-size:18px;">+</span> Add Student</button>
+    <button class="fab-btn" id="mainFabBtn" onclick="openAddModal()"><span style="font-size:18px;">+</span> Add Student</button>
   </div>
 
-  <!-- MODAL: ADD / EDIT STUDENT (MATCHING UPLOADED UI) -->
+  <!-- MODAL: ADD / EDIT STUDENT -->
   <div class="modal-backdrop" id="studentModal">
     <div class="modal">
       <div class="modal-head">
@@ -935,12 +924,60 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD ENQUIRY -->
+  <div class="modal-backdrop" id="enquiryModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">Add Trial / Batch Enquiry</h3>
+        <button class="close-btn" onclick="closeModal('enquiryModal')">&times;</button>
+      </div>
+      <form id="enquiryForm" onsubmit="saveEnquiry(event)">
+        <div class="form-grid">
+          <div class="fg full">
+            <label for="eName">Lead Full Name *</label>
+            <input type="text" id="eName" class="input" required placeholder="e.g. Trial Lead 3" />
+          </div>
+          <div class="fg full">
+            <label for="ePhone">Phone / WhatsApp (10 Digits)</label>
+            <input type="tel" id="ePhone" class="input" pattern="[0-9]{10}" maxlength="10" placeholder="Optional 10-digit number" />
+          </div>
+          <div class="fg">
+            <label for="eBatch">Interested Batch *</label>
+            <select id="eBatch" required>
+              <option value="Hip-Hop (6 PM)">Hip-Hop (6 PM)</option>
+              <option value="Bollywood (5 PM)">Bollywood (5 PM)</option>
+              <option value="Contemporary (7 PM)">Contemporary (7 PM)</option>
+              <option value="Kids Batch (4 PM)">Kids Batch (4 PM)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="eStatus">Status *</label>
+            <select id="eStatus" required>
+              <option value="Trial Booked">Trial Booked</option>
+              <option value="Follow-up Pending">Follow-up Pending</option>
+              <option value="Joined">Joined</option>
+              <option value="Not Interested">Not Interested</option>
+            </select>
+          </div>
+          <div class="fg full">
+            <label for="eNote">Note (Optional)</label>
+            <input type="text" id="eNote" class="input" placeholder="e.g. Wants Sunday trial class" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="h-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('enquiryModal')">Cancel</button>
+          <button type="submit" class="act-btn act-paid" style="padding:11px 22px;">Save Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <!-- Google Sign-In Gate Overlay -->
   <div id="ktAuthGate">
     <div class="kt-gate-card">
-      <div class="kt-gate-icon">💃</div>
+      <div class="kt-gate-icon">🐼</div>
       <h3>Access Dance Demo</h3>
       <p>Sign in with your Google account to continue.</p>
       <div id="ktGoogleBtn"></div>
@@ -991,8 +1028,8 @@
           { student_id: "DNC-102", student_name: "DEMO 2", amount: 1200, payment_mode: "Cash", payment_date: addDaysYMD(-2), valid_till: addDaysYMD(3) }
         ],
         enquiries: [
-          { name: "Trial Lead 1", batch: "Hip-Hop (6 PM)", status: "Trial Booked" },
-          { name: "Trial Lead 2", batch: "Kids Batch (4 PM)", status: "Follow-up Pending" }
+          { name: "Trial Lead 1", phone: "", batch: "Hip-Hop (6 PM)", status: "Trial Booked", note: "" },
+          { name: "Trial Lead 2", phone: "", batch: "Kids Batch (4 PM)", status: "Follow-up Pending", note: "" }
         ]
       };
     }
@@ -1108,6 +1145,17 @@
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
       btn.classList.add("active");
+
+      const fab = document.getElementById("mainFabBtn");
+      if (fab) {
+        if (tabId === "enquiriesTab") {
+          fab.innerHTML = `<span style="font-size:18px;">+</span> Add Enquiry`;
+          fab.onclick = openEnquiryModal;
+        } else {
+          fab.innerHTML = `<span style="font-size:18px;">+</span> Add Student`;
+          fab.onclick = openAddModal;
+        }
+      }
     }
 
     function jumpToFilter(code) {
@@ -1208,15 +1256,44 @@
         </div>`).join("");
     }
 
+    function buildReminderMessage(student) {
+      const st = getStatus(student.expiry_date);
+      const statusLine =
+        st.code === "EXPIRED"
+          ? "Your dance class membership has *expired*."
+          : st.code === "EXPIRING"
+          ? "Your dance class membership is *expiring soon*."
+          : "Friendly monthly fee reminder for your upcoming cycle.";
+
+      return [
+        `🐼 *KINACHI DANCE DEMO — Fee Reminder*`,
+        ``,
+        `Namaste *${student.name}*,`,
+        `${statusLine}`,
+        ``,
+        `• *Batch:* ${student.batch}`,
+        `• *Monthly Fee:* ₹${Number(student.fee_amount || 0).toLocaleString("en-IN")}`,
+        `• *Valid Till:* ${formatDisplayDate(student.expiry_date)}`,
+        ``,
+        `Please share the payment screenshot (UPI/Cash) once completed so we can keep your batch spot active without interruption.`,
+        ``,
+        `Thank you for dancing with us! ✨`,
+        `— *KINACHI DANCE DEMO*`
+      ].join("\n");
+    }
+
     function sendDemoReminder(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
+      const msg = buildReminderMessage(s);
       const digits = String(s.mobile || "").replace(/\D/g, "");
       if (!digits || /^0+$/.test(digits)) {
-        showToast("Demo placeholder number — external WhatsApp redirect disabled.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).catch(() => {});
+        }
+        showToast("Demo number detected — reminder message copied! Add a 10-digit number for WhatsApp.");
         return;
       }
-      const msg = `Hello *${s.name}*,\nYour dance class fee (₹${s.fee_amount}) is due/expiring on ${formatDisplayDate(s.expiry_date)}.\n*Batch:* ${s.batch}\nThank you — KINACHI DANCE DEMO`;
       window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
@@ -1278,18 +1355,62 @@
         return `
           <div class="tx-item">
             <div><div class="tx-name">${escapeHtml(s.name)} <span class="batch-chip">${escapeHtml(s.batch)}</span></div><div class="tx-meta">${st.badge} • ₹${Number(s.fee_amount) || 0}</div></div>
-            <button class="act-btn act-paid" onclick='openRenewModal(${sJson})'>Renew</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="act-btn act-wa" style="padding:7px 10px; font-size:12px;" onclick="sendDemoReminder('${escapeHtml(s.id)}')">Reminder</button>
+              <button class="act-btn act-paid" style="padding:7px 12px; font-size:12px;" onclick='openRenewModal(${sJson})'>Renew</button>
+            </div>
           </div>`;
       }).join("");
     }
 
     function renderEnquiriesTab() {
       const box = document.getElementById("enquiriesContainer");
-      box.innerHTML = (state.enquiries || []).map(e => `
-        <div class="tx-item">
-          <div><div class="tx-name">${escapeHtml(e.name)}</div><div class="tx-meta">${escapeHtml(e.batch)}</div></div>
-          <span class="batch-chip">${escapeHtml(e.status)}</span>
+      const list = state.enquiries || [];
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px 0; font-size:13px;">No enquiries yet. Click <strong>+ Add Enquiry</strong> to create one.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((e, idx) => `
+        <div class="tx-item" style="gap:10px;">
+          <div>
+            <div class="tx-name">${escapeHtml(e.name)}</div>
+            <div class="tx-meta">${escapeHtml(e.batch)}${e.phone ? " • " + escapeHtml(e.phone) : ""}${e.note ? " • " + escapeHtml(e.note) : ""}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span class="batch-chip">${escapeHtml(e.status)}</span>
+            <button type="button" class="act-btn act-del" style="padding:5px 9px; font-size:11.5px;" onclick="deleteEnquiry(${idx})">Delete</button>
+          </div>
         </div>`).join("");
+    }
+
+    function openEnquiryModal() {
+      document.getElementById("enquiryForm").reset();
+      document.getElementById("enquiryModal").classList.add("open");
+    }
+
+    function saveEnquiry(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById("eName").value.trim(),
+        phone: document.getElementById("ePhone").value.trim(),
+        batch: document.getElementById("eBatch").value,
+        status: document.getElementById("eStatus").value,
+        note: document.getElementById("eNote").value.trim()
+      };
+      if (!state.enquiries) state.enquiries = [];
+      state.enquiries.unshift(entry);
+      saveState();
+      renderEnquiriesTab();
+      closeModal("enquiryModal");
+      showToast("Enquiry added.");
+    }
+
+    function deleteEnquiry(idx) {
+      if (!confirm("Delete this enquiry?")) return;
+      state.enquiries.splice(idx, 1);
+      saveState();
+      renderEnquiriesTab();
+      showToast("Enquiry removed.");
     }
 
     function setPhotoPreview(dataUrl) {
