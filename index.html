@@ -129,10 +129,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
@@ -297,7 +295,7 @@
     .c-row strong { display: block; font-size: 0.84rem; }
     .c-row span, .c-row a { color: var(--navy-muted); font-size: 0.9rem; }
     .social-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
-    .social-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; transition: 0.18s ease; }
+    .social-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; color: var(--navy); transition: 0.18s ease; }
     .social-circle:hover { background: var(--blue); border-color: var(--blue); color: var(--white); transform: translateY(-2px); }
 
     .auth-notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 10px 12px; font-size: 0.82rem; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -318,7 +316,7 @@
     .foot-legal { display: flex; gap: 18px; }
     .legal-link:hover { color: var(--blue); text-decoration: underline; }
 
-    .preview-backdrop { position: fixed; inset: 0; background: rgba(11,31,58,0.76); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .preview-backdrop { position: fixed; inset: 0; background: rgba(11,31,58,0.78); backdrop-filter: blur(7px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px; }
     .preview-backdrop.open { display: flex; }
     .auth-modal-card { background: var(--white); border-radius: 18px; padding: 26px 24px; max-width: 400px; width: 100%; text-align: center; box-shadow: var(--shadow-md); position: relative; max-height: 92vh; overflow-y: auto; }
     .auth-modal-close { position: absolute; top: 14px; right: 14px; background: var(--surface); border: 1px solid var(--border); width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
@@ -344,18 +342,74 @@
     .welcome-sub { font-size: 0.78rem; color: var(--navy-muted); margin-bottom: 10px; }
     .welcome-actions { display: flex; gap: 8px; }
 
-    .preview-dialog { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; width: 100%; }
-    .preview-topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; color: var(--white); padding: 0 4px; }
+    /* SLEEK IPHONE-STYLE PREVIEW FRAME */
+    .preview-dialog { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 346px; width: 100%; }
+    .preview-topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; color: var(--white); padding: 0 4px; font-weight: 600; font-size: 0.94rem; }
     .preview-close { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: var(--white); width: 32px; height: 32px; border-radius: 50%; font-size: 19px; cursor: pointer; display: grid; place-items: center; }
-    .phone-frame { width: 312px; max-width: 100%; background: #0f172a; border-radius: 36px; padding: 11px; border: 2px solid #334155; }
-    .phone-notch { width: 92px; height: 15px; background: #0f172a; border-radius: 0 0 11px 11px; margin: 0 auto 6px; }
-    .phone-screen { background: #f4f6f8; border-radius: 24px; overflow-y: auto; height: 495px; display: flex; flex-direction: column; }
-    .phone-caption { font-size: 0.83rem; color: #e2e8f0; text-align: center; }
+    .phone-frame {
+      width: 318px; max-width: 100%;
+      background: linear-gradient(145deg, #1f2937, #0b1220);
+      border-radius: 44px; padding: 10px;
+      border: 2px solid #475569;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .phone-inner {
+      background: #f4f6f8;
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 530px;
+    }
+    .iphone-statusbar {
+      height: 30px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0f172a;
+      position: relative;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .dynamic-island {
+      width: 78px;
+      height: 19px;
+      background: #0b1220;
+      border-radius: 999px;
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      transform: translateX(-50%);
+    }
+    .phone-screen { flex: 1; overflow-y: auto; background: #f4f6f8; display: flex; flex-direction: column; }
+    .iphone-homebar {
+      height: 16px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-top: 1px solid rgba(0,0,0,0.04);
+    }
+    .iphone-homebar::after {
+      content: "";
+      width: 104px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+    .phone-caption { font-size: 0.82rem; color: #e2e8f0; text-align: center; }
     .preview-controls { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .nav-slide-btn { padding: 8px 16px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); color: var(--white); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .nav-slide-btn.next-btn { background: var(--blue); border-color: var(--blue); }
     .slide-counter { font-size: 0.82rem; color: #cbd5e1; font-weight: 600; }
 
+    /* LIBRARY PREVIEW UI */
     .lib-ui { background: #f4f6f8; min-height: 100%; color: #111827; padding-bottom: 14px; font-size: 11px; }
     .lib-hdr { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 12px 0; }
     .lib-hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -373,7 +427,7 @@
     .lib-kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .lib-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; }
     .lib-lbl { font-size: 8.5px; font-weight: 700; color: #6b7280; text-transform: uppercase; }
-    .lib-big { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .lib-big { font-size: 17px; font-weight: 800; margin-top: 2px; }
     .lib-big.gr { color: #059669; }
     .lib-sub { font-size: 8.5px; color: #6b7280; }
     .lib-strip { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 8px 4px; }
@@ -391,7 +445,12 @@
     .lib-btn.dk { background: #1b362d; color: #fff; border-color: #1b362d; }
     .lib-btn.wa { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
     .lib-btn.dl { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .lib-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 10px; }
+    .lib-row:last-child { border-bottom: none; }
+    .lib-bar { height: 7px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .lib-bar span { display: block; height: 100%; background: #059669; border-radius: 99px; }
 
+    /* DANCE PREVIEW UI */
     .dn-ui { background: #faf5f0; min-height: 100%; color: #3b1720; padding-bottom: 58px; font-size: 11px; position: relative; }
     .dn-login-bg { background: #4a121b; min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .dn-login-card { background: #fdfaf5; border-radius: 20px; padding: 20px 16px; width: 100%; text-align: center; }
@@ -400,14 +459,13 @@
     .dn-logo { width: 28px; height: 28px; border-radius: 50%; background: #742231; display: grid; place-items: center; font-size: 13px; color: #fbbf24; }
     .dn-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .dn-stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .dn-stat { background: #fff; border-radius: 11px; padding: 8px 4px; text-align: center; }
+    .dn-stat { background: #fff; border-radius: 11px; padding: 8px 4px; text-align: center; border: 1px solid #f0e6dc; }
     .dn-stat b { display: block; font-size: 13px; color: #5a1824; }
     .dn-stat small { font-size: 8px; color: #6b7280; }
-    .dn-bnav { position: sticky; bottom: 6px; margin: 8px 10px 0; background: #fff; border-radius: 22px; padding: 5px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 8px; }
+    .dn-card { background: #fff; border-radius: 11px; padding: 10px; border: 1px solid #f0e6dc; }
+    .dn-bnav { position: sticky; bottom: 6px; margin: 8px 10px 0; background: #fff; border-radius: 22px; padding: 5px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .dn-bnav div { padding: 5px 2px; border-radius: 16px; }
     .dn-bnav div.on { background: #5a1824; color: #fff; }
-
-    .wa-float { position: fixed; right: 22px; bottom: 64px; z-index: 90; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: var(--white); display: grid; place-items: center; box-shadow: 0 8px 22px rgba(37,99,235,0.35); font-weight: 700; font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -475,7 +533,7 @@
         <article class="product-card">
           <div class="product-top">
             <span class="product-tag">Library Management</span>
-            <span class="screen-count">2 Mobile Screens</span>
+            <span class="screen-count">4 Mobile Screens</span>
           </div>
           <h3>Library Management App</h3>
           <p>Track seat occupancy, shift admissions, 30-day fee validity, monthly revenue, and PIN-protected renewals in seconds.</p>
@@ -494,7 +552,7 @@
         <article class="product-card">
           <div class="product-top">
             <span class="product-tag">Dance Academy</span>
-            <span class="screen-count">2 Mobile Screens</span>
+            <span class="screen-count">4 Mobile Screens</span>
           </div>
           <h3>Dance Class Management App</h3>
           <p>Manage student profiles with photos, batch-wise attendance, expiring fees, trial enquiries, and UPI/Cash collections.</p>
@@ -816,7 +874,7 @@
     </div>
   </section>
 
-  <!-- CONTACT (WITH HONEYPOT ANTI-BOT FIELD) -->
+  <!-- CONTACT (WITH HONEYPOT ANTI-BOT FIELD + SVG SOCIAL LOGOS) -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header">
@@ -841,9 +899,15 @@
             <div><strong>Location</strong><span>Daltonganj, Palamu, Jharkhand – 822101</span></div>
           </div>
           <div class="social-row">
-            <a class="social-circle" href="https://wa.me/919189363717" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-            <a class="social-circle" href="https://www.instagram.com/kinachitech" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-            <a class="social-circle" href="mailto:kinachitech@gmail.com" aria-label="Email">@</a>
+            <a class="social-circle" href="https://wa.me/919189363717" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            </a>
+            <a class="social-circle" href="https://www.instagram.com/kinachitech" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="social-circle" href="mailto:kinachitech@gmail.com" aria-label="Email" title="Email">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
           </div>
         </div>
 
@@ -926,6 +990,7 @@
       </div>
     </div>
   </footer>
+
   <!-- WELCOME POPUP -->
   <div class="welcome-popup" id="welcomePopup" role="dialog" aria-label="Welcome Sign In">
     <button type="button" class="welcome-close" onclick="dismissWelcomePopup()" aria-label="Close">&times;</button>
@@ -999,27 +1064,33 @@
     </div>
   </div>
 
-  <!-- PREVIEW MODAL -->
+  <!-- SLEEK IPHONE PREVIEW MODAL -->
   <div class="preview-backdrop" id="previewModal" onclick="if(event.target === this) closeMobilePreview()">
     <div class="preview-dialog">
       <div class="preview-topbar">
         <div class="preview-topbar-title" id="previewAppTitle">App Preview</div>
         <button class="preview-close" onclick="closeMobilePreview()" aria-label="Close Preview">&times;</button>
       </div>
-      <div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen" id="previewScreenHost"></div></div>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <div class="iphone-statusbar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <span>5G 100%</span>
+          </div>
+          <div class="phone-screen" id="previewScreenHost"></div>
+          <div class="iphone-homebar"></div>
+        </div>
+      </div>
       <div class="phone-caption" id="previewCaption">Screen 1</div>
       <div class="preview-controls">
         <button class="nav-slide-btn" onclick="changeSlide(-1)">← Prev</button>
-        <span class="slide-counter" id="slideCounter">1 / 2</span>
+        <span class="slide-counter" id="slideCounter">1 / 4</span>
         <button class="nav-slide-btn next-btn" onclick="changeSlide(1)">Next →</button>
       </div>
       <a id="previewLiveLink" href="#" class="btn btn-outline btn-sm" style="width:100%;">Open Full Live Demo</a>
     </div>
   </div>
-
-  <!-- FLOATING WHATSAPP -->
-  <a class="wa-float" href="https://wa.me/919189363717?text=Hi%20Aniket%2C%20I%20saw%20KinachiTech%20and%20want%20a%20demo%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
@@ -1056,6 +1127,38 @@
     let pendingAction = null;
     let authMode = "login";
     let gisInitialized = false;
+
+    /* ===== EXTRA SAFETY LAYER (ANTI-INSPECT / COPY / SHORTCUTS) ===== */
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest("input, textarea, select")) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      const shift = e.shiftKey;
+
+      if (
+        e.key === "F12" ||
+        (ctrl && shift && (k === "i" || k === "j" || k === "c")) ||
+        (ctrl && (k === "u" || k === "s"))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+
+      if (e.key === "Escape") {
+        closeMobilePreview();
+        closeAuthModal();
+        closeResetModal();
+        dismissWelcomePopup();
+      }
+    });
 
     function decodeJwtPayload(token) {
       try {
@@ -1426,19 +1529,27 @@
       }
     }, 2500);
 
-    /* ===== MOBILE PREVIEWS ===== */
+    /* ===== 4-SCREEN MOBILE PREVIEWS (SAFE DUMMY DATA) ===== */
     const APP_PREVIEWS = {
       library: {
         title: "Library Management App",
         demoUrl: "library",
         slides: [
           {
-            caption: "Dashboard — Seat Occupancy & Monthly Revenue (Sample Data)",
-            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div><div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div></div><div class="lib-tabs"><div class="lib-tab on">▦ Dashboard</div><div class="lib-tab">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-kpi-row"><div class="lib-card"><div class="lib-lbl">Seat Occupancy</div><div class="lib-big">3 / 120</div><div class="lib-sub">117 seats vacant</div></div><div class="lib-card"><div class="lib-lbl">Monthly Revenue</div><div class="lib-big gr">₹3,800</div><div class="lib-sub">December 2026</div></div></div><div class="lib-strip"><div><b style="color:#059669">3</b><small>Active</small></div><div><b style="color:#d97706">0</b><small>Expiring Soon</small></div><div><b style="color:#dc2626">0</b><small>Expired</small></div></div></div></div>`
+            caption: "1. Dashboard — Seat Occupancy & Monthly Revenue (Sample Data)",
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div><div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div></div><div class="lib-tabs"><div class="lib-tab on">▦ Dashboard</div><div class="lib-tab">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-kpi-row"><div class="lib-card"><div class="lib-lbl">Seat Occupancy</div><div class="lib-big">3 / 120</div><div class="lib-sub">117 seats vacant</div></div><div class="lib-card"><div class="lib-lbl">Monthly Revenue</div><div class="lib-big gr">₹3,800</div><div class="lib-sub">December 2026</div></div></div><div class="lib-strip"><div><b style="color:#059669">3</b><small>Active</small></div><div><b style="color:#d97706">0</b><small>Expiring Soon</small></div><div><b style="color:#dc2626">0</b><small>Expired</small></div></div><div class="lib-card"><div class="lib-lbl">Quick Actions</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;"><div class="lib-btn dk">+ Add Member</div><div class="lib-btn">↻ Refresh Sheet</div></div></div></div></div>`
           },
           {
-            caption: "Members Directory — Shift, Fee & 1-Tap Reminder",
-            html: `<div class="lib-ui"><div class="lib-body"><div class="lib-m-card"><div class="lib-m-top"><div style="display:flex; gap:8px; align-items:center;"><div class="lib-av">AN</div><div><div style="font-weight:700; font-size:12px;">Aniket</div><div style="font-size:9px; color:#6b7280;">9122399027 • Seat #3</div></div></div><span class="lib-badge">Active • 27d left</span></div><div class="lib-det"><div><small>SHIFT</small><b>8AM-8PM</b></div><div><small>FEE</small><b>₹800 • Cash</b></div><div><small>JOINED</small><b>20 Dec 2026</b></div><div><small>VALID TILL</small><b>19 Jan 2027</b></div></div><div class="lib-acts"><div class="lib-btn dk">✓ Paid</div><div class="lib-btn wa">Reminder</div><div class="lib-btn">Edit</div><div class="lib-btn dl">Delete</div></div></div></div></div>`
+            caption: "2. Revenue Breakdown & Seat Utilization",
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">📊</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Analytics Overview</div></div></div></div><div class="lib-tabs"><div class="lib-tab on">▦ Dashboard</div><div class="lib-tab">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-card"><div class="lib-lbl">Revenue Breakdown (Cash vs UPI)</div><div class="lib-row"><span>Cash Payments</span><b style="color:#059669">₹1,600</b></div><div class="lib-row"><span>UPI / Online</span><b style="color:#2563eb">₹2,200</b></div><div class="lib-row"><span><strong>Total Collected</strong></span><b>₹3,800</b></div></div><div class="lib-card"><div class="lib-lbl">Seat Utilization</div><div style="display:flex; justify-content:space-between; font-size:10px; margin-top:6px;"><span>3 Occupied</span><b>2.5%</b></div><div class="lib-bar"><span style="width:18%;"></span></div><div style="font-size:8.5px; color:#6b7280; margin-top:6px;">117 vacant seats available across Morning &amp; Full-Day shifts.</div></div></div></div>`
+          },
+          {
+            caption: "3. Members Directory — Shift, Fee & 1-Tap Reminder",
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">👥</div><div><div class="lib-title">MEMBERS DIRECTORY</div><div class="lib-sync"><i class="lib-dot"></i>Sample Records</div></div></div></div><div class="lib-tabs"><div class="lib-tab">▦ Dashboard</div><div class="lib-tab on">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-m-card"><div class="lib-m-top"><div style="display:flex; gap:8px; align-items:center;"><div class="lib-av">D1</div><div><div style="font-weight:700; font-size:11.5px;">Demo Member 1</div><div style="font-size:9px; color:#6b7280;">0000000000 • Seat #3</div></div></div><span class="lib-badge">Active • 27d left</span></div><div class="lib-det"><div><small>SHIFT</small><b>8AM-8PM</b></div><div><small>FEE</small><b>₹800 • Cash</b></div><div><small>JOINED</small><b>20 Dec 2026</b></div><div><small>VALID TILL</small><b>19 Jan 2027</b></div></div><div class="lib-acts"><div class="lib-btn dk">✓ Paid</div><div class="lib-btn wa">Reminder</div><div class="lib-btn">Edit</div><div class="lib-btn dl">Delete</div></div></div><div class="lib-m-card"><div class="lib-m-top"><div style="display:flex; gap:8px; align-items:center;"><div class="lib-av">D2</div><div><div style="font-weight:700; font-size:11.5px;">Demo Member 2</div><div style="font-size:9px; color:#6b7280;">0000000000 • Seat #7</div></div></div><span class="lib-badge">Active • 18d left</span></div><div class="lib-det"><div><small>SHIFT</small><b>6AM-2PM</b></div><div><small>FEE</small><b>₹600 • UPI</b></div></div></div></div></div>`
+          },
+          {
+            caption: "4. Recent Transactions & PIN-Protected Actions",
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">🔒</div><div><div class="lib-title">TRANSACTIONS</div><div class="lib-sync"><i class="lib-dot"></i>3-Digit PIN Protected</div></div></div></div></div><div class="lib-body"><div class="lib-card"><div class="lib-lbl">Recent Payments</div><div class="lib-row"><span><b>Demo Member 1</b><br><small style="color:#6b7280">Seat #3 • Cash</small></span><b style="color:#059669">+₹800</b></div><div class="lib-row"><span><b>Demo Member 2</b><br><small style="color:#6b7280">Seat #7 • UPI</small></span><b style="color:#059669">+₹600</b></div><div class="lib-row"><span><b>Demo Member 3</b><br><small style="color:#6b7280">Seat #12 • UPI</small></span><b style="color:#059669">+₹800</b></div></div><div class="lib-card" style="background:#f8fbff; border-color:#bfdbfe;"><div class="lib-lbl" style="color:#1d4ed8;">Security Control</div><div style="font-size:9.5px; color:#334155; margin-top:4px;">Renewals, edits, and deletions require your 3-digit admin PIN to keep records safe.</div></div></div></div>`
           }
         ]
       },
@@ -1447,12 +1558,20 @@
         demoUrl: "dance",
         slides: [
           {
-            caption: "Studio Admin & Fee Portal Login (Sample Data)",
-            html: `<div class="dn-login-bg"><div class="dn-login-card"><div style="font-size:44px; margin-bottom:8px;">🐼</div><div style="font-size:14px; font-weight:800; color:#5a1824;">KINACHI DANCE DEMO</div><div style="background:#5a1824; color:#fff; padding:10px; border-radius:10px; font-weight:700; font-size:11px; margin-top:14px;">Sign In</div></div></div>`
+            caption: "1. Studio Admin & Fee Portal Login (Sample Data)",
+            html: `<div class="dn-login-bg"><div class="dn-login-card"><div style="font-size:42px; margin-bottom:8px;">💃</div><div style="font-size:14px; font-weight:800; color:#5a1824;">KINACHI DANCE DEMO</div><div style="font-size:9.5px; color:#6b7280; margin-top:4px;">Student Attendance &amp; Fee Portal</div><div style="background:#5a1824; color:#fff; padding:10px; border-radius:10px; font-weight:700; font-size:11px; margin-top:16px;">Sign In</div></div></div>`
           },
           {
-            caption: "Students & Daily Batch Attendance",
-            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div class="dn-stats3"><div class="dn-stat"><b>4</b><small>Students</small></div><div class="dn-stat"><b style="color:#0f766e">0</b><small>Present</small></div><div class="dn-stat"><b style="color:#dc2626">₹2,000</b><small>Pending</small></div></div></div><div class="dn-bnav"><div class="on">Students</div><div>Expiring</div><div>Enquiries</div><div>Revenue</div></div></div>`
+            caption: "2. Students & Daily Batch Attendance",
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 27 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div class="dn-stats3"><div class="dn-stat"><b>4</b><small>Students</small></div><div class="dn-stat"><b style="color:#0f766e">3</b><small>Present</small></div><div class="dn-stat"><b style="color:#dc2626">₹2,000</b><small>Pending</small></div></div><div class="dn-card"><div style="display:flex; justify-content:space-between; align-items:center;"><div><b style="font-size:11px;">Demo Student 1</b><div style="font-size:8.5px; color:#6b7280;">Hip-Hop • Evening Batch</div></div><span style="background:#ecfdf5; color:#059669; padding:2px 7px; border-radius:99px; font-size:8.5px; font-weight:700;">Present</span></div></div></div><div class="dn-bnav"><div class="on">Students</div><div>Expiring</div><div>Enquiries</div><div>Revenue</div></div></div>`
+          },
+          {
+            caption: "3. Expiring Fees & 1-Tap WhatsApp Reminders",
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">⏰</div><div><div style="font-weight:800; font-size:10px;">EXPIRING FEES</div><div style="font-size:8px; color:#fde68a;">Follow-up Alerts</div></div></div></div><div class="dn-body"><div class="dn-card"><div style="display:flex; justify-content:space-between;"><b>Demo Student 2</b><span style="color:#dc2626; font-weight:700; font-size:9px;">Due in 2 days</span></div><div style="font-size:9px; color:#6b7280; margin:4px 0 8px;">Fee: ₹1,000 • Contemporary Batch</div><div style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; text-align:center; padding:6px; border-radius:8px; font-weight:700; font-size:9.5px;">Send WhatsApp Reminder</div></div></div><div class="dn-bnav"><div>Students</div><div class="on">Expiring</div><div>Enquiries</div><div>Revenue</div></div></div>`
+          },
+          {
+            caption: "4. Trial Enquiries & Monthly Revenue",
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💰</div><div><div style="font-weight:800; font-size:10px;">REVENUE &amp; LEADS</div><div style="font-size:8px; color:#fde68a;">December 2026</div></div></div></div><div class="dn-body"><div class="dn-card"><div style="display:flex; justify-content:space-between; font-size:10px; margin-bottom:6px;"><span>UPI Collections</span><b style="color:#2563eb">₹4,500</b></div><div style="display:flex; justify-content:space-between; font-size:10px;"><span>Cash Collections</span><b style="color:#059669">₹2,500</b></div></div><div class="dn-card"><b style="font-size:10px;">New Trial Enquiry</b><div style="font-size:9px; color:#6b7280; margin-top:2px;">Demo Lead • Bollywood Batch • Follow-up pending</div></div></div><div class="dn-bnav"><div>Students</div><div>Expiring</div><div>Enquiries</div><div class="on">Revenue</div></div></div>`
           }
         ]
       }
@@ -1490,15 +1609,6 @@
       document.getElementById("previewCaption").textContent = s.caption;
       document.getElementById("slideCounter").textContent = `${currentIndex + 1} / ${currentApp.slides.length}`;
     }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeMobilePreview();
-        closeAuthModal();
-        closeResetModal();
-        dismissWelcomePopup();
-      }
-    });
 
     window.toggleMenu = function() {
       document.getElementById("mobileDrawer").classList.toggle("open");
