@@ -53,9 +53,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Google Identity Services (GIS) -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-
   <style>
     :root {
       --white: #ffffff;
@@ -499,7 +496,7 @@
     .auth-modal-card {
       background: var(--white);
       border-radius: 18px;
-      padding: 28px 24px;
+      padding: 26px 24px;
       max-width: 400px;
       width: 100%;
       text-align: center;
@@ -534,14 +531,71 @@
       margin: 0 auto 12px;
     }
     .auth-modal-card h3 { font-size: 1.18rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .auth-modal-card p { font-size: 0.86rem; color: var(--navy-muted); margin-bottom: 18px; }
+    .auth-modal-card p { font-size: 0.85rem; color: var(--navy-muted); margin-bottom: 14px; }
 
-    .gis-btn-wrap {
-      display: flex;
+    .btn-google {
+      width: 100%;
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      margin: 12px 0;
-      min-height: 44px;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
+    .btn-google:hover { background: var(--surface); border-color: #cbd5e1; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.74rem;
+      color: var(--navy-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: var(--shadow-xs);
+    }
+    .auth-form { text-align: left; display: flex; flex-direction: column; gap: 10px; }
+    .auth-form .input { padding: 9px 12px; font-size: 0.88rem; }
     .auth-status {
       font-size: 0.8rem;
       padding: 8px 10px;
@@ -553,7 +607,7 @@
     }
     .auth-status.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; display: block; }
     .auth-status.ok { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; display: block; }
-    .auth-hint { font-size: 0.74rem; color: var(--navy-muted); margin-top: 14px; line-height: 1.45; }
+    .auth-hint { font-size: 0.74rem; color: var(--navy-muted); margin-top: 12px; }
 
     /* ===== MINI WELCOME SIGN-UP POP-UP ===== */
     .welcome-popup {
@@ -711,7 +765,8 @@
     }
     .wa-float:hover { transform: translateY(-2px); }
   </style>
-</head<body>
+</head>
+<body>
   <!-- NAVBAR -->
   <header>
     <div class="container nav">
@@ -741,13 +796,13 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="navSignInBtn" class="btn btn-outline btn-sm" onclick="openAuthModal('Sign in with your Google account.')">
+        <button type="button" id="navSignInBtn" class="btn btn-outline btn-sm" onclick="openAuthModal('Sign in with Google or Email/Password.')">
           Sign In
         </button>
         <div id="userPill" class="user-pill">
           <img id="userAvatar" src="" alt="User" />
           <span id="userNameShort">User</span>
-          <button type="button" onclick="logoutGoogleGIS()">Log Out</button>
+          <button type="button" onclick="logoutFirebase()">Log Out</button>
         </div>
         <a href="#contact" class="btn btn-primary btn-sm">Request Demo</a>
         <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
@@ -814,8 +869,8 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>3-digit PIN protection for Renew &amp; Delete</li>
           </ul>
           <div class="card-actions">
-            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('library'), 'Sign in with Google to preview mobile screens.')">Preview Screens</button>
-            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Sign in with Google to open the live Library demo.')">Open Live Demo</button>
+            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('library'), 'Sign in to preview mobile screens.')">Preview Screens</button>
+            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Sign in to open the live Library demo.')">Open Live Demo</button>
           </div>
         </article>
 
@@ -834,8 +889,8 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Monthly revenue &amp; UPI/Cash breakdown</li>
           </ul>
           <div class="card-actions">
-            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('dance'), 'Sign in with Google to preview mobile screens.')">Preview Screens</button>
-            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='dance'; }, 'Sign in with Google to open the live Dance demo.')">Open Live Demo</button>
+            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('dance'), 'Sign in to preview mobile screens.')">Preview Screens</button>
+            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='dance'; }, 'Sign in to open the live Dance demo.')">Open Live Demo</button>
           </div>
         </article>
 
@@ -940,7 +995,7 @@
               <td><strong>Security</strong></td>
               <td>Anyone can edit/tear pages</td>
               <td>Shared login risks</td>
-              <td class="hi">Google Identity Sign-In + 3-Digit PIN</td>
+              <td class="hi">Firebase Auth (Google + Email) + 3-Digit PIN</td>
             </tr>
             <tr>
               <td><strong>Support</strong></td>
@@ -1012,7 +1067,7 @@
         <div class="pillar-card">
           <div class="pillar-num">PILLAR 03</div>
           <h4>Security &amp; Controlled Access</h4>
-          <p>Google Identity Sign-In and 3-digit PIN protection for sensitive actions like fee renewals and record deletions.</p>
+          <p>Firebase authentication and 3-digit PIN protection for sensitive actions like fee renewals and record deletions.</p>
         </div>
         <div class="pillar-card">
           <div class="pillar-num">PILLAR 04</div>
@@ -1190,7 +1245,7 @@
         <details class="faq-item">
           <summary>Why does testing live demos or submitting an inquiry ask for Sign-In?</summary>
           <div class="faq-answer">
-            Sign-In (via Google Identity Services) helps prevent automated spam inquiries and keeps demo access organized. We store only essential session data in your browser (no ad-tracking cookies). You can also message us directly on WhatsApp at +91 91893 63717.
+            Sign-In (via Google or verified Email/Password) helps prevent automated spam inquiries and keeps demo access organized. We store only essential session data in your browser (no ad-tracking cookies). You can also message us directly on WhatsApp at +91 91893 63717.
           </div>
         </details>
       </div>
@@ -1250,8 +1305,8 @@
 
         <div class="form-card">
           <div id="formAuthNotice" class="auth-notice">
-            <span>Sign in with Google to send your inquiry.</span>
-            <button type="button" onclick="openAuthModal('Sign in with Google to send your inquiry.')">Sign In</button>
+            <span>Sign in to send your inquiry.</span>
+            <button type="button" onclick="openAuthModal('Sign in to send your inquiry.')">Sign In</button>
           </div>
           <form id="inquiryForm" onsubmit="submitInquiry(event)">
             <div class="fg">
@@ -1345,14 +1400,14 @@
   <div class="welcome-popup" id="welcomePopup" role="dialog" aria-label="Welcome Sign In">
     <button type="button" class="welcome-close" onclick="dismissWelcomePopup()" aria-label="Close">&times;</button>
     <div class="welcome-title">Try Live Demos Free</div>
-    <div class="welcome-sub">Sign in once with Google to unlock interactive Library &amp; Dance app demos and quick quotes.</div>
+    <div class="welcome-sub">Sign in once to unlock interactive Library &amp; Dance app demos and quick quotes.</div>
     <div class="welcome-actions">
-      <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="dismissWelcomePopup(); openAuthModal('Sign in with your Google account.');">Sign In</button>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="dismissWelcomePopup(); openAuthModal('Sign in with Google or Email/Password.');">Sign Up / In</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="dismissWelcomePopup()">Later</button>
     </div>
   </div>
 
-  <!-- GOOGLE IDENTITY SERVICES (GIS) AUTH MODAL -->
+  <!-- FIREBASE AUTH POPUP MODAL (GOOGLE + EMAIL/PASSWORD) -->
   <div class="preview-backdrop" id="authModal" onclick="if(event.target === this) closeAuthModal()">
     <div class="auth-modal-card">
       <button type="button" class="auth-modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
@@ -1362,12 +1417,53 @@
         </svg>
       </div>
       <h3>Welcome to KinachiTech</h3>
-      <p id="authModalReason">Sign in securely with your Google account.</p>
+      <p id="authModalReason">Sign in with Google or Email/Password.</p>
 
-      <div class="gis-btn-wrap" id="googleSignInBtnWrap"></div>
+      <button type="button" id="googleSignInBtn" class="btn-google" onclick="signInWithGoogleFirebase()">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+          <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+          <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+          <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">or</div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <form class="auth-form" id="emailAuthForm" onsubmit="handleEmailAuthSubmit(event)">
+        <div id="nameWrap" style="display:none;">
+          <input id="authName" class="input" type="text" placeholder="Full Name" />
+        </div>
+
+        <input id="authEmail" class="input" type="email" required placeholder="Email address" />
+
+        <div style="position:relative;">
+          <input id="authPass" class="input" type="password" required minlength="6" placeholder="Password (min 6 chars)" style="padding-right:52px;" />
+          <button type="button" onclick="togglePassVisibility('authPass', this)" aria-label="Show password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--navy-muted);font-size:0.78rem;font-weight:700;">Show</button>
+        </div>
+
+        <div id="confirmPassWrap" style="position:relative;display:none;">
+          <input id="authPassConfirm" class="input" type="password" minlength="6" placeholder="Confirm password (enter again)" style="padding-right:52px;" />
+          <button type="button" onclick="togglePassVisibility('authPassConfirm', this)" aria-label="Show confirm password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--navy-muted);font-size:0.78rem;font-weight:700;">Show</button>
+        </div>
+
+        <label id="termsWrap" style="display:none;align-items:flex-start;gap:8px;font-size:0.76rem;color:var(--navy-muted);font-weight:500;cursor:pointer;line-height:1.4;">
+          <input id="authTerms" type="checkbox" style="margin-top:2px;accent-color:var(--blue);" />
+          <span>I agree to the <a href="/terms" target="_blank" style="color:var(--blue);text-decoration:underline;">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank" style="color:var(--blue);text-decoration:underline;">Privacy Policy</a>.</span>
+        </label>
+
+        <button type="button" id="forgotPassBtn" onclick="handleForgotPassword()" style="background:none;border:none;color:var(--blue);font-size:0.78rem;font-weight:600;text-align:right;cursor:pointer;padding:0;">Forgot Password?</button>
+        <button type="submit" id="emailAuthSubmitBtn" class="btn btn-primary btn-sm" style="width:100%;">Sign In with Email</button>
+      </form>
 
       <div id="authStatusBox" class="auth-status"></div>
-      <div class="auth-hint">Safe Google Sign-In • No Firebase redirect • No ad tracking.</div>
+      <div class="auth-hint">Safe sign-in • No ad tracking.</div>
     </div>
   </div>
 
@@ -1401,29 +1497,45 @@
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
     </svg>
   </a>
-  <script>
-    const GIS_CLIENT_ID = "702351139314-b80vvvpnpjoqfiobe7cpi0lr35a1fn96.apps.googleusercontent.com";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
     const API_URL = "https://script.google.com/macros/s/AKfycbx5EgPerHl-197Ai9TpjVyfdPVkU3vMAIkzIbhLeMpA1UWtomxpExrtAKdn2-C75z2D/exec";
-    const SESSION_KEY = "kinachi_gis_user_v1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7bglh9KAOZZk4BsMqLUEuzoYvTuNeN9s",
+      authDomain: "kinachitech-1293e.firebaseapp.com",
+      projectId: "kinachitech-1293e",
+      storageBucket: "kinachitech-1293e.firebasestorage.app",
+      messagingSenderId: "32791893162",
+      appId: "1:32791893162:web:2d1d39bec17a3d4509ecd3",
+      measurementId: "G-7HF41THBKK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
 
     let currentUser = null;
     let pendingAction = null;
-    let gisInitialized = false;
+    let authMode = "login";
 
-    function decodeJwtPayload(token) {
-      try {
-        const base64Url = token.split(".")[1];
-        const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-        const jsonPayload = decodeURIComponent(
-          atob(base64)
-            .split("")
-            .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-            .join("")
-        );
-        return JSON.parse(jsonPayload);
-      } catch (e) {
-        return null;
-      }
+    function isUserVerified(user) {
+      if (!user) return false;
+      const isGoogle = user.providerData?.some(p => p.providerId === "google.com");
+      return Boolean(user.emailVerified || isGoogle);
     }
 
     function showAuthStatus(msg, type = "err") {
@@ -1438,9 +1550,39 @@
       box.textContent = "";
     }
 
-    function logUserToSheet(user) {
-      if (!user || !user.email) return;
-      const guardKey = "kinachi_logged_" + (user.sub || user.email);
+    window.togglePassVisibility = function(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Hide" : "Show";
+    };
+
+    window.switchAuthTab = function(mode) {
+      authMode = mode;
+      clearAuthStatus();
+      const isSignup = mode === "signup";
+      document.getElementById("tabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("tabSignup").classList.toggle("active", isSignup);
+
+      document.getElementById("nameWrap").style.display = isSignup ? "block" : "none";
+      document.getElementById("authName").required = isSignup;
+
+      document.getElementById("confirmPassWrap").style.display = isSignup ? "block" : "none";
+      const confirmInp = document.getElementById("authPassConfirm");
+      confirmInp.required = isSignup;
+      if (!isSignup) confirmInp.value = "";
+
+      document.getElementById("termsWrap").style.display = isSignup ? "flex" : "none";
+      document.getElementById("authTerms").required = isSignup;
+
+      document.getElementById("forgotPassBtn").style.display = isSignup ? "none" : "block";
+      document.getElementById("emailAuthSubmitBtn").textContent =
+        isSignup ? "Create Account & Verify" : "Sign In with Email";
+    };
+
+    function logUserToSheet(user, providerName = "password") {
+      if (!user || !isUserVerified(user)) return;
+      const guardKey = "kinachi_logged_" + user.uid;
       if (sessionStorage.getItem(guardKey)) return;
       sessionStorage.setItem(guardKey, "1");
 
@@ -1450,10 +1592,10 @@
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({
           type: "user_login",
-          uid: user.sub || "",
+          uid: user.uid,
           email: user.email || "",
-          name: user.name || "",
-          provider: "google_gis",
+          name: user.displayName || "",
+          provider: providerName,
           verified: true
         })
       }).catch(() => {});
@@ -1466,28 +1608,27 @@
       const nameInput = document.getElementById("inqName");
       const welcome = document.getElementById("welcomePopup");
 
-      if (currentUser && currentUser.email) {
+      if (currentUser && isUserVerified(currentUser)) {
         signInBtn.style.display = "none";
         userPill.style.display = "inline-flex";
-        const label = currentUser.name
-          ? currentUser.name.split(" ")[0]
-          : currentUser.email.split("@")[0];
+        const label = currentUser.displayName
+          ? currentUser.displayName.split(" ")[0]
+          : (currentUser.email || "User").split("@")[0];
         document.getElementById("userNameShort").textContent = label;
-
         const avatar = document.getElementById("userAvatar");
-        if (currentUser.picture) {
-          avatar.src = currentUser.picture;
+        if (currentUser.photoURL) {
+          avatar.src = currentUser.photoURL;
           avatar.style.display = "block";
         } else {
           avatar.style.display = "none";
         }
-
         if (notice) notice.style.display = "none";
-        if (nameInput && !nameInput.value && currentUser.name) {
-          nameInput.value = currentUser.name;
+        if (nameInput && !nameInput.value && currentUser.displayName) {
+          nameInput.value = currentUser.displayName;
         }
         if (welcome) welcome.classList.remove("show");
-        logUserToSheet(currentUser);
+        const prov = currentUser.providerData?.[0]?.providerId || "password";
+        logUserToSheet(currentUser, prov);
       } else {
         signInBtn.style.display = "inline-flex";
         userPill.style.display = "none";
@@ -1495,63 +1636,11 @@
       }
     }
 
-    function handleGoogleCredentialResponse(response) {
-      clearAuthStatus();
-      const payload = decodeJwtPayload(response.credential);
-      if (!payload || !payload.email) {
-        showAuthStatus("Google account details read nahi ho sake. Dobara try karo.", "err");
-        return;
-      }
-
-      currentUser = {
-        sub: payload.sub || "",
-        email: payload.email || "",
-        name: payload.name || "",
-        picture: payload.picture || ""
-      };
-
-      try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
-      } catch (e) {}
-
-      updateAuthUI();
-      closeAuthModal();
-      runPendingAction();
-    }
-
-    function renderGoogleButton() {
-      const wrap = document.getElementById("googleSignInBtnWrap");
-      if (!wrap) return;
-      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-        showAuthStatus("Google Sign-In load ho raha hai... ek second baad dobara try karo.", "err");
-        return;
-      }
-
-      if (!gisInitialized) {
-        window.google.accounts.id.initialize({
-          client_id: GIS_CLIENT_ID,
-          callback: handleGoogleCredentialResponse,
-          auto_select: false
-        });
-        gisInitialized = true;
-      }
-
-      wrap.innerHTML = "";
-      window.google.accounts.id.renderButton(wrap, {
-        theme: "outline",
-        size: "large",
-        shape: "pill",
-        text: "continue_with",
-        width: 310
-      });
-    }
-
     window.openAuthModal = function(reason) {
       if (reason) document.getElementById("authModalReason").textContent = reason;
       clearAuthStatus();
       document.getElementById("authModal").classList.add("open");
       document.body.style.overflow = "hidden";
-      renderGoogleButton();
     };
 
     window.closeAuthModal = function() {
@@ -1560,11 +1649,98 @@
     };
 
     window.requireAuth = function(callback, reason) {
-      if (currentUser && currentUser.email) {
+      if (currentUser && isUserVerified(currentUser)) {
         callback();
       } else {
         pendingAction = callback;
-        openAuthModal(reason || "Sign in with Google to continue.");
+        openAuthModal(reason || "Sign in to continue.");
+      }
+    };
+
+    window.signInWithGoogleFirebase = async function() {
+      clearAuthStatus();
+      const btn = document.getElementById("googleSignInBtn");
+      btn.disabled = true;
+      try {
+        const cred = await signInWithPopup(auth, googleProvider);
+        currentUser = cred.user;
+        updateAuthUI();
+        closeAuthModal();
+        runPendingAction();
+      } catch (err) {
+        showAuthStatus(err.message || "Google sign-in failed.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.handleForgotPassword = async function() {
+      clearAuthStatus();
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) {
+        showAuthStatus("Pehle upar apna email address daalo.", "err");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthStatus("Password reset link bhej diya gaya hai! Inbox ya Spam/Junk folder check karein.", "ok");
+      } catch (err) {
+        showAuthStatus(err.message || "Reset email send nahi hua.", "err");
+      }
+    };
+
+    window.handleEmailAuthSubmit = async function(e) {
+      e.preventDefault();
+      clearAuthStatus();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const btn = document.getElementById("emailAuthSubmitBtn");
+      btn.disabled = true;
+
+      try {
+        if (authMode === "signup") {
+          const fullName = document.getElementById("authName").value.trim();
+          const pass2 = document.getElementById("authPassConfirm").value;
+          const agreed = document.getElementById("authTerms").checked;
+
+          if (!fullName) {
+            showAuthStatus("Apna poora naam daalo.", "err");
+            btn.disabled = false;
+            return;
+          }
+          if (pass !== pass2) {
+            showAuthStatus("Dono passwords match nahi kar rahe. Dobara check karo.", "err");
+            btn.disabled = false;
+            return;
+          }
+          if (!agreed) {
+            showAuthStatus("Account banane ke liye Terms & Conditions aur Privacy Policy se agree karna zaroori hai.", "err");
+            btn.disabled = false;
+            return;
+          }
+
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: fullName });
+          await sendEmailVerification(cred.user);
+          showAuthStatus("Verification email sent by KinachiTech. Inbox mein na mile toh Spam/Junk folder check karein.", "ok");
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          await cred.user.reload();
+          if (!isUserVerified(cred.user)) {
+            await sendEmailVerification(cred.user);
+            showAuthStatus("Email verify nahi hua hai. Naya verification link bhej diya hai (Spam/Junk folder bhi check karein).", "err");
+            btn.disabled = false;
+            return;
+          }
+          currentUser = cred.user;
+          updateAuthUI();
+          closeAuthModal();
+          runPendingAction();
+        }
+      } catch (err) {
+        showAuthStatus(err.message || "Authentication failed.", "err");
+      } finally {
+        btn.disabled = false;
       }
     };
 
@@ -1576,36 +1752,18 @@
       }
     }
 
-    window.logoutGoogleGIS = function() {
-      const email = currentUser ? currentUser.email : "";
-      currentUser = null;
+    window.logoutFirebase = async function() {
       try {
-        localStorage.removeItem(SESSION_KEY);
+        await signOut(auth);
+        currentUser = null;
+        updateAuthUI();
       } catch (e) {}
-
-      if (window.google && window.google.accounts && window.google.accounts.id) {
-        window.google.accounts.id.disableAutoSelect();
-        if (email) {
-          try {
-            window.google.accounts.id.revoke(email, () => {});
-          } catch (e) {}
-        }
-      }
-      updateAuthUI();
     };
 
-    (function restoreSession() {
-      try {
-        const saved = localStorage.getItem(SESSION_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.email) {
-            currentUser = parsed;
-          }
-        }
-      } catch (e) {}
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user && isUserVerified(user) ? user : null;
       updateAuthUI();
-    })();
+    });
 
     /* ===== MINI WELCOME POP-UP (CLOSABLE, ONCE PER SESSION) ===== */
     window.dismissWelcomePopup = function() {
@@ -1615,7 +1773,7 @@
 
     setTimeout(() => {
       const dismissed = sessionStorage.getItem("kinachi_welcome_dismissed");
-      if (!dismissed && !(currentUser && currentUser.email)) {
+      if (!dismissed && !(currentUser && isUserVerified(currentUser))) {
         document.getElementById("welcomePopup").classList.add("show");
       }
     }, 2500);
@@ -1777,9 +1935,9 @@
 
     window.submitInquiry = function(e) {
       e.preventDefault();
-      if (!(currentUser && currentUser.email)) {
+      if (!(currentUser && isUserVerified(currentUser))) {
         pendingAction = sendInquiryPayload;
-        openAuthModal("Sign in with Google to send your inquiry.");
+        openAuthModal("Sign in with your verified email or Google to send your inquiry.");
         return;
       }
       sendInquiryPayload();
@@ -1787,4 +1945,3 @@
   </script>
 </body>
 </html>
-  
