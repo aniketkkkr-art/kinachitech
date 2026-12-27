@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KinachiTech — Smart Software for Business Operations</title>
-  <meta name="description" content="KinachiTech, founded by Aniket Kumar in Daltonganj, Palamu, Jharkhand, builds custom management web apps for libraries, dance academies, gyms, and local businesses. One-time setup starting at ₹6,999, 100% Google Drive ownership, 3 months free support, and optional ₹2,000+/yr care." />
+  <meta name="description" content="KinachiTech, founded by Aniket Kumar in Daltonganj, Palamu, Jharkhand, builds custom management web apps for libraries, dance academies, gyms, and local businesses. One-time setup starting at ₹6,999+, 100% Google Drive ownership, 3 months free support, and optional ₹3,600+/yr care." />
   <meta name="author" content="Aniket Kumar" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kinachitech.in/" />
@@ -15,9 +15,6 @@
   <meta property="og:description" content="Custom management web apps for libraries, dance academies, gyms &amp; local businesses. 100% Google Drive data ownership, 7–10 business days delivery, 3 months free support." />
   <meta property="og:url" content="https://kinachitech.in/" />
   <meta property="og:type" content="website" />
-
-  <!-- Google Identity Services -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <!-- Unified SEO Structured Data -->
   <script type="application/ld+json">
@@ -81,6 +78,12 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -124,7 +127,7 @@
       font-weight: 600;
       color: var(--navy);
     }
-    .user-pill img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .user-pill img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #e2e8f0; }
     .user-pill button {
       background: none;
       border: none;
@@ -180,6 +183,7 @@
       .nav-links, .nav-actions .btn-primary { display: none; }
       .menu-toggle { display: inline-flex; }
     }
+
     /* ===== HERO ===== */
     .hero {
       padding: 84px 0 72px;
@@ -252,7 +256,7 @@
     .card-actions.single { grid-template-columns: 1fr; }
     @media (max-width: 480px) { .card-actions { grid-template-columns: 1fr; } }
 
-    /* ===== ABOUT US (DETAILED AGENCY SECTION) ===== */
+    /* ===== ABOUT US ===== */
     .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; margin-bottom: 26px; }
     @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
     .about-card, .founder-card {
@@ -398,7 +402,7 @@
     .faq-item[open] summary { border-bottom: 1px solid var(--border); background: #f8fbff; }
     .faq-answer { padding: 16px 20px 18px; font-size: 0.9rem; color: var(--navy-muted); line-height: 1.65; }
 
-    /* ===== CONTACT & ROUND SOCIAL ICONS ===== */
+    /* ===== CONTACT & SOCIAL ===== */
     .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
     @media (max-width: 840px) { .contact-grid { grid-template-columns: 1fr; } }
     .contact-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
@@ -471,10 +475,10 @@
     footer ul a:hover { color: var(--navy); }
     .foot-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--navy-muted); }
     .foot-legal { display: flex; gap: 18px; flex-wrap: wrap; }
-    .legal-link { background: none; border: none; padding: 0; font-family: inherit; font-size: 0.82rem; color: var(--navy-muted); cursor: pointer; }
+    .legal-link { font-size: 0.82rem; color: var(--navy-muted); transition: color 0.15s ease; }
     .legal-link:hover { color: var(--blue); text-decoration: underline; }
 
-    /* ===== MODALS ===== */
+    /* ===== AUTH & PREVIEW MODALS ===== */
     .preview-backdrop {
       position: fixed;
       inset: 0;
@@ -492,8 +496,8 @@
     .auth-modal-card {
       background: var(--white);
       border-radius: 18px;
-      padding: 28px 24px;
-      max-width: 390px;
+      padding: 26px 24px;
+      max-width: 400px;
       width: 100%;
       text-align: center;
       box-shadow: var(--shadow-md);
@@ -515,20 +519,131 @@
       place-items: center;
     }
     .auth-modal-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: #eff6ff;
       color: var(--blue);
       display: grid;
       place-items: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
-    .auth-modal-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-    .auth-modal-card p { font-size: 0.88rem; color: var(--navy-muted); margin-bottom: 20px; }
-    #googleBtnModalWrap { display: flex; justify-content: center; min-height: 44px; }
-    .auth-hint { font-size: 0.76rem; color: var(--navy-muted); margin-top: 14px; }
+    .auth-modal-card h3 { font-size: 1.18rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .auth-modal-card p { font-size: 0.85rem; color: var(--navy-muted); margin-bottom: 16px; }
 
+    .auth-google-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .auth-google-btn:hover { background: var(--surface); border-color: #cbd5e1; }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 0.74rem;
+      color: var(--navy-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: var(--shadow-xs);
+    }
+    .auth-form { text-align: left; display: flex; flex-direction: column; gap: 10px; }
+    .auth-form .input { padding: 9px 12px; font-size: 0.88rem; }
+    .auth-status {
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .auth-status.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; display: block; }
+    .auth-status.ok { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; display: block; }
+    .auth-hint { font-size: 0.74rem; color: var(--navy-muted); margin-top: 12px; }
+
+    /* ===== MINI WELCOME SIGN-UP POP-UP ===== */
+    .welcome-popup {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 120;
+      width: 290px;
+      max-width: calc(100vw - 40px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      animation: slideUpPop 0.3s ease forwards;
+    }
+    .welcome-popup.show { display: block; }
+    @keyframes slideUpPop {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--navy-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 4px;
+    }
+    .welcome-close:hover { color: var(--navy); }
+    .welcome-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; padding-right: 18px; }
+    .welcome-sub { font-size: 0.78rem; color: var(--navy-muted); margin-bottom: 10px; line-height: 1.4; }
+    .welcome-actions { display: flex; gap: 8px; }
+
+    /* ===== PHONE PREVIEW MODAL ===== */
     .preview-dialog { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; width: 100%; }
     .preview-topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; color: var(--white); padding: 0 4px; }
     .preview-topbar-title { font-size: 0.94rem; font-weight: 600; }
@@ -628,14 +743,6 @@
     .dn-wa-btn { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; border-radius: 8px; padding: 6px 8px; font-size: 9px; font-weight: 700; text-align: center; }
     .dn-rev-hero { background: linear-gradient(135deg, #5a1824 0%, #9b5a0c 100%); color: #fff; border-radius: 14px; padding: 14px; }
 
-    /* Legal Modal */
-    .legal-card { background: var(--white); border-radius: var(--radius); max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 28px 30px; box-shadow: var(--shadow-md); color: var(--navy); }
-    .legal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .legal-head h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); }
-    .legal-x { background: var(--surface); border: 1px solid var(--border); color: var(--navy); width: 32px; height: 32px; border-radius: 8px; font-size: 20px; cursor: pointer; display: grid; place-items: center; line-height: 1; }
-    .legal-body h4 { font-size: 0.96rem; font-weight: 600; margin: 16px 0 6px; color: var(--navy); }
-    .legal-body p { font-size: 0.9rem; color: var(--navy-muted); margin-bottom: 10px; }
-
     /* Floating WhatsApp */
     .wa-float {
       position: fixed;
@@ -685,13 +792,13 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="navSignInBtn" class="btn btn-outline btn-sm" onclick="openAuthModal('Continue with your Google account.')">
+        <button type="button" id="navSignInBtn" class="btn btn-outline btn-sm" onclick="openAuthModal('Continue with Google or Email/Password.')">
           Sign In
         </button>
         <div id="userPill" class="user-pill">
           <img id="userAvatar" src="" alt="User" />
           <span id="userNameShort">User</span>
-          <button type="button" onclick="logoutGoogle()">Exit</button>
+          <button type="button" onclick="logoutFirebase()">Exit</button>
         </div>
         <a href="#contact" class="btn btn-primary btn-sm">Request Demo</a>
         <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
@@ -725,10 +832,10 @@
         </a>
       </div>
       <div class="hero-meta">
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Starts at ₹6,999 One-Time</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Starts at ₹6,999+ One-Time</span>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>100% Google Drive Ownership</span>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>3 Months Free Support</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>₹2,000+/yr Optional Care</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>₹3,600+/yr Optional Care</span>
       </div>
     </div>
   </section>
@@ -758,8 +865,8 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>3-digit PIN protection for Renew &amp; Delete</li>
           </ul>
           <div class="card-actions">
-            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('library'), 'Continue with your Google account.')">Preview Screens</button>
-            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Continue with your Google account.')">Open Live Demo</button>
+            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('library'), 'Sign in to preview mobile screens.')">Preview Screens</button>
+            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Sign in to open the live Library demo.')">Open Live Demo</button>
           </div>
         </article>
 
@@ -778,8 +885,8 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Monthly revenue &amp; UPI/Cash breakdown</li>
           </ul>
           <div class="card-actions">
-            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('dance'), 'Continue with your Google account.')">Preview Screens</button>
-            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='dance'; }, 'Continue with your Google account.')">Open Live Demo</button>
+            <button type="button" class="btn btn-outline" onclick="requireAuth(() => openMobilePreview('dance'), 'Sign in to preview mobile screens.')">Preview Screens</button>
+            <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='dance'; }, 'Sign in to open the live Dance demo.')">Open Live Demo</button>
           </div>
         </article>
 
@@ -823,6 +930,7 @@
       </div>
     </div>
   </section>
+
   <!-- WHY CHOOSE US -->
   <section class="section section-soft" id="why-us">
     <div class="container">
@@ -840,7 +948,7 @@
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
           <h3>One-Time Setup + Optional Care</h3>
-          <p>Pay once for your setup with 3 months of free initial support after handover. From Year 2, optional annual care starts at ₹2,000+/yr.</p>
+          <p>Pay once for your setup with 3 months of free initial support after handover. From Year 2, optional annual care starts at ₹3,600+/yr.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
@@ -871,7 +979,7 @@
               <td><strong>Pricing Model</strong></td>
               <td>Low upfront, high time cost</td>
               <td>Heavy recurring monthly rent</td>
-              <td class="hi">One-time setup + optional ₹2,000+/yr care</td>
+              <td class="hi">One-time setup + optional ₹3,600+/yr care</td>
             </tr>
             <tr>
               <td><strong>Fee Reminders</strong></td>
@@ -883,7 +991,7 @@
               <td><strong>Security</strong></td>
               <td>Anyone can edit/tear pages</td>
               <td>Shared login risks</td>
-              <td class="hi">Google Sign-In + 3-Digit Admin PIN</td>
+              <td class="hi">Firebase Auth + 3-Digit Admin PIN</td>
             </tr>
             <tr>
               <td><strong>Support</strong></td>
@@ -897,7 +1005,7 @@
     </div>
   </section>
 
-  <!-- ABOUT US (DETAILED) -->
+  <!-- ABOUT US -->
   <section class="section" id="about">
     <div class="container">
       <div class="section-header">
@@ -950,12 +1058,12 @@
         <div class="pillar-card">
           <div class="pillar-num">PILLAR 02</div>
           <h4>Transparent Pricing</h4>
-          <p>Clear one-time setup fee with 3 months free initial support and optional ₹2,000+/yr annual care—no surprise per-user charges.</p>
+          <p>Clear one-time setup fee with 3 months free initial support and optional ₹3,600+/yr annual care—no surprise per-user charges.</p>
         </div>
         <div class="pillar-card">
           <div class="pillar-num">PILLAR 03</div>
           <h4>Security &amp; Controlled Access</h4>
-          <p>Google Identity Services authentication and 3-digit PIN protection for sensitive actions like fee renewals and record deletions.</p>
+          <p>Firebase authentication and 3-digit PIN protection for sensitive actions like fee renewals and record deletions.</p>
         </div>
         <div class="pillar-card">
           <div class="pillar-num">PILLAR 04</div>
@@ -1018,14 +1126,14 @@
       <div class="section-header">
         <span class="section-label">Pricing</span>
         <h2>Transparent One-Time Pricing</h2>
-        <p>Clear upfront setup cost with <strong>3 months free initial support</strong> and optional <strong>₹2,000+/yr</strong> annual care.</p>
+        <p>Clear upfront setup cost with <strong>3 months free initial support</strong> and optional <strong>₹3,600+/yr</strong> annual care.</p>
       </div>
       <div class="grid-3">
         <div class="price-card featured">
           <span class="price-badge">Most Popular</span>
           <h3>Starter Management App</h3>
           <p class="price-desc">Ideal for libraries, dance academies, and small studios.</p>
-          <div class="price-amount">₹6,999</div>
+          <div class="price-amount">₹6,999+</div>
           <div class="price-sub">One-time setup • 3 months free support</div>
           <ul class="check-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Complete Library or Dance web app</li>
@@ -1075,7 +1183,7 @@
           Logo, business name, and fee plans are included. Extra modules beyond standard scope are quoted in writing before work starts.
         </div>
         <div class="maintenance-item">
-          <strong>Optional Annual Care (₹2,000+/yr)</strong>
+          <strong>Optional Annual Care (₹3,600+/yr)</strong>
           After 3 months free support, optional Year 2+ care covers priority WhatsApp support, minor updates, and Sheet/Script health checks.
         </div>
       </div>
@@ -1105,7 +1213,7 @@
         <details class="faq-item">
           <summary>Is there a mandatory monthly fee after setup?</summary>
           <div class="faq-answer">
-            No. First-year setup is one-time with <strong>3 months of free initial support</strong> after handover. From Year 2, optional annual care starts at <strong>₹2,000+/year</strong> (depending on scope) for priority WhatsApp support, minor updates, and Google Sheet/Script health checks.
+            No. First-year setup is one-time with <strong>3 months of free initial support</strong> after handover. From Year 2, optional annual care starts at <strong>₹3,600+/year</strong> (depending on scope) for priority WhatsApp support, minor updates, and Google Sheet/Script health checks.
           </div>
         </details>
 
@@ -1131,9 +1239,9 @@
         </details>
 
         <details class="faq-item">
-          <summary>Why does testing live demos or submitting an inquiry ask for Google Sign-In?</summary>
+          <summary>Why does testing live demos or submitting an inquiry ask for Sign-In?</summary>
           <div class="faq-answer">
-            Google Sign-In helps prevent automated spam inquiries and keeps demo access organized. We store only essential session data in your browser (no ad-tracking cookies). You can also message us directly on WhatsApp at +91 91893 63717.
+            Sign-In (via Google or verified Email/Password) helps prevent automated spam inquiries and keeps demo access organized. We store only essential session data in your browser (no ad-tracking cookies). You can also message us directly on WhatsApp at +91 91893 63717.
           </div>
         </details>
       </div>
@@ -1193,8 +1301,8 @@
 
         <div class="form-card">
           <div id="formAuthNotice" class="auth-notice">
-            <span>Sign in with Google to send your inquiry.</span>
-            <button type="button" onclick="openAuthModal('Continue with your Google account.')">Sign In</button>
+            <span>Sign in to send your inquiry.</span>
+            <button type="button" onclick="openAuthModal('Sign in to send your inquiry.')">Sign In</button>
           </div>
           <form id="inquiryForm" onsubmit="submitInquiry(event)">
             <div class="fg">
@@ -1277,26 +1385,61 @@
       <div class="foot-bottom">
         <span>© 2026 KinachiTech. Founded by Aniket Kumar.</span>
         <span class="foot-legal">
-          <button type="button" class="legal-link" onclick="openLegal('privacy')">Privacy Policy</button>
-          <button type="button" class="legal-link" onclick="openLegal('terms')">Terms &amp; Conditions</button>
+          <a class="legal-link" href="/privacy">Privacy Policy</a>
+          <a class="legal-link" href="/terms">Terms &amp; Conditions</a>
         </span>
       </div>
     </div>
   </footer>
 
-  <!-- GOOGLE SIGN-IN POPUP MODAL -->
+  <!-- MINI WELCOME SIGN-UP POP-UP (BOTTOM-LEFT, CLOSABLE) -->
+  <div class="welcome-popup" id="welcomePopup" role="dialog" aria-label="Welcome Sign In">
+    <button type="button" class="welcome-close" onclick="dismissWelcomePopup()" aria-label="Close">&times;</button>
+    <div class="welcome-title">Try Live Demos Free</div>
+    <div class="welcome-sub">Sign in once to unlock interactive Library &amp; Dance app demos and quick quotes.</div>
+    <div class="welcome-actions">
+      <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="dismissWelcomePopup(); openAuthModal('Continue with Google or Email/Password.');">Sign Up / In</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="dismissWelcomePopup()">Later</button>
+    </div>
+  </div>
+
+  <!-- FIREBASE AUTH POPUP MODAL -->
   <div class="preview-backdrop" id="authModal" onclick="if(event.target === this) closeAuthModal()">
     <div class="auth-modal-card">
       <button type="button" class="auth-modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
       <div class="auth-modal-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
       </div>
-      <h3>Sign in with Google</h3>
-      <p id="authModalReason">Continue with your Google account.</p>
-      <div id="googleBtnModalWrap"></div>
-      <div class="auth-hint">Secure sign-in powered by Google. Essential session storage only; no ad-tracking cookies.</div>
+      <h3>Welcome to KinachiTech</h3>
+      <p id="authModalReason">Continue with Google or Email/Password.</p>
+
+      <button type="button" class="auth-google-btn" onclick="signInWithGoogleFirebase()">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.64-.21-2.43H12v4.6h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.55-5.15 3.55-8.79z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4-3.11z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4 3.11c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">or</div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <form class="auth-form" id="emailAuthForm" onsubmit="handleEmailAuthSubmit(event)">
+        <input id="authEmail" class="input" type="email" required placeholder="Email address" />
+        <input id="authPass" class="input" type="password" required minlength="6" placeholder="Password (min 6 chars)" />
+        <button type="submit" id="emailAuthSubmitBtn" class="btn btn-primary btn-sm" style="width:100%;">Sign In with Email</button>
+      </form>
+
+      <div id="authStatusBox" class="auth-status"></div>
+      <div class="auth-hint">Secured by Firebase Authentication. Essential session storage only.</div>
     </div>
   </div>
 
@@ -1324,128 +1467,200 @@
     </div>
   </div>
 
-  <!-- LEGAL MODAL -->
-  <div class="preview-backdrop" id="legalModal" onclick="if(event.target === this) closeLegal()">
-    <div class="legal-card">
-      <div class="legal-head">
-        <h3 id="legalTitle">Privacy Policy</h3>
-        <button class="legal-x" onclick="closeLegal()" aria-label="Close">&times;</button>
-      </div>
-      <div class="legal-body" id="legalContent"></div>
-    </div>
-  </div>
-
   <!-- FLOATING WHATSAPP -->
   <a class="wa-float" href="https://wa.me/919189363717?text=Hi%20Aniket%2C%20I%20saw%20KinachiTech%20and%20want%20a%20demo%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
     </svg>
   </a>
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendEmailVerification,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
     const API_URL = "https://script.google.com/macros/s/AKfycbyyPE3PIjNrN1ZbBu1tjkNqEDnBT9apgTmEiyBcQjX2KJwD5MhsxCvLdhnhQFCx81Lk/exec";
-    const GOOGLE_CLIENT_ID = "702351139314-b80vvvpnpjoqfiobe7cpi0lr35a1fn96.apps.googleusercontent.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7bglh9KAOZZk4BsMqLUEuzoYvTuNeN9s",
+      authDomain: "kinachitech-1293e.firebaseapp.com",
+      projectId: "kinachitech-1293e",
+      storageBucket: "kinachitech-1293e.firebasestorage.app",
+      messagingSenderId: "32791893162",
+      appId: "1:32791893162:web:2d1d39bec17a3d4509ecd3",
+      measurementId: "G-7HF41THBKK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
 
     let currentUser = null;
     let pendingAction = null;
-    let gisInitialized = false;
+    let authMode = "login";
 
-    function decodeJwt(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
-        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-      ).join(''));
-      return JSON.parse(jsonPayload);
+    function showAuthStatus(msg, type = "err") {
+      const box = document.getElementById("authStatusBox");
+      box.textContent = msg;
+      box.className = "auth-status " + type;
     }
 
-    function initGoogleAuth() {
-      if (gisInitialized || !window.google || !google.accounts || !google.accounts.id) return;
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredential
-      });
-      google.accounts.id.renderButton(
-        document.getElementById('googleBtnModalWrap'),
-        { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', width: 280 }
-      );
-      gisInitialized = true;
+    function clearAuthStatus() {
+      const box = document.getElementById("authStatusBox");
+      box.className = "auth-status";
+      box.textContent = "";
     }
 
-    function handleGoogleCredential(response) {
-      try {
-        const data = decodeJwt(response.credential);
-        currentUser = { name: data.name, email: data.email, picture: data.picture || '' };
-        localStorage.setItem('kinachi_user', JSON.stringify(currentUser));
-        updateAuthUI();
-        closeAuthModal();
-        if (typeof pendingAction === 'function') {
-          const fn = pendingAction;
-          pendingAction = null;
-          fn();
-        }
-      } catch (err) {
-        alert('Google Sign-In failed. Please try again.');
-      }
-    }
+    window.switchAuthTab = function(mode) {
+      authMode = mode;
+      clearAuthStatus();
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("emailAuthSubmitBtn").textContent =
+        mode === "login" ? "Sign In with Email" : "Create Account & Verify";
+    };
 
     function updateAuthUI() {
-      const signInBtn = document.getElementById('navSignInBtn');
-      const userPill = document.getElementById('userPill');
-      const notice = document.getElementById('formAuthNotice');
-      const nameInput = document.getElementById('inqName');
+      const signInBtn = document.getElementById("navSignInBtn");
+      const userPill = document.getElementById("userPill");
+      const notice = document.getElementById("formAuthNotice");
+      const nameInput = document.getElementById("inqName");
+      const welcome = document.getElementById("welcomePopup");
 
-      if (currentUser) {
-        signInBtn.style.display = 'none';
-        userPill.style.display = 'inline-flex';
-        document.getElementById('userNameShort').textContent = (currentUser.name || 'User').split(' ')[0];
-        document.getElementById('userAvatar').src = currentUser.picture;
-        notice.style.display = 'none';
-        if (!nameInput.value && currentUser.name) nameInput.value = currentUser.name;
+      if (currentUser && currentUser.emailVerified) {
+        signInBtn.style.display = "none";
+        userPill.style.display = "inline-flex";
+        const label = currentUser.displayName
+          ? currentUser.displayName.split(" ")[0]
+          : (currentUser.email || "User").split("@")[0];
+        document.getElementById("userNameShort").textContent = label;
+        const avatar = document.getElementById("userAvatar");
+        if (currentUser.photoURL) {
+          avatar.src = currentUser.photoURL;
+          avatar.style.display = "block";
+        } else {
+          avatar.style.display = "none";
+        }
+        notice.style.display = "none";
+        if (nameInput && !nameInput.value && currentUser.displayName) {
+          nameInput.value = currentUser.displayName;
+        }
+        if (welcome) welcome.classList.remove("show");
       } else {
-        signInBtn.style.display = 'inline-flex';
-        userPill.style.display = 'none';
-        notice.style.display = 'flex';
+        signInBtn.style.display = "inline-flex";
+        userPill.style.display = "none";
+        notice.style.display = "flex";
       }
     }
 
-    function openAuthModal(reason) {
-      if (reason) document.getElementById('authModalReason').textContent = reason;
-      initGoogleAuth();
-      document.getElementById('authModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
+    window.openAuthModal = function(reason) {
+      if (reason) document.getElementById("authModalReason").textContent = reason;
+      clearAuthStatus();
+      document.getElementById("authModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
 
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
+    window.closeAuthModal = function() {
+      document.getElementById("authModal").classList.remove("open");
+      document.body.style.overflow = "";
+    };
 
-    function requireAuth(callback, reason) {
-      if (currentUser) {
+    window.requireAuth = function(callback, reason) {
+      if (currentUser && currentUser.emailVerified) {
         callback();
       } else {
         pendingAction = callback;
-        openAuthModal(reason);
+        openAuthModal(reason || "Sign in to continue.");
       }
-    }
+    };
 
-    function logoutGoogle() {
-      currentUser = null;
-      localStorage.removeItem('kinachi_user');
-      updateAuthUI();
-      if (window.google && google.accounts && google.accounts.id) {
-        google.accounts.id.disableAutoSelect();
-      }
-    }
-
-    window.addEventListener('load', () => {
+    window.signInWithGoogleFirebase = async function() {
+      clearAuthStatus();
       try {
-        const saved = localStorage.getItem('kinachi_user');
-        if (saved) currentUser = JSON.parse(saved);
+        const res = await signInWithPopup(auth, googleProvider);
+        currentUser = res.user;
+        updateAuthUI();
+        closeAuthModal();
+        runPendingAction();
+      } catch (err) {
+        showAuthStatus(err.message || "Google sign-in failed.", "err");
+      }
+    };
+
+    window.handleEmailAuthSubmit = async function(e) {
+      e.preventDefault();
+      clearAuthStatus();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const btn = document.getElementById("emailAuthSubmitBtn");
+      btn.disabled = true;
+
+      try {
+        if (authMode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await sendEmailVerification(cred.user);
+          showAuthStatus("Verification email sent by KinachiTech. Verify your inbox, then sign in.", "ok");
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          await cred.user.reload();
+          if (!cred.user.emailVerified) {
+            await sendEmailVerification(cred.user);
+            showAuthStatus("Email not verified yet. A fresh verification link has been sent.", "err");
+            btn.disabled = false;
+            return;
+          }
+          currentUser = cred.user;
+          updateAuthUI();
+          closeAuthModal();
+          runPendingAction();
+        }
+      } catch (err) {
+        showAuthStatus(err.message || "Authentication failed.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function runPendingAction() {
+      if (typeof pendingAction === "function") {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
+
+    window.logoutFirebase = async function() {
+      try {
+        await signOut(auth);
+        currentUser = null;
+        updateAuthUI();
       } catch (e) {}
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user && user.emailVerified ? user : null;
       updateAuthUI();
-      setTimeout(initGoogleAuth, 600);
     });
+
+    /* ===== MINI WELCOME POP-UP (CLOSABLE, ONCE PER SESSION) ===== */
+    window.dismissWelcomePopup = function() {
+      sessionStorage.setItem("kinachi_welcome_dismissed", "1");
+      document.getElementById("welcomePopup").classList.remove("show");
+    };
+
+    setTimeout(() => {
+      const dismissed = sessionStorage.getItem("kinachi_welcome_dismissed");
+      if (!dismissed && !(currentUser && currentUser.emailVerified)) {
+        document.getElementById("welcomePopup").classList.add("show");
+      }
+    }, 2500);
 
     /* ===== BUILT-IN PREVIEWS ===== */
     const APP_PREVIEWS = {
@@ -1455,112 +1670,19 @@
         slides: [
           {
             caption: "Dashboard — Seat Occupancy & Monthly Revenue (Sample Data)",
-            html: `
-              <div class="lib-ui">
-                <div class="lib-hdr">
-                  <div class="lib-hdr-top">
-                    <div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div>
-                    <div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div>
-                  </div>
-                  <div class="lib-tabs"><div class="lib-tab on">▦ Dashboard</div><div class="lib-tab">👥 Members (3)</div></div>
-                </div>
-                <div class="lib-body">
-                  <div class="lib-kpi-row">
-                    <div class="lib-card"><div class="lib-lbl">Seat Occupancy</div><div class="lib-big">3 / 120</div><div class="lib-sub">117 seats vacant</div></div>
-                    <div class="lib-card"><div class="lib-lbl">Monthly Revenue</div><div class="lib-big gr">₹3,800</div><div class="lib-sub">December 2026</div></div>
-                  </div>
-                  <div class="lib-strip">
-                    <div><b style="color:#059669">3</b><small>Active</small></div>
-                    <div><b style="color:#d97706">0</b><small>Expiring Soon</small></div>
-                    <div><b style="color:#dc2626">0</b><small>Expired</small></div>
-                  </div>
-                  <div class="lib-card">
-                    <div style="font-weight:700; font-size:11px; margin-bottom:4px;">Revenue &amp; Collection Breakdown</div>
-                    <div class="lib-inp" style="padding:5px 8px; font-size:9.5px; font-weight:600;">December 2026 ▾</div>
-                    <div class="lib-rev-grid">
-                      <div class="lib-rev-box"><small>Total Collected</small><b style="color:#059669">₹3,800</b></div>
-                      <div class="lib-rev-box"><small>Cash Mode</small><b>₹3,800</b></div>
-                      <div class="lib-rev-box"><small>UPI / Online</small><b>₹0</b></div>
-                    </div>
-                  </div>
-                  <div class="lib-card">
-                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:10.5px;"><span>Seat Utilization</span><span>3%</span></div>
-                    <div class="lib-bar"><i></i></div>
-                    <div style="display:flex; justify-content:space-between; font-size:8.5px; color:#6b7280;"><span>3 Occupied Seats</span><span>117 Available Seats</span></div>
-                  </div>
-                </div>
-              </div>`
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div><div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div></div><div class="lib-tabs"><div class="lib-tab on">▦ Dashboard</div><div class="lib-tab">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-kpi-row"><div class="lib-card"><div class="lib-lbl">Seat Occupancy</div><div class="lib-big">3 / 120</div><div class="lib-sub">117 seats vacant</div></div><div class="lib-card"><div class="lib-lbl">Monthly Revenue</div><div class="lib-big gr">₹3,800</div><div class="lib-sub">December 2026</div></div></div><div class="lib-strip"><div><b style="color:#059669">3</b><small>Active</small></div><div><b style="color:#d97706">0</b><small>Expiring Soon</small></div><div><b style="color:#dc2626">0</b><small>Expired</small></div></div><div class="lib-card"><div style="font-weight:700; font-size:11px; margin-bottom:4px;">Revenue &amp; Collection Breakdown</div><div class="lib-inp" style="padding:5px 8px; font-size:9.5px; font-weight:600;">December 2026 ▾</div><div class="lib-rev-grid"><div class="lib-rev-box"><small>Total Collected</small><b style="color:#059669">₹3,800</b></div><div class="lib-rev-box"><small>Cash Mode</small><b>₹3,800</b></div><div class="lib-rev-box"><small>UPI / Online</small><b>₹0</b></div></div></div><div class="lib-card"><div style="display:flex; justify-content:space-between; font-weight:700; font-size:10.5px;"><span>Seat Utilization</span><span>3%</span></div><div class="lib-bar"><i></i></div><div style="display:flex; justify-content:space-between; font-size:8.5px; color:#6b7280;"><span>3 Occupied Seats</span><span>117 Available Seats</span></div></div></div></div>`
           },
           {
             caption: "Members Directory — Shift, Fee & 1-Tap Reminder",
-            html: `
-              <div class="lib-ui">
-                <div class="lib-hdr">
-                  <div class="lib-hdr-top">
-                    <div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div>
-                    <div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div>
-                  </div>
-                  <div class="lib-tabs"><div class="lib-tab">▦ Dashboard</div><div class="lib-tab on">👥 Members (3)</div></div>
-                </div>
-                <div class="lib-body">
-                  <div class="lib-m-card">
-                    <div class="lib-m-top">
-                      <div style="display:flex; gap:8px; align-items:center;">
-                        <div class="lib-av">AN</div>
-                        <div><div style="font-weight:700; font-size:12px;">Aniket</div><div style="font-size:9px; color:#6b7280;">9122399027 &nbsp;<span style="background:#f1f5f9; padding:1px 5px; border-radius:4px; font-weight:600; color:#374151;">Seat #3</span></div></div>
-                      </div>
-                      <span class="lib-badge">Active • 27d left</span>
-                    </div>
-                    <div class="lib-det">
-                      <div><small>BATCH SHIFT</small><b>8AM-8PM</b></div>
-                      <div><small>FEE &amp; MODE</small><b>₹800 • Cash</b></div>
-                      <div><small>JOINED DATE</small><b>20 Dec 2026</b></div>
-                      <div><small>VALID TILL</small><b>19 Jan 2027</b></div>
-                    </div>
-                    <div class="lib-acts">
-                      <div class="lib-btn dk">✓ Paid</div>
-                      <div class="lib-btn wa">Reminder</div>
-                      <div class="lib-btn">Edit</div>
-                      <div class="lib-btn dl">Delete</div>
-                    </div>
-                  </div>
-                </div>
-              </div>`
+            html: `<div class="lib-ui"><div class="lib-hdr"><div class="lib-hdr-top"><div class="lib-brand"><div class="lib-ico">📖</div><div><div class="lib-title">DEMO LIBRARY</div><div class="lib-sync"><i class="lib-dot"></i>Live Ledger Synced</div></div></div><div class="lib-hbtns"><span class="lib-hbtn">↻ Sync</span><span class="lib-hbtn">Exit</span></div></div><div class="lib-tabs"><div class="lib-tab">▦ Dashboard</div><div class="lib-tab on">👥 Members (3)</div></div></div><div class="lib-body"><div class="lib-m-card"><div class="lib-m-top"><div style="display:flex; gap:8px; align-items:center;"><div class="lib-av">AN</div><div><div style="font-weight:700; font-size:12px;">Aniket</div><div style="font-size:9px; color:#6b7280;">9122399027 &nbsp;<span style="background:#f1f5f9; padding:1px 5px; border-radius:4px; font-weight:600; color:#374151;">Seat #3</span></div></div></div><span class="lib-badge">Active • 27d left</span></div><div class="lib-det"><div><small>BATCH SHIFT</small><b>8AM-8PM</b></div><div><small>FEE &amp; MODE</small><b>₹800 • Cash</b></div><div><small>JOINED DATE</small><b>20 Dec 2026</b></div><div><small>VALID TILL</small><b>19 Jan 2027</b></div></div><div class="lib-acts"><div class="lib-btn dk">✓ Paid</div><div class="lib-btn wa">Reminder</div><div class="lib-btn">Edit</div><div class="lib-btn dl">Delete</div></div></div></div></div>`
           },
           {
             caption: "Record Fee Renewal (+30 Days) with PIN",
-            html: `
-              <div class="lib-modal-bg">
-                <div class="lib-modal">
-                  <div class="lib-m-title"><span>Record Fee Renewal (+30 Days)</span><span>×</span></div>
-                  <div style="font-size:9.5px; color:#4b5563; margin-bottom:10px; line-height:1.45;">
-                    Member: <strong>Aniket</strong> • Current Validity: <strong>19 Jan 2027</strong> (+30 days will be extended from this date).
-                  </div>
-                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-                    <div><div style="font-size:9px; font-weight:700;">Amount Received (₹)</div><div class="lib-inp">800</div></div>
-                    <div><div style="font-size:9px; font-weight:700;">Payment Mode</div><div class="lib-inp">Cash ▾</div></div>
-                  </div>
-                  <div style="margin-bottom:12px;"><div style="font-size:9px; font-weight:700;">Authorization PIN *</div><div class="lib-inp" style="color:#9ca3af;">Enter 3-digit PIN</div></div>
-                  <div style="background:#0d9468; color:#fff; text-align:center; padding:9px; border-radius:9px; font-weight:700; font-size:10.5px;">Confirm Payment &amp; Extend Validity</div>
-                </div>
-              </div>`
+            html: `<div class="lib-modal-bg"><div class="lib-modal"><div class="lib-m-title"><span>Record Fee Renewal (+30 Days)</span><span>×</span></div><div style="font-size:9.5px; color:#4b5563; margin-bottom:10px; line-height:1.45;">Member: <strong>Aniket</strong> • Current Validity: <strong>19 Jan 2027</strong> (+30 days will be extended from this date).</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;"><div><div style="font-size:9px; font-weight:700;">Amount Received (₹)</div><div class="lib-inp">800</div></div><div><div style="font-size:9px; font-weight:700;">Payment Mode</div><div class="lib-inp">Cash ▾</div></div></div><div style="margin-bottom:12px;"><div style="font-size:9px; font-weight:700;">Authorization PIN *</div><div class="lib-inp" style="color:#9ca3af;">Enter 3-digit PIN</div></div><div style="background:#0d9468; color:#fff; text-align:center; padding:9px; border-radius:9px; font-weight:700; font-size:10.5px;">Confirm Payment &amp; Extend Validity</div></div></div>`
           },
           {
             caption: "PIN-Protected Delete Authorization",
-            html: `
-              <div class="lib-modal-bg">
-                <div class="lib-modal">
-                  <div class="lib-m-title"><span>Authorization Required</span><span>×</span></div>
-                  <div style="font-size:9.5px; color:#4b5563; margin-bottom:10px;">
-                    Enter 3-digit Authorization PIN to delete <strong>Aniket</strong>:
-                  </div>
-                  <div style="margin-bottom:12px;"><div style="font-size:9px; font-weight:700;">Authorization PIN *</div><div class="lib-inp" style="border-color:#1b362d; color:#9ca3af;">Enter 3-digit PIN</div></div>
-                  <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:8px;">
-                    <div class="lib-btn" style="padding:8px;">Cancel</div>
-                    <div style="background:#dc2626; color:#fff; text-align:center; padding:8px; border-radius:7px; font-weight:700; font-size:10px;">Confirm Delete</div>
-                  </div>
-                </div>
-              </div>`
+            html: `<div class="lib-modal-bg"><div class="lib-modal"><div class="lib-m-title"><span>Authorization Required</span><span>×</span></div><div style="font-size:9.5px; color:#4b5563; margin-bottom:10px;">Enter 3-digit Authorization PIN to delete <strong>Aniket</strong>:</div><div style="margin-bottom:12px;"><div style="font-size:9px; font-weight:700;">Authorization PIN *</div><div class="lib-inp" style="border-color:#1b362d; color:#9ca3af;">Enter 3-digit PIN</div></div><div style="display:grid; grid-template-columns:1fr 1.3fr; gap:8px;"><div class="lib-btn" style="padding:8px;">Cancel</div><div style="background:#dc2626; color:#fff; text-align:center; padding:8px; border-radius:7px; font-weight:700; font-size:10px;">Confirm Delete</div></div></div></div>`
           }
         ]
       },
@@ -1570,271 +1692,140 @@
         slides: [
           {
             caption: "Studio Admin & Fee Portal Login (Sample Data)",
-            html: `
-              <div class="dn-login-bg">
-                <div class="dn-login-card">
-                  <div style="font-size:44px; line-height:1; margin-bottom:8px;">🐼</div>
-                  <div style="font-size:14px; font-weight:800; color:#5a1824; line-height:1.2;">KINACHI DANCE<br>MANAGEMENT DEMO</div>
-                  <div style="font-size:9.5px; color:#6b7280; margin:4px 0 14px;">Studio Admin &amp; Fee Portal</div>
-                  <div style="text-align:left; margin-bottom:10px;"><div style="font-size:9px; font-weight:700; color:#374151;">Admin ID</div><div class="lib-inp" style="color:#9ca3af;">Enter ID</div></div>
-                  <div style="text-align:left; margin-bottom:14px;"><div style="font-size:9px; font-weight:700; color:#374151;">Password</div><div class="lib-inp" style="display:flex; justify-content:space-between; color:#9ca3af;"><span>Enter Password</span><strong style="color:#5a1824;">Show</strong></div></div>
-                  <div style="background:#5a1824; color:#fff; padding:10px; border-radius:10px; font-weight:700; font-size:11px;">Sign In</div>
-                </div>
-              </div>`
+            html: `<div class="dn-login-bg"><div class="dn-login-card"><div style="font-size:44px; line-height:1; margin-bottom:8px;">🐼</div><div style="font-size:14px; font-weight:800; color:#5a1824; line-height:1.2;">KINACHI DANCE<br>MANAGEMENT DEMO</div><div style="font-size:9.5px; color:#6b7280; margin:4px 0 14px;">Studio Admin &amp; Fee Portal</div><div style="text-align:left; margin-bottom:10px;"><div style="font-size:9px; font-weight:700; color:#374151;">Admin ID</div><div class="lib-inp" style="color:#9ca3af;">Enter ID</div></div><div style="text-align:left; margin-bottom:14px;"><div style="font-size:9px; font-weight:700; color:#374151;">Password</div><div class="lib-inp" style="display:flex; justify-content:space-between; color:#9ca3af;"><span>Enter Password</span><strong style="color:#5a1824;">Show</strong></div></div><div style="background:#5a1824; color:#fff; padding:10px; border-radius:10px; font-weight:700; font-size:11px;">Sign In</div></div></div>`
           },
           {
             caption: "Students & Daily Batch Attendance",
-            html: `
-              <div class="dn-ui">
-                <div class="dn-hdr">
-                  <div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div>
-                  <span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span>
-                </div>
-                <div class="dn-body">
-                  <div class="dn-stats3">
-                    <div class="dn-stat"><b>4</b><small>Students</small></div>
-                    <div class="dn-stat"><b style="color:#0f766e">0</b><small>Present</small></div>
-                    <div class="dn-stat"><b style="color:#dc2626">₹2,000</b><small>Pending Fee</small></div>
-                  </div>
-                  <div class="dn-card" style="display:flex; justify-content:space-between; font-size:9px; font-weight:700;"><span>📅 Attendance Date:</span><span>23/12/2026</span></div>
-                  <div class="dn-pills"><span class="dn-pill on">All Batches</span><span class="dn-pill">Kids Hip-Hop</span><span class="dn-pill">Zumba</span></div>
-                  <div class="dn-card" style="display:flex; justify-content:space-between; align-items:center;">
-                    <div style="display:flex; gap:8px; align-items:center;">
-                      <div class="dn-av">AR</div>
-                      <div><b style="font-size:11px;">ARYAN</b><div style="font-size:8.5px; color:#6b7280;">Classical / Kathak • ₹1500/mo</div><span class="dn-tag-ok">PAID • Till 31 Dec 2026</span></div>
-                    </div>
-                    <div style="display:flex; gap:4px;"><span style="border:1px solid #e5e7eb; padding:3px 6px; border-radius:5px; font-size:8.5px; font-weight:700;">P</span><span style="border:1px solid #e5e7eb; padding:3px 6px; border-radius:5px; font-size:8.5px; font-weight:700;">A</span></div>
-                  </div>
-                </div>
-                <div class="dn-bnav"><div class="on">Students</div><div>Expiring</div><div>Enquiries</div><div>Revenue</div></div>
-              </div>`
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div class="dn-stats3"><div class="dn-stat"><b>4</b><small>Students</small></div><div class="dn-stat"><b style="color:#0f766e">0</b><small>Present</small></div><div class="dn-stat"><b style="color:#dc2626">₹2,000</b><small>Pending Fee</small></div></div><div class="dn-card" style="display:flex; justify-content:space-between; font-size:9px; font-weight:700;"><span>📅 Attendance Date:</span><span>23/12/2026</span></div><div class="dn-pills"><span class="dn-pill on">All Batches</span><span class="dn-pill">Kids Hip-Hop</span><span class="dn-pill">Zumba</span></div><div class="dn-card" style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; gap:8px; align-items:center;"><div class="dn-av">AR</div><div><b style="font-size:11px;">ARYAN</b><div style="font-size:8.5px; color:#6b7280;">Classical / Kathak • ₹1500/mo</div><span class="dn-tag-ok">PAID • Till 31 Dec 2026</span></div></div><div style="display:flex; gap:4px;"><span style="border:1px solid #e5e7eb; padding:3px 6px; border-radius:5px; font-size:8.5px; font-weight:700;">P</span><span style="border:1px solid #e5e7eb; padding:3px 6px; border-radius:5px; font-size:8.5px; font-weight:700;">A</span></div></div></div><div class="dn-bnav"><div class="on">Students</div><div>Expiring</div><div>Enquiries</div><div>Revenue</div></div></div>`
           },
           {
             caption: "Expiring Fees & WhatsApp Reminders",
-            html: `
-              <div class="dn-ui">
-                <div class="dn-hdr">
-                  <div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div>
-                  <span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span>
-                </div>
-                <div class="dn-body">
-                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                    <div class="dn-stat"><b style="color:#c27803">0</b><small>Expiring in 5 Days</small></div>
-                    <div class="dn-stat"><b style="color:#dc2626">2</b><small>Already Due</small></div>
-                  </div>
-                  <div class="dn-card">
-                    <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
-                      <div class="dn-av">A</div>
-                      <div><b style="font-size:11px;">aarav</b><div style="font-size:8.5px; color:#6b7280;">Kids Hip-Hop • ₹500/mo</div><span class="dn-tag-due">Expired 2d ago • 21 Dec 2026</span></div>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:6px;"><div class="dn-gold">Mark Paid</div><div class="dn-wa-btn">WhatsApp Reminder</div></div>
-                  </div>
-                </div>
-                <div class="dn-bnav"><div>Students</div><div class="on">Expiring</div><div>Enquiries</div><div>Revenue</div></div>
-              </div>`
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><div class="dn-stat"><b style="color:#c27803">0</b><small>Expiring in 5 Days</small></div><div class="dn-stat"><b style="color:#dc2626">2</b><small>Already Due</small></div></div><div class="dn-card"><div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;"><div class="dn-av">A</div><div><b style="font-size:11px;">aarav</b><div style="font-size:8.5px; color:#6b7280;">Kids Hip-Hop • ₹500/mo</div><span class="dn-tag-due">Expired 2d ago • 21 Dec 2026</span></div></div><div style="display:grid; grid-template-columns:1fr 1.2fr; gap:6px;"><div class="dn-gold">Mark Paid</div><div class="dn-wa-btn">WhatsApp Reminder</div></div></div></div><div class="dn-bnav"><div>Students</div><div class="on">Expiring</div><div>Enquiries</div><div>Revenue</div></div></div>`
           },
           {
             caption: "Trial & Enquiries Follow-up",
-            html: `
-              <div class="dn-ui">
-                <div class="dn-hdr">
-                  <div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div>
-                  <span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span>
-                </div>
-                <div class="dn-body">
-                  <div style="display:flex; justify-content:space-between; align-items:center;"><b style="font-size:11.5px; color:#5a1824;">Trial &amp; Enquiries</b><span class="dn-gold" style="padding:3px 9px; border-radius:99px;">+ New</span></div>
-                  <div class="dn-card">
-                    <b style="font-size:11px;">RAHUL</b>
-                    <div style="font-size:8.5px; color:#6b7280; margin:2px 0;">Kids Hip-Hop • 6299363717</div>
-                    <span class="dn-tag-due" style="margin-bottom:10px;">Expired (22 Dec 2026)</span>
-                    <div class="dn-wa-btn">WhatsApp Follow-up</div>
-                  </div>
-                </div>
-                <div class="dn-bnav"><div>Students</div><div>Expiring</div><div class="on">Enquiries</div><div>Revenue</div></div>
-              </div>`
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div style="display:flex; justify-content:space-between; align-items:center;"><b style="font-size:11.5px; color:#5a1824;">Trial &amp; Enquiries</b><span class="dn-gold" style="padding:3px 9px; border-radius:99px;">+ New</span></div><div class="dn-card"><b style="font-size:11px;">RAHUL</b><div style="font-size:8.5px; color:#6b7280; margin:2px 0;">Kids Hip-Hop • 6299363717</div><span class="dn-tag-due" style="margin-bottom:10px;">Expired (22 Dec 2026)</span><div class="dn-wa-btn">WhatsApp Follow-up</div></div></div><div class="dn-bnav"><div>Students</div><div>Expiring</div><div class="on">Enquiries</div><div>Revenue</div></div></div>`
           },
           {
             caption: "Monthly Revenue & UPI/Cash Summary",
-            html: `
-              <div class="dn-ui">
-                <div class="dn-hdr">
-                  <div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div>
-                  <span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span>
-                </div>
-                <div class="dn-body">
-                  <div class="dn-card" style="display:flex; justify-content:space-between; font-size:9px; font-weight:700;"><span>📅 Select Month:</span><span>Dec 2026 ▾</span></div>
-                  <div class="dn-rev-hero">
-                    <div style="font-size:9px; opacity:0.9;">Dec 2026 Collection</div>
-                    <div style="font-size:24px; font-weight:800; color:#fde68a; margin:4px 0;">₹0</div>
-                    <div style="font-size:8.5px; opacity:0.9;">UPI: ₹0 &nbsp; Cash: ₹0 &nbsp; All-Time: ₹0</div>
-                  </div>
-                  <div style="font-size:10px; font-weight:700; color:#5a1824; margin-top:4px;">Payment Transactions</div>
-                  <div class="dn-card" style="text-align:center; color:#6b7280; font-size:9px; padding:16px;">Is mahine koi payment record nahi hai.</div>
-                </div>
-                <div class="dn-bnav"><div>Students</div><div>Expiring</div><div>Enquiries</div><div class="on">Revenue</div></div>
-              </div>`
+            html: `<div class="dn-ui"><div class="dn-hdr"><div class="dn-hdr-l"><div class="dn-logo">💃</div><div><div style="font-weight:800; font-size:10px;">KINACHI DANCE DEMO</div><div style="font-size:8px; color:#fde68a;">Today: 23 Dec 2026</div></div></div><span style="border:1px solid #9f3e4f; padding:2px 7px; border-radius:6px; font-size:8.5px;">Sync</span></div><div class="dn-body"><div class="dn-card" style="display:flex; justify-content:space-between; font-size:9px; font-weight:700;"><span>📅 Select Month:</span><span>Dec 2026 ▾</span></div><div class="dn-rev-hero"><div style="font-size:9px; opacity:0.9;">Dec 2026 Collection</div><div style="font-size:24px; font-weight:800; color:#fde68a; margin:4px 0;">₹0</div><div style="font-size:8.5px; opacity:0.9;">UPI: ₹0 &nbsp; Cash: ₹0 &nbsp; All-Time: ₹0</div></div><div style="font-size:10px; font-weight:700; color:#5a1824; margin-top:4px;">Payment Transactions</div><div class="dn-card" style="text-align:center; color:#6b7280; font-size:9px; padding:16px;">Is mahine koi payment record nahi hai.</div></div><div class="dn-bnav"><div>Students</div><div>Expiring</div><div>Enquiries</div><div class="on">Revenue</div></div></div>`
           },
           {
             caption: "Add Student Profile with Photo Upload",
-            html: `
-              <div class="dn-ui" style="padding:12px;">
-                <div class="dn-card" style="padding:14px;">
-                  <div style="text-align:center; margin-bottom:10px;">
-                    <div style="width:52px; height:52px; border-radius:50%; border:2px dashed #5a1824; margin:0 auto 4px; display:grid; place-items:center; background:#fdf2f4; font-size:20px;">👤</div>
-                    <div style="font-size:8.5px; color:#6b7280;">Tap circle for Camera / Gallery</div>
-                  </div>
-                  <div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Full Name</div><div class="lib-inp" style="padding:5px 8px; color:#9ca3af;">e.g. Aarav Sharma</div></div>
-                  <div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Phone / Parent WhatsApp</div><div class="lib-inp" style="padding:5px 8px; color:#9ca3af;">9876543210</div></div>
-                  <div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Batch</div><div class="lib-inp" style="padding:5px 8px;">Kids Hip-Hop ▾</div></div>
-                  <div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Monthly Fee (₹)</div><div class="lib-inp" style="padding:5px 8px;">1500</div></div>
-                  <div style="background:#5a1824; color:#fff; text-align:center; padding:8px; border-radius:9px; font-weight:700; font-size:10px;">Save Student</div>
-                </div>
-              </div>`
+            html: `<div class="dn-ui" style="padding:12px;"><div class="dn-card" style="padding:14px;"><div style="text-align:center; margin-bottom:10px;"><div style="width:52px; height:52px; border-radius:50%; border:2px dashed #5a1824; margin:0 auto 4px; display:grid; place-items:center; background:#fdf2f4; font-size:20px;">👤</div><div style="font-size:8.5px; color:#6b7280;">Tap circle for Camera / Gallery</div></div><div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Full Name</div><div class="lib-inp" style="padding:5px 8px; color:#9ca3af;">e.g. Aarav Sharma</div></div><div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Phone / Parent WhatsApp</div><div class="lib-inp" style="padding:5px 8px; color:#9ca3af;">9876543210</div></div><div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Batch</div><div class="lib-inp" style="padding:5px 8px;">Kids Hip-Hop ▾</div></div><div style="margin-bottom:7px;"><div style="font-size:8.5px; font-weight:700;">Monthly Fee (₹)</div><div class="lib-inp" style="padding:5px 8px;">1500</div></div><div style="background:#5a1824; color:#fff; text-align:center; padding:8px; border-radius:9px; font-weight:700; font-size:10px;">Save Student</div></div></div>`
           }
         ]
-      }
-    };
-
-    const LEGAL_DOCS = {
-      privacy: {
-        title: "Privacy Policy",
-        html: `
-          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech (Founded by Aniket Kumar)</p>
-          <h4>1. Inquiry Information</h4>
-          <p>When you sign in with Google and submit our inquiry form, we collect your name, Google email, mobile number, business type, and project details solely to respond to your demo request or quote within 24 hours (Mon–Sat).</p>
-          <h4>2. Cookies &amp; Local Storage (Essential Only)</h4>
-          <p>We use essential browser <code>localStorage</code> (<code>kinachi_user</code>) strictly to keep your Google Sign-In session active. KinachiTech does not use ad-tracking cookies or third-party behavioral ad networks.</p>
-          <h4>3. Google Drive &amp; Sheets Access Permissions</h4>
-          <p>Client management apps operate directly on the client's own Google Sheets and Google Drive using only the permissions required for their configured spreadsheets and scripts. KinachiTech does not sell, rent, or monetize client records.</p>
-          <h4>4. Data Backup &amp; Recovery</h4>
-          <p>Because data resides in your own Google Drive, clients should maintain periodic CSV/Excel exports and use Google Sheets Version History. KinachiTech is not liable for accidental deletions, unauthorized PIN sharing, or external script edits.</p>
-          <h4>5. Demo Disclaimer &amp; Contact</h4>
-          <p>Live previews and demos display sample/dummy records for preview only. For privacy requests, contact <strong>kinachitech@gmail.com</strong> or <strong>+91 91893 63717</strong>.</p>
-        `
-      },
-      terms: {
-        title: "Terms & Conditions",
-        html: `
-          <p><strong>Effective Date:</strong> December 2026 | <strong>Brand:</strong> KinachiTech (Founded by Aniket Kumar)</p>
-          <h4>1. Pricing &amp; Data Ownership</h4>
-          <p>Standard management apps start at ₹6,999 one-time setup with <strong>3 months of free initial support</strong> after handover. Clients retain 100% ownership of their Google Sheets and Google Drive records.</p>
-          <h4>2. Delivery Timeline &amp; Scope Changes</h4>
-          <p>Standard delivery and live handover take <strong>7–10 business days</strong> after demo approval and receipt of required business details. Extra modules or custom workflows beyond the agreed scope require a written quote before work begins.</p>
-          <h4>3. Refund &amp; Cancellation Boundary</h4>
-          <p>Once a demo is approved and custom setup/configuration has started, one-time setup fees are non-refundable for completed milestones. Unused pre-build deposits (if any) are handled case-by-case in writing.</p>
-          <h4>4. Optional Annual Care (₹2,000+/yr)</h4>
-          <p>After the initial 3-month free support period, optional Year 2+ annual care starts at <strong>₹2,000+/year</strong> (depending on scope) for priority WhatsApp support, minor updates, and Sheet/Script health checks. Ongoing fixes are not guaranteed without an active care plan.</p>
-          <h4>5. Liability &amp; Location</h4>
-          <p>KinachiTech is not responsible for third-party outages (Google Workspace, telecom, or registrar downtime) or data loss from unbacked edits. Jurisdiction: <strong>Daltonganj, Palamu, Jharkhand – 822101</strong>.</p>
-        `
       }
     };
 
     let currentApp = null;
     let currentIndex = 0;
 
-    function openMobilePreview(appKey) {
+    window.openMobilePreview = function(appKey) {
       currentApp = APP_PREVIEWS[appKey];
       currentIndex = 0;
-      document.getElementById('previewAppTitle').textContent = currentApp.title;
-      document.getElementById('previewLiveLink').href = currentApp.demoUrl;
+      document.getElementById("previewAppTitle").textContent = currentApp.title;
+      document.getElementById("previewLiveLink").href = currentApp.demoUrl;
       renderSlide();
-      document.getElementById('previewModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
+      document.getElementById("previewModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
 
-    function closeMobilePreview() {
-      document.getElementById('previewModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
+    window.closeMobilePreview = function() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.body.style.overflow = "";
+    };
 
-    function changeSlide(dir) {
+    window.changeSlide = function(dir) {
       if (!currentApp) return;
       const total = currentApp.slides.length;
       currentIndex = (currentIndex + dir + total) % total;
       renderSlide();
-    }
+    };
 
     function renderSlide() {
       const slide = currentApp.slides[currentIndex];
-      const host = document.getElementById('previewScreenHost');
+      const host = document.getElementById("previewScreenHost");
       host.innerHTML = slide.html;
       host.scrollTop = 0;
-      document.getElementById('previewCaption').textContent = slide.caption;
-      document.getElementById('slideCounter').textContent = `${currentIndex + 1} / ${currentApp.slides.length}`;
+      document.getElementById("previewCaption").textContent = slide.caption;
+      document.getElementById("slideCounter").textContent = `${currentIndex + 1} / ${currentApp.slides.length}`;
     }
 
-    function openLegal(type) {
-      const doc = LEGAL_DOCS[type];
-      document.getElementById('legalTitle').textContent = doc.title;
-      document.getElementById('legalContent').innerHTML = doc.html;
-      document.getElementById('legalModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLegal() {
-      document.getElementById('legalModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeMobilePreview(); closeLegal(); closeAuthModal(); }
-      if (document.getElementById('previewModal').classList.contains('open')) {
-        if (e.key === 'ArrowRight') changeSlide(1);
-        if (e.key === 'ArrowLeft') changeSlide(-1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeMobilePreview(); closeAuthModal(); dismissWelcomePopup(); }
+      if (document.getElementById("previewModal").classList.contains("open")) {
+        if (e.key === "ArrowRight") changeSlide(1);
+        if (e.key === "ArrowLeft") changeSlide(-1);
+      }
+      const k = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c")) ||
+        (e.ctrlKey && (k === "u" || k === "s"))
+      ) {
+        e.preventDefault();
       }
     });
 
-    function toggleMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
+    document.addEventListener("contextmenu", (e) => {
+      if (!e.target.closest("input, textarea, select")) {
+        e.preventDefault();
+      }
+    });
+
+    window.toggleMenu = function() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    };
 
     function sendInquiryPayload() {
-      const btn = document.getElementById('inqSubmitBtn');
-      const status = document.getElementById('inqStatus');
+      const btn = document.getElementById("inqSubmitBtn");
+      const status = document.getElementById("inqStatus");
       btn.disabled = true;
-      btn.textContent = 'Sending...';
-      status.style.display = 'none';
+      btn.textContent = "Sending...";
+      status.style.display = "none";
 
       const payload = {
-        type: 'inquiry',
-        name: document.getElementById('inqName').value.trim(),
-        email: currentUser ? currentUser.email : '',
-        phone: document.getElementById('inqPhone').value.trim(),
-        business: document.getElementById('inqBiz').value,
-        message: document.getElementById('inqMsg').value.trim()
+        type: "inquiry",
+        name: document.getElementById("inqName").value.trim(),
+        email: currentUser ? currentUser.email : "",
+        phone: document.getElementById("inqPhone").value.trim(),
+        business: document.getElementById("inqBiz").value,
+        message: document.getElementById("inqMsg").value.trim()
       };
 
       fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
         body: JSON.stringify(payload)
       })
       .then(() => {
-        status.className = 'form-msg ok';
-        status.textContent = 'Inquiry received. We will contact you on WhatsApp within 24 hours.';
-        status.style.display = 'block';
-        document.getElementById('inquiryForm').reset();
+        status.className = "form-msg ok";
+        status.textContent = "Inquiry received. We will contact you on WhatsApp within 24 hours.";
+        status.style.display = "block";
+        document.getElementById("inquiryForm").reset();
       })
       .catch(() => {
-        status.className = 'form-msg err';
-        status.textContent = 'Network error. Please reach out directly on WhatsApp.';
-        status.style.display = 'block';
+        status.className = "form-msg err";
+        status.textContent = "Network error. Please reach out directly on WhatsApp.";
+        status.style.display = "block";
       })
       .finally(() => {
         btn.disabled = false;
-        btn.textContent = 'Send Inquiry';
+        btn.textContent = "Send Inquiry";
       });
     }
 
-    function submitInquiry(e) {
+    window.submitInquiry = function(e) {
       e.preventDefault();
-      if (!currentUser) {
+      if (!(currentUser && currentUser.emailVerified)) {
         pendingAction = sendInquiryPayload;
-        openAuthModal('Sign in with Google to send your inquiry.');
+        openAuthModal("Sign in with Google or verified Email to send your inquiry.");
         return;
       }
       sendInquiryPayload();
-    }
+    };
   </script>
 </body>
 </html>
