@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Dance Class Demo — KINACHI TECH</title>
-  <meta name="description" content="Try the interactive Dance Class Management App demo by KINACHI TECH. Track student attendance, batch schedules, fee renewals, and WhatsApp reminders." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dance Class App Demo — KINACHI TECH</title>
+  <meta name="description" content="Explore the live Dance Class Management App demo by KINACHI TECH. Manage students, photo profiles, batch attendance, fee renewals, and WhatsApp reminders." />
   <link rel="icon" type="image/svg+xml" href="/kinachitech-icon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Google Identity Services (Login Gate) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -17,1183 +17,1433 @@
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: rgba(11, 31, 58, 0.85);
+      background: rgba(34, 9, 15, 0.86);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .kt-gate-card {
-      background: #ffffff;
-      color: #0b1f3a;
+      background: #fdfaf5;
+      color: #3b1720;
       max-width: 380px;
       width: 100%;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .kt-gate-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #eff6ff;
-      color: #2563eb;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: #5a1824;
+      color: #fbbf24;
       display: grid;
       place-items: center;
       margin: 0 auto 14px;
     }
-    .kt-gate-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .kt-gate-card p { font-size: 13px; color: #52637a; margin-bottom: 20px; line-height: 1.5; }
+    .kt-gate-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .kt-gate-card p { font-size: 13px; color: #6b5359; margin-bottom: 20px; line-height: 1.5; }
     #ktGoogleBtn { display: flex; justify-content: center; min-height: 44px; }
     .kt-gate-home {
       display: inline-block;
       margin-top: 16px;
       font-size: 12px;
-      font-weight: 600;
-      color: #2563eb;
+      font-weight: 700;
+      color: #5a1824;
       text-decoration: none;
     }
   </style>
 
   <style>
     :root {
-      --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-soft: #F3ECE4;
-      --maroon: #6B1D2A;
-      --maroon-dark: #4A111B;
-      --maroon-soft: #F6E9EB;
-      --gold: #E39D2E;
-      --gold-dark: #C27E15;
-      --gold-soft: #FDF3E1;
-      --ink: #241619;
-      --muted: #766468;
-      --border: #EAE0D5;
-      --green: #0F766E;
-      --green-bg: #CCFBF1;
-      --red: #BE123C;
-      --red-bg: #FFE4E6;
-      --amber: #B45309;
-      --amber-bg: #FEF3C7;
-      --radius: 20px;
-      --shadow: 0 10px 26px rgba(107, 29, 42, 0.08);
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #faf5f0;
+      --surface: #ffffff;
+      --surface-soft: #fdf8f4;
+      --border: #eadfd6;
+      --maroon: #5a1824;
+      --maroon-dark: #421019;
+      --maroon-soft: #742231;
+      --gold: #fbbf24;
+      --text: #3b1720;
+      --muted: #7a6268;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(90, 24, 36, 0.06);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, #FDF3E1 0%, var(--bg) 52%, #F6E9EB 120%);
-      background-attachment: fixed;
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ==================== PANDA LOGIN SCREEN ==================== */
-    #loginScreen {
-      position: fixed; inset: 0; z-index: 1000;
-      background: linear-gradient(155deg, #4A111B 0%, #6B1D2A 55%, #B8731B 130%);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-    }
-    #loginScreen.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
-
-    .login-card {
-      width: 100%; max-width: 390px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      border: 2px solid rgba(227, 157, 46, 0.35);
-      border-radius: 30px;
-      padding: 26px 24px 28px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
-      text-align: center;
-      animation: popIn 0.5s var(--spring);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
     }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
+
+    /* ANIMATIONS */
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(90, 24, 36, 0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(90, 24, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(90, 24, 36, 0); }
     }
 
-    /* CUTE SYMMETRICAL PANDA */
-    .panda-wrap {
-      width: 160px; height: 138px; margin: 0 auto 6px;
-      position: relative;
-      display: flex; align-items: flex-end; justify-content: center;
+    /* LOGIN SCREEN */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #742231 0%, #3b1018 100%);
     }
-    #pandaSvg {
-      width: 150px; height: 134px; overflow: visible;
-      transform-origin: bottom center;
-      transition: transform 0.3s var(--spring);
+    .login-card {
+      background: #fdfaf5;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 395px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .paw-l, .paw-r {
-      transition: transform 0.36s var(--spring);
-      transform-box: fill-box;
-      transform-origin: center;
+    .login-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-size: 28px;
+      animation: floatSlow 3.6s ease-in-out infinite;
+      border: 2px solid rgba(251, 191, 36, 0.45);
     }
-    .blush { opacity: 0; transition: opacity 0.3s ease; }
-    .eyes-open { opacity: 1; transition: opacity 0.2s ease; }
-
-    .panda-dance #pandaSvg { animation: pandaDance 0.52s ease-in-out infinite alternate; }
-    .panda-dance .paw-l { animation: pawWaveL 0.52s ease-in-out infinite alternate; }
-    .panda-dance .paw-r { animation: pawWaveR 0.52s ease-in-out infinite alternate; }
-    @keyframes pandaDance {
-      0% { transform: rotate(-5deg) translateY(0); }
-      50% { transform: rotate(0deg) translateY(-6px); }
-      100% { transform: rotate(5deg) translateY(0); }
-    }
-    @keyframes pawWaveL {
-      from { transform: translate(-4px, -4px) rotate(-14deg); }
-      to { transform: translate(-8px, -16px) rotate(-26deg); }
-    }
-    @keyframes pawWaveR {
-      from { transform: translate(4px, -4px) rotate(14deg); }
-      to { transform: translate(8px, -16px) rotate(26deg); }
-    }
-
-    .panda-hide .paw-l { transform: translate(19px, -38px) rotate(8deg); }
-    .panda-hide .paw-r { transform: translate(-19px, -38px) rotate(-8deg); }
-    .panda-hide .eyes-open { opacity: 0.2; }
-
-    .panda-peek .paw-l { transform: translate(19px, -38px) rotate(8deg); }
-    .panda-peek .paw-r { transform: translate(-6px, -14px) rotate(10deg); }
-    .panda-peek .blush { opacity: 0.95; }
-    .panda-peek .eyes-open { opacity: 1; }
-    .panda-peek #pandaSvg { transform: rotate(4deg); }
-
-    .panda-happy #pandaSvg { animation: happyJump 0.5s var(--spring); }
-    @keyframes happyJump {
-      0% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-18px) scale(1.06); }
-      100% { transform: translateY(0) scale(1); }
-    }
-
-    .login-title { font-size: 20px; font-weight: 800; color: var(--maroon); letter-spacing: 0.2px; }
-    .login-sub { font-size: 12px; color: var(--muted); margin: 2px 0 18px; font-weight: 600; }
-
-    .field { text-align: left; margin-bottom: 13px; position: relative; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .input {
-      width: 100%; height: 46px; padding: 0 14px;
-      border-radius: 14px; border: 1.5px solid var(--border);
-      background: #FFFFFF; color: var(--ink);
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      outline: none; transition: all 0.2s var(--ease);
-    }
-    .input[readonly] {
-      background: var(--surface-soft);
+    .login-card h2 { text-align: center; font-size: 20px; font-weight: 800; color: var(--maroon); }
+    .login-card p { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+    .demo-hint {
+      background: #fff4ec;
+      border: 1px solid #f0d7c7;
       color: var(--maroon);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .locked-input {
+      background: #f2eae4 !important;
+      color: var(--maroon) !important;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       cursor: not-allowed;
-      border-style: dashed;
+      border-color: #dec9bc !important;
     }
-    .input:focus { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(107, 29, 42, 0.12); }
-    .toggle-pass {
-      position: absolute; right: 12px; top: 34px;
-      border: none; background: none; color: var(--maroon);
-      font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .demo-note {
-      font-size: 11px; color: var(--muted); font-weight: 600;
-      background: var(--gold-soft); border: 1px solid rgba(227, 157, 46, 0.35);
-      padding: 7px 10px; border-radius: 10px; margin-bottom: 10px;
+    .login-error {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: none;
+      text-align: center;
+      font-weight: 600;
     }
 
-    .btn-login {
-      width: 100%; height: 50px; margin-top: 8px;
-      border: none; border-radius: 15px;
-      background: linear-gradient(135deg, var(--maroon), #8B2635, var(--gold));
-      background-size: 180% auto;
-      color: #fff; font-family: inherit; font-size: 15px; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 10px 24px rgba(107, 29, 42, 0.32);
-      transition: all 0.28s var(--spring);
-    }
-    .btn-login:active { transform: scale(0.95); }
-    .btn-login.success { background: var(--green); }
-    .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #fff; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    #appWrapper { display: none; padding-bottom: 98px; }
 
-    /* ==================== APP SHELL ==================== */
-    #app { display: none; max-width: 520px; margin: 0 auto; padding-bottom: 98px; }
-    #app.show { display: block; animation: fadeUp 0.45s var(--ease); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-
+    /* HEADER */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
-      color: #fff; padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-radius: 0 0 22px 22px;
-      box-shadow: 0 10px 24px rgba(74, 17, 27, 0.25);
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-soft) 100%);
+      color: #ffffff;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 10px 26px rgba(90, 24, 36, 0.22);
     }
-    .h-left { display: flex; align-items: center; gap: 10px; }
-    .h-logo { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
-    .h-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
-    .h-sub { font-size: 11px; color: #F5D59B; font-weight: 600; }
-    .h-actions { display: flex; gap: 6px; }
+    .header-top {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: 0.01em; }
+    .sync-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #fde68a;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+      animation: pulseRing 2.2s infinite;
+    }
+    .header-btns { display: flex; align-items: center; gap: 8px; }
     .h-btn {
-      border: 1px solid rgba(227, 157, 46, 0.45); background: rgba(255,255,255,0.12);
-      color: #fff; font-family: inherit; font-size: 12px; font-weight: 700;
-      padding: 8px 11px; border-radius: 12px; cursor: pointer; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .h-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+
+    .nav-tabs {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2px 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f9e8ec;
+      border: none;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--maroon);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
-    .container { padding: 14px 16px 10px; }
+    .container { max-width: 840px; margin: 0 auto; padding: 18px 18px 20px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px 8px; text-align: center;
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 540px) { .kpi-row { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: popIn 0.35s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(90, 24, 36, 0.1); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .cfg-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--maroon);
+      cursor: pointer;
+    }
+    .kpi-big { font-size: 27px; font-weight: 800; color: var(--maroon); letter-spacing: -0.02em; }
+    .kpi-big.green { color: var(--green); }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .status-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .status-cell {
+      padding: 15px 10px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .status-cell:hover { background: #fdf6f2; }
+    .status-cell:last-child { border-right: none; }
+    .status-num { font-size: 22px; font-weight: 800; }
+    .status-num.s-green { color: var(--green); }
+    .status-num.s-amber { color: var(--amber); }
+    .status-num.s-red { color: var(--red); }
+    .status-txt { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      animation: popIn 0.35s ease;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 800; color: var(--maroon); }
+    .month-select {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 540px) { .rev-grid { grid-template-columns: 1fr; } }
+    .rev-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .rev-box-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .rev-box-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--maroon); }
+    .rev-box-val.green { color: var(--green); }
+
+    .util-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .util-pct { font-size: 14px; font-weight: 800; color: var(--maroon); }
+    .progress-track { width: 100%; height: 11px; background: #f1e6df; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--maroon), #a43248, var(--gold));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .util-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 9px; font-weight: 500; }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tx-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tx-name { font-size: 14px; font-weight: 700; }
+    .tx-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tx-amt { font-size: 14.5px; font-weight: 800; color: var(--green); text-align: right; }
+    .tx-mode { font-size: 11.5px; color: var(--muted); text-align: right; }
+
+    .search-wrap { position: relative; margin-bottom: 12px; }
+    .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      font-size: 13.5px;
       box-shadow: var(--shadow);
     }
-    .kpi-val { font-size: 19px; font-weight: 800; }
-    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .date-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 15px; padding: 8px 12px; margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(107, 29, 42, 0.05);
+    .filter-bar {
+      background: #f2e8e2;
+      padding: 4px;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 16px;
     }
-    .date-bar label { font-size: 12px; font-weight: 800; color: var(--maroon); white-space: nowrap; }
-    .date-input {
-      border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px;
-      font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ink);
-      background: var(--bg); outline: none;
+    .f-pill {
+      padding: 8px 6px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.16s ease;
     }
+    .f-pill.active { background: var(--surface); color: var(--maroon); box-shadow: 0 2px 6px rgba(90, 24, 36, 0.08); }
 
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 10px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0; border: 1.5px solid var(--border); background: var(--surface);
-      color: var(--muted); padding: 8px 14px; border-radius: 99px;
-      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: all 0.2s var(--spring);
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: popIn 0.3s ease;
     }
-    .chip.active {
-      background: var(--maroon); border-color: var(--maroon); color: #fff;
-      box-shadow: 0 6px 14px rgba(107, 29, 42, 0.28);
+    .member-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(90, 24, 36, 0.1); }
+    .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .mc-left { display: flex; align-items: center; gap: 12px; }
+    .avatar-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fdf2f4;
+      border: 2px solid #e9cbd1;
+      color: var(--maroon);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      overflow: hidden;
     }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .mc-name { font-size: 15.5px; font-weight: 800; }
+    .mc-sub { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 2px; flex-wrap: wrap; }
+    .batch-chip {
+      background: #fdf2f4;
+      border: 1px solid #f2d5dc;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .status-badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .sb-active { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .sb-expiring { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .sb-expired { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
-    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
-    .search-box { flex: 1; }
-    .btn-primary {
-      border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #fff; font-family: inherit; font-size: 13px; font-weight: 800;
-      padding: 0 16px; border-radius: 14px; cursor: pointer; white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(227, 157, 46, 0.35);
+    .mc-details {
+      background: var(--surface-soft);
+      border: 1px solid #f0e4dc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
     }
+    .mcd-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .mcd-val { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
 
-    .list { display: flex; flex-direction: column; gap: 12px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px;
-      box-shadow: 0 6px 18px rgba(36, 22, 25, 0.05);
-      animation: popIn 0.3s var(--spring);
+    .mc-actions { display: grid; grid-template-columns: 1.2fr 1.2fr 0.8fr 0.8fr; gap: 8px; }
+    @media (max-width: 480px) { .mc-actions { grid-template-columns: 1fr 1fr; } }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .card-row { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
-      background: var(--maroon-soft); color: var(--maroon);
-      font-weight: 800; font-size: 16px;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; border: 2px solid var(--gold);
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .c-info { flex: 1; min-width: 0; }
-    .c-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .c-meta { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .act-btn:hover { transform: translateY(-1px); filter: brightness(0.98); }
+    .act-paid { background: var(--maroon); color: #ffffff; border-color: var(--maroon); }
+    .act-emerald { background: #0d9468; color: #ffffff; border-color: #0d9468; }
+    .act-wa { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .act-del { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .act-del-solid { background: var(--red); color: #ffffff; border-color: var(--red); }
 
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
-    .b-paid { background: var(--green-bg); color: var(--green); }
-    .b-due { background: var(--red-bg); color: var(--red); }
-    .b-soon { background: var(--amber-bg); color: var(--amber); }
+    .fab-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-soft));
+      color: #ffffff;
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(90, 24, 36, 0.36);
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .fab-btn:hover { transform: translateY(-3px) scale(1.02); }
 
-    .att-toggle { display: flex; gap: 5px; flex-shrink: 0; }
-    .att-btn {
-      width: 36px; height: 36px; border-radius: 12px;
-      border: 1.5px solid var(--border); background: var(--bg);
-      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800;
-      cursor: pointer; transition: all 0.2s var(--spring);
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 9, 15, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
     }
-    .att-btn:active { transform: scale(0.84); }
-    .att-btn.p-active { background: var(--green); border-color: var(--green); color: #fff; }
-    .att-btn.a-active { background: var(--red); border-color: var(--red); color: #fff; }
-
-    .card-actions { display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .btn-sm {
-      flex: 1; height: 38px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--ink);
-      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .btn-sm.pay { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border: none; color: #fff; }
-    .btn-sm.wa { background: #DCFCE7; border-color: #86EFAC; color: #15803D; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-sm.del { flex: 0 0 40px; color: var(--red); background: var(--red-bg); border-color: #FECDD3; }
-
-    .rev-hero {
-      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon), #A36818);
-      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(107, 29, 42, 0.25);
-    }
-    .rev-lbl { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; }
-    .rev-val { font-size: 30px; font-weight: 900; margin: 4px 0 10px; color: #FDE68A; }
-    .rev-split { display: flex; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.92); }
-
-    nav {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 496px;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 24px;
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px;
-      box-shadow: 0 12px 30px rgba(74, 17, 27, 0.16); z-index: 60;
-    }
-    .nav-btn {
-      border: none; background: none; color: var(--muted);
-      font-family: inherit; font-size: 11px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 8px 0; cursor: pointer; border-radius: 18px;
-      transition: all 0.2s var(--spring);
-    }
-    .nav-btn.active { color: #fff; background: var(--maroon); box-shadow: 0 6px 14px rgba(107, 29, 42, 0.28); }
-    .nav-ico { font-size: 17px; }
-
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 200; background: rgba(36, 22, 25, 0.55);
-      display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(5px);
-    }
-    .modal-bg.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
-      background: var(--bg); border-radius: 28px 28px 0 0;
-      padding: 20px 20px 28px; animation: slideUp 0.32s var(--spring);
+      background: var(--surface);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+      box-shadow: 0 24px 45px rgba(0, 0, 0, 0.28);
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .m-title { font-size: 17px; font-weight: 800; color: var(--maroon); }
-    .m-close { border: none; background: var(--maroon-soft); color: var(--maroon); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .modal-title { font-size: 17px; font-weight: 800; color: var(--maroon); }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .modal-sub { font-size: 13px; color: #5c464c; margin-bottom: 16px; line-height: 1.5; }
 
-    .photo-picker-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 18px; }
+    /* PHOTO PICKER (MATCHING UPLOADED SCREENSHOT) */
+    .photo-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
     .photo-circle {
-      width: 104px; height: 104px; border-radius: 50%;
-      background: var(--maroon-soft); border: 3px dashed var(--maroon);
-      display: flex; align-items: center; justify-content: center;
-      position: relative; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(107, 29, 42, 0.14);
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2.5px dashed #7a2736;
+      background: #fdf6f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #2563eb;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: visible;
     }
-    .photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--maroon); font-size: 11px; font-weight: 800; }
-    .photo-cam-badge {
-      position: absolute; bottom: 0; right: 0; width: 34px; height: 34px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; font-size: 15px;
-      display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg);
+    .photo-circle:hover { transform: scale(1.04); border-color: var(--maroon); }
+    .photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: none;
     }
-    .photo-hint { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 8px; }
+    .photo-circle.has-photo img { display: block; }
+    .photo-circle.has-photo .photo-placeholder { display: none; }
+    .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: #1d4ed8; }
+    .cam-badge {
+      position: absolute;
+      right: -2px;
+      bottom: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e59a1b;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .photo-hint { font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg.full { grid-column: 1 / -1; }
+    label { font-size: 12.5px; font-weight: 700; color: #3b1720; }
+    .input, select {
+      padding: 11px 13px;
+      border: 1.5px solid #e4d8d0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+      background: #fff;
+      color: var(--text);
+    }
+    .input:focus, select:focus { outline: none; border-color: var(--maroon); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .pin-err { color: var(--red); font-size: 12px; font-weight: 600; margin-top: 6px; display: none; }
 
     .toast {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-90px);
-      background: var(--maroon-dark); color: #FDE68A; font-size: 13px; font-weight: 800;
-      padding: 11px 20px; border-radius: 99px; z-index: 2000;
-      transition: transform 0.32s var(--spring); box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      position: fixed;
+      bottom: 88px;
+      right: 22px;
+      background: var(--maroon);
+      color: #fff;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13px; font-weight: 700; }
-    .hidden { display: none !important; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
   </style>
 </head>
 <body>
 
-  <div id="toast" class="toast">Saved!</div>
-
-  <!-- CUTE SYMMETRICAL PANDA LOGIN SCREEN -->
-  <section id="loginScreen">
-    <div id="loginCard" class="login-card">
-      <div id="pandaStage" class="panda-wrap">
-        <svg id="pandaSvg" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="46" cy="30" r="15" fill="#231B1C"/>
-          <circle cx="114" cy="30" r="15" fill="#231B1C"/>
-          <circle cx="46" cy="30" r="7.5" fill="#5B4D4F"/>
-          <circle cx="114" cy="30" r="7.5" fill="#5B4D4F"/>
-          <ellipse cx="80" cy="116" rx="34" ry="22" fill="#FFFFFF" stroke="#E7DDD2" stroke-width="2"/>
-          <ellipse cx="80" cy="116" rx="22" ry="14" fill="#6B1D2A"/>
-          <ellipse cx="80" cy="62" rx="44" ry="38" fill="#FFFFFF" stroke="#E7DDD2" stroke-width="2"/>
-          <ellipse cx="61" cy="58" rx="13" ry="11" transform="rotate(-10 61 58)" fill="#231B1C"/>
-          <ellipse cx="99" cy="58" rx="13" ry="11" transform="rotate(10 99 58)" fill="#231B1C"/>
-          <g class="eyes-open">
-            <circle cx="62" cy="57" r="5.5" fill="#FFFFFF"/>
-            <circle cx="98" cy="57" r="5.5" fill="#FFFFFF"/>
-            <circle cx="62" cy="57" r="2.8" fill="#231B1C"/>
-            <circle cx="98" cy="57" r="2.8" fill="#231B1C"/>
-            <circle cx="63.5" cy="55.5" r="1" fill="#FFFFFF"/>
-            <circle cx="99.5" cy="55.5" r="1" fill="#FFFFFF"/>
-          </g>
-          <ellipse class="blush" cx="46" cy="72" rx="8" ry="4.5" fill="#F472B6"/>
-          <ellipse class="blush" cx="114" cy="72" rx="8" ry="4.5" fill="#F472B6"/>
-          <ellipse cx="80" cy="70" rx="5.5" ry="3.8" fill="#231B1C"/>
-          <path d="M72 77 Q80 84 88 77" stroke="#231B1C" stroke-width="2.5" stroke-linecap="round"/>
-          <g class="paw-l">
-            <ellipse cx="42" cy="96" rx="14" ry="13" fill="#231B1C"/>
-            <ellipse cx="42" cy="98" rx="5.5" ry="4.5" fill="#FBCFE8"/>
-            <circle cx="36" cy="91" r="2.4" fill="#FBCFE8"/>
-            <circle cx="42" cy="89" r="2.4" fill="#FBCFE8"/>
-            <circle cx="48" cy="91" r="2.4" fill="#FBCFE8"/>
-          </g>
-          <g class="paw-r">
-            <ellipse cx="118" cy="96" rx="14" ry="13" fill="#231B1C"/>
-            <ellipse cx="118" cy="98" rx="5.5" ry="4.5" fill="#FBCFE8"/>
-            <circle cx="112" cy="91" r="2.4" fill="#FBCFE8"/>
-            <circle cx="118" cy="89" r="2.4" fill="#FBCFE8"/>
-            <circle cx="124" cy="91" r="2.4" fill="#FBCFE8"/>
-          </g>
-        </svg>
+  <!-- LOGIN SCREEN (LOCKED DEMO CREDENTIALS) -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-icon">💃</div>
+      <h2>KINACHI DANCE DEMO</h2>
+      <p>Studio Owner &amp; Admin Management Login</p>
+      <div class="demo-hint">Demo credentials are pre-filled and locked. Click <strong>Sign In</strong> to continue.</div>
+      <div class="login-error" id="loginError">Invalid Admin ID or Password.</div>
+      <form onsubmit="handleLogin(event)">
+        <div class="login-field">
+          <label for="loginUser">Admin User ID (Locked)</label>
+          <input type="text" id="loginUser" class="input locked-input" value="KINACHI@DEMO" readonly aria-readonly="true" tabindex="-1" autocomplete="username" />
+        </div>
+        <div class="login-field">
+          <label for="loginPass">Password / PIN (Locked)</label>
+          <input type="text" id="loginPass" class="input locked-input" value="DEMO" readonly aria-readonly="true" tabindex="-1" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="act-btn act-paid" style="width:100%; padding:12px; font-size:14px; margin-top:4px;">Sign In</button>
+      </form>
+      <div style="text-align:center; margin-top:16px; font-size:11px; color:var(--muted);">
+        Powered by <strong>KINACHI TECH</strong>
       </div>
-
-      <div class="login-title">KINACHI DANCE MANAGEMENT DEMO</div>
-      <div class="login-sub">Studio Admin & Fee Portal</div>
-      <div class="demo-note">🔒 Demo ID & Password pre-filled hai — bas <strong>Sign In</strong> dabayein</div>
-
-      <div class="field">
-        <label>Admin ID (Demo Locked)</label>
-        <input id="loginId" class="input" type="text" value="demo" readonly onfocus="setPanda('dance')" onblur="setPanda('idle')" />
-      </div>
-      <div class="field">
-        <label>Password (Demo Locked)</label>
-        <input id="loginPass" class="input" type="password" value="demo123" readonly onfocus="updatePassPanda()" onblur="setPanda('idle')" />
-        <button type="button" id="showPassBtn" class="toggle-pass" onclick="playSound('tap'); togglePass()">Show</button>
-      </div>
-      <button id="loginBtn" class="btn-login" onclick="handleLogin()">Sign In</button>
     </div>
-  </section>
+  </div>
 
   <!-- MAIN APP -->
-  <main id="app">
+  <div id="appWrapper">
     <header>
-      <div class="h-left">
-        <svg class="h-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="48" fill="#6B1D2A"/>
-          <circle cx="50" cy="24" r="7" fill="#FFFFFF"/>
-          <path d="M28 24 C32 38 40 42 50 40 C60 42 68 38 74 28" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M46 40 L54 40 L52 52 L48 52 Z" fill="#FFFFFF"/>
-          <path d="M48 50 Q38 68 20 74 Q36 80 50 76 Q64 80 80 74 Q62 68 52 50 Z" fill="#E39D2E"/>
-        </svg>
-        <div>
-          <div class="h-title">KINACHI DANCE DEMO</div>
-          <div class="h-sub" id="todayLabel">Interactive Local Demo</div>
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">💃</div>
+          <div>
+            <h1>KINACHI DANCE DEMO</h1>
+            <div class="sync-line">
+              <span class="sync-dot"></span>
+              <span>Interactive Local Demo Ready</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-btns">
+          <button class="h-btn" onclick="resetDemoData()">Reset</button>
+          <button class="h-btn" onclick="logout()">Exit</button>
         </div>
       </div>
-      <div class="h-actions">
-        <button id="soundToggle" class="h-btn" onclick="toggleSound()">🔊</button>
-        <a href="/" class="h-btn">← Home</a>
+
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="tabBtnDash" onclick="switchTab('dashTab', this)">Dashboard</button>
+        <button class="nav-tab" id="tabBtnStudents" onclick="switchTab('studentsTab', this)">Students (<span id="studentCountTab">0</span>)</button>
+        <button class="nav-tab" id="tabBtnExpiring" onclick="switchTab('expiringTab', this)">Expiring</button>
+        <button class="nav-tab" id="tabBtnEnquiries" onclick="switchTab('enquiriesTab', this)">Enquiries</button>
       </div>
     </header>
 
-    <!-- VIEW: STUDENTS & DATE-WISE ATTENDANCE -->
-    <section id="view-students" class="container">
-      <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-val" id="kpiStudents" style="color:var(--maroon)">0</div><div class="kpi-lbl">Students</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpiPresent" style="color:var(--green)">0</div><div class="kpi-lbl">Present</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpiDue" style="color:var(--red)">₹0</div><div class="kpi-lbl">Pending Fee</div></div>
-      </div>
-
-      <div class="date-bar">
-        <label for="attDatePicker">📅 Attendance Date:</label>
-        <input id="attDatePicker" type="date" class="date-input" onchange="onDateChange()" />
-      </div>
-
-      <div id="batchChips" class="chips"></div>
-
-      <div class="toolbar">
-        <input id="searchInput" class="input search-box" placeholder="Search student..." oninput="renderStudents()" />
-        <button class="btn-primary" onclick="playSound('pop'); openAddStudentModal()">+ Add</button>
-      </div>
-
-      <div id="studentList" class="list"></div>
-    </section>
-
-    <!-- VIEW: EXPIRING SOON -->
-    <section id="view-expiring" class="container hidden">
-      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
-        <div class="kpi"><div class="kpi-val" id="kpiExpiringCount" style="color:var(--amber)">0</div><div class="kpi-lbl">Expiring in 5 Days</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpiExpiredCount" style="color:var(--red)">0</div><div class="kpi-lbl">Already Due</div></div>
-      </div>
-      <div id="expiringList" class="list"></div>
-    </section>
-
-    <!-- VIEW: ENQUIRIES -->
-    <section id="view-enquiries" class="container hidden">
-      <div class="toolbar">
-        <div style="flex:1; font-size:15px; font-weight:800; align-self:center; color:var(--maroon);">Trial & Enquiries</div>
-        <button class="btn-primary" onclick="playSound('pop'); openEnquiryModal()">+ New</button>
-      </div>
-      <div id="enquiryList" class="list"></div>
-    </section>
-
-    <!-- VIEW: REVENUE -->
-    <section id="view-revenue" class="container hidden">
-      <div class="date-bar">
-        <label for="revMonthSelect">📅 Select Month:</label>
-        <select id="revMonthSelect" class="date-input" onchange="playSound('tap'); renderRevenue()"></select>
-      </div>
-
-      <div class="rev-hero">
-        <div class="rev-lbl" id="revHeroLabel">This Month's Collection</div>
-        <div class="rev-val" id="revThisMonth">₹0</div>
-        <div class="rev-split">
-          <span>UPI: <strong id="revUPI">₹0</strong></span>
-          <span>Cash: <strong id="revCash">₹0</strong></span>
-          <span>All-Time: <strong id="revAllTime">₹0</strong></span>
+    <main class="container">
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">ACTIVE BATCHES</span>
+            <button class="cfg-btn" onclick="configureCapacity()">Capacity</button>
+          </div>
+          <div class="kpi-big" id="kpiOccupancy">0 / 80</div>
+          <div class="kpi-sub" id="kpiVacant">80 spots available</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">MONTHLY REVENUE</span></div>
+          <div class="kpi-big green" id="kpiMonthRev">₹0</div>
+          <div class="kpi-sub" id="kpiMonthLabel">December 2026</div>
         </div>
       </div>
 
-      <div style="font-size:13px; font-weight:800; margin:14px 0 8px; color:var(--maroon);">Payment Transactions</div>
-      <div id="revTxList" class="list"></div>
-
-      <div style="font-size:13px; font-weight:800; margin:18px 0 8px; color:var(--maroon);">Month-by-Month Summary</div>
-      <div id="monthHistoryList" class="list"></div>
-    </section>
-  </main>
-
-  <nav id="bottomNav" class="hidden">
-    <button class="nav-btn active" onclick="switchTab('students', this)"><span class="nav-ico">👥</span>Students</button>
-    <button class="nav-btn" onclick="switchTab('expiring', this)"><span class="nav-ico">⏳</span>Expiring</button>
-    <button class="nav-btn" onclick="switchTab('enquiries', this)"><span class="nav-ico">💬</span>Enquiries</button>
-    <button class="nav-btn" onclick="switchTab('revenue', this)"><span class="nav-ico">₹</span>Revenue</button>
-  </nav>
-
-  <!-- MODAL: ADD STUDENT -->
-  <div id="addStudentModal" class="modal-bg">
-    <div class="modal">
-      <div class="m-head">
-        <div class="m-title">Add New Student</div>
-        <button class="m-close" onclick="playSound('tap'); closeModal('addStudentModal')">×</button>
-      </div>
-      <div class="photo-picker-wrap">
-        <label for="stPhoto" class="photo-circle" onclick="playSound('tap')">
-          <img id="photoPreview" class="hidden" alt="Preview" />
-          <div id="photoPlaceholder" class="photo-placeholder"><span style="font-size:28px;">👤</span><span>Add Photo</span></div>
-          <div class="photo-cam-badge">📷</div>
-        </label>
-        <input id="stPhoto" type="file" accept="image/*" capture="user" class="hidden" onchange="previewStudentPhoto(this)" />
-        <div class="photo-hint">Tap circle for Camera / Gallery</div>
-      </div>
-      <div class="field"><label>Full Name</label><input id="stName" class="input" placeholder="e.g. DEMO 5" /></div>
-      <div class="field">
-        <label>Phone / Parent WhatsApp (10 Digits)</label>
-        <input id="stPhone" class="input" type="tel" maxlength="10" inputmode="numeric" placeholder="1234567890"
-               oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
-      </div>
-      <div class="field"><label>Batch</label><select id="stBatch" class="input"></select></div>
-      <div class="field"><label>Monthly Fee (₹)</label><input id="stFee" class="input" type="number" placeholder="1500" /></div>
-      <div class="field"><label>Admission Date</label><input id="stJoinDate" class="input" type="date" /></div>
-      <button id="saveStBtn" class="btn-login" onclick="submitStudent()">Save Student</button>
-    </div>
-  </div>
-
-  <!-- MODAL: ADD ENQUIRY -->
-  <div id="enquiryModal" class="modal-bg">
-    <div class="modal">
-      <div class="m-head">
-        <div class="m-title">New Enquiry / Trial</div>
-        <button class="m-close" onclick="playSound('tap'); closeModal('enquiryModal')">×</button>
-      </div>
-      <div class="field"><label>Name</label><input id="enqName" class="input" placeholder="e.g. DEMO 6" /></div>
-      <div class="field">
-        <label>Phone (10 Digits)</label>
-        <input id="enqPhone" class="input" type="tel" maxlength="10" inputmode="numeric" placeholder="1234567890"
-               oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
-      </div>
-      <div class="field"><label>Interested Batch</label><select id="enqBatch" class="input"></select></div>
-      <div class="field">
-        <label>Validity (Days)</label>
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(3)">3 Days</button>
-          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(7)">7 Days</button>
-          <button type="button" class="chip" onclick="playSound('tap'); setEnqDays(15)">15 Days</button>
+      <div class="status-strip">
+        <div class="status-cell" onclick="jumpToFilter('ACTIVE')">
+          <div class="status-num s-green" id="stripActive">0</div>
+          <div class="status-txt">Active</div>
         </div>
-        <input id="enqDays" class="input" type="number" value="7" placeholder="Custom days" />
+        <div class="status-cell" onclick="jumpToFilter('EXPIRING')">
+          <div class="status-num s-amber" id="stripExpiring">0</div>
+          <div class="status-txt">Expiring Soon</div>
+        </div>
+        <div class="status-cell" onclick="jumpToFilter('EXPIRED')">
+          <div class="status-num s-red" id="stripExpired">0</div>
+          <div class="status-txt">Expired</div>
+        </div>
       </div>
-      <button id="saveEnqBtn" class="btn-login" onclick="submitEnquiry()">Save Enquiry</button>
+
+      <!-- DASHBOARD TAB -->
+      <section id="dashTab" class="tab-panel active">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Revenue &amp; Collection Breakdown</div>
+            <select id="monthSelect" class="month-select" onchange="renderRevenueBreakdown()"></select>
+          </div>
+          <div class="rev-grid">
+            <div class="rev-box"><div class="rev-box-label">Total Collected</div><div class="rev-box-val green" id="revTotal">₹0</div></div>
+            <div class="rev-box"><div class="rev-box-label">Cash Mode</div><div class="rev-box-val" id="revCash">₹0</div></div>
+            <div class="rev-box"><div class="rev-box-label">UPI / Online</div><div class="rev-box-val" id="revUpi">₹0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="util-top">
+            <div class="card-title">Studio Capacity Utilization</div>
+            <div class="util-pct" id="utilPct">0%</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="utilBar"></div></div>
+          <div class="util-foot">
+            <span id="utilOccText">0 Enrolled Students</span>
+            <span id="utilVacText">80 Open Spots</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Recent Fee Transactions</div>
+            <button class="cfg-btn" onclick="switchTab('studentsTab', document.getElementById('tabBtnStudents'))">View All Students</button>
+          </div>
+          <div id="recentTxList"></div>
+        </div>
+      </section>
+
+      <!-- STUDENTS TAB -->
+      <section id="studentsTab" class="tab-panel">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchBox" class="search-input" placeholder="Search student by name, phone, or batch..." oninput="renderStudents()" />
+        </div>
+
+        <div class="filter-bar">
+          <button class="f-pill active" id="fpALL" onclick="setFilter('ALL', this)">All</button>
+          <button class="f-pill" id="fpACTIVE" onclick="setFilter('ACTIVE', this)">Active</button>
+          <button class="f-pill" id="fpEXPIRING" onclick="setFilter('EXPIRING', this)">Expiring</button>
+          <button class="f-pill" id="fpEXPIRED" onclick="setFilter('EXPIRED', this)">Expired</button>
+        </div>
+
+        <div id="studentCardsContainer"></div>
+      </section>
+
+      <!-- EXPIRING TAB -->
+      <section id="expiringTab" class="tab-panel">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">Expiring &amp; Due Follow-Ups</div>
+          <div id="expiringListContainer"></div>
+        </div>
+      </section>
+
+      <!-- ENQUIRIES TAB -->
+      <section id="enquiriesTab" class="tab-panel">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">Trial &amp; Batch Enquiries</div>
+          <div id="enquiriesContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <button class="fab-btn" onclick="openAddModal()"><span style="font-size:18px;">+</span> Add Student</button>
+  </div>
+
+  <!-- MODAL: ADD / EDIT STUDENT (MATCHING UPLOADED UI) -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">New Student Admission</h3>
+        <button class="close-btn" onclick="closeModal('studentModal')">&times;</button>
+      </div>
+      <form id="studentForm" onsubmit="saveStudent(event)">
+        <input type="hidden" id="studentId" />
+        <input type="hidden" id="sPhotoData" />
+
+        <div class="photo-picker-wrap">
+          <label class="photo-circle" id="photoCircle" for="sPhotoInput" title="Tap for Camera / Gallery">
+            <img id="photoPreviewImg" alt="Student Photo" />
+            <div class="photo-placeholder">
+              <span style="font-size:24px;">👤</span>
+              <span>Add Photo</span>
+            </div>
+            <span class="cam-badge" aria-hidden="true">📷</span>
+          </label>
+          <input type="file" id="sPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)" />
+          <div class="photo-hint">Tap circle for Camera / Gallery</div>
+        </div>
+
+        <div class="form-grid">
+          <div class="fg full">
+            <label for="sName">Full Name *</label>
+            <input type="text" id="sName" class="input" required placeholder="e.g. DEMO 5" />
+          </div>
+          <div class="fg full">
+            <label for="sMobile">Phone / Parent WhatsApp (10 Digits) *</label>
+            <input type="tel" id="sMobile" class="input" required pattern="[0-9]{10}" maxlength="10" placeholder="1234567890" />
+          </div>
+          <div class="fg full">
+            <label for="sBatch">Batch *</label>
+            <select id="sBatch" required>
+              <option value="Hip-Hop (6 PM)" selected>Hip-Hop (6 PM)</option>
+              <option value="Bollywood (5 PM)">Bollywood (5 PM)</option>
+              <option value="Contemporary (7 PM)">Contemporary (7 PM)</option>
+              <option value="Kids Batch (4 PM)">Kids Batch (4 PM)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="sFee">Monthly Fee (₹) *</label>
+            <input type="number" id="sFee" class="input" required value="1500" min="0" />
+          </div>
+          <div class="fg">
+            <label for="sJoin">Admission Date *</label>
+            <input type="date" id="sJoin" class="input" required onchange="autoSetExpiry()" />
+          </div>
+          <div class="fg">
+            <label for="sExpiry">Valid Till *</label>
+            <input type="date" id="sExpiry" class="input" required />
+          </div>
+          <div class="fg">
+            <label for="sMode">Payment Mode</label>
+            <select id="sMode">
+              <option value="UPI">UPI / Online</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="h-btn" style="color:var(--text); border-color:var(--border);" onclick="closeModal('studentModal')">Cancel</button>
+          <button type="submit" class="act-btn act-paid" style="padding:11px 22px;" id="saveBtn">Save Student</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL: PAY FEE (PRE-FILLED DEMO PIN 779) -->
-  <div id="payModal" class="modal-bg">
+  <!-- MODAL: RENEW -->
+  <div class="modal-backdrop" id="renewModal">
     <div class="modal">
-      <div class="m-head">
-        <div class="m-title">Collect Fee</div>
-        <button class="m-close" onclick="playSound('tap'); closeModal('payModal')">×</button>
+      <div class="modal-head">
+        <h3 class="modal-title">Record Fee Renewal (+30 Days)</h3>
+        <button class="close-btn" onclick="closeModal('renewModal')">&times;</button>
       </div>
-      <div id="payStudentInfo" style="font-size:13px; color:var(--muted); font-weight:600; margin-bottom:12px;"></div>
-      <div class="field"><label>Payment Mode</label><select id="payMode" class="input"><option value="UPI">UPI</option><option value="Cash">Cash</option></select></div>
-      <div class="field"><label>Paid PIN (Demo Locked)</label><input id="payPin" class="input" type="password" value="779" readonly /></div>
-      <button id="confirmPayBtn" class="btn-login" onclick="confirmPay()">Confirm Mark Paid (+30 Days Cycle)</button>
+      <div class="modal-sub" id="renewSubText"></div>
+      <form onsubmit="confirmRenew(event)">
+        <div class="form-grid" style="margin-bottom: 14px;">
+          <div class="fg"><label for="rAmount">Amount Received (₹)</label><input type="number" id="rAmount" class="input" required min="0" /></div>
+          <div class="fg"><label for="rMode">Payment Mode</label><select id="rMode"><option value="UPI">UPI / Online</option><option value="Cash">Cash</option></select></div>
+          <div class="fg full">
+            <label for="rPin">Authorization PIN *</label>
+            <input type="password" id="rPin" class="input" value="" placeholder="Enter PIN (229)" inputmode="numeric" maxlength="6" required />
+            <div class="pin-err" id="rPinErr">Invalid Authorization PIN.</div>
+          </div>
+        </div>
+        <button type="submit" class="act-btn act-emerald" style="width:100%; padding:13px; font-size:14.5px; border-radius:12px;">Confirm Payment &amp; Extend Validity</button>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL: DELETE STUDENT (PRE-FILLED DEMO PIN 1234) -->
-  <div id="delModal" class="modal-bg">
-    <div class="modal">
-      <div class="m-head">
-        <div class="m-title" style="color:var(--red)">Delete Student</div>
-        <button class="m-close" onclick="playSound('tap'); closeModal('delModal')">×</button>
+  <!-- MODAL: DELETE -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="delModalTitle">Delete Student Record?</h3>
+        <button class="close-btn" onclick="closeModal('deleteModal')">&times;</button>
       </div>
-      <div id="delStudentInfo" style="font-size:13px; color:var(--muted); font-weight:600; margin-bottom:12px;"></div>
-      <div class="field"><label>Delete PIN (Demo Locked)</label><input id="delPin" class="input" type="password" value="1234" readonly /></div>
-      <button id="confirmDelBtn" class="btn-login" style="background:var(--red);" onclick="confirmDelete()">Permanently Delete</button>
+      <div id="delStep1">
+        <p class="modal-sub" id="delConfirmText"></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="act-btn" onclick="closeModal('deleteModal')">No, Cancel</button>
+          <button type="button" class="act-btn act-del-solid" onclick="showDeletePinStep()">Yes, Delete</button>
+        </div>
+      </div>
+      <form id="delStep2" style="display:none;" onsubmit="confirmDelete(event)">
+        <p class="modal-sub" id="delPinText"></p>
+        <div class="fg" style="margin-bottom:14px;">
+          <label for="dPin">Authorization PIN *</label>
+          <input type="password" id="dPin" class="input" value="" placeholder="Enter PIN (229)" inputmode="numeric" maxlength="6" required />
+          <div class="pin-err" id="dPinErr">Invalid Authorization PIN.</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:10px;">
+          <button type="button" class="act-btn" onclick="closeModal('deleteModal')">Cancel</button>
+          <button type="submit" class="act-btn act-del-solid">Confirm Delete</button>
+        </div>
+      </form>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <!-- Google Sign-In Gate Overlay -->
   <div id="ktAuthGate">
     <div class="kt-gate-card">
-      <div class="kt-gate-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-      </div>
-      <h3>Sign in with Google</h3>
-      <h3>Access Live Demo</h3>
-<p>Sign in with your Google account to continue.</p>
+      <div class="kt-gate-icon">💃</div>
+      <h3>Access Dance Demo</h3>
+      <p>Sign in with your Google account to continue.</p>
       <div id="ktGoogleBtn"></div>
       <a href="/" class="kt-gate-home">← Back to KinachiTech Home</a>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "kinachi_dance_demo_v3";
-    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const CONFIG = {
+      TOTAL_CAPACITY: Number(localStorage.getItem("dance_demo_capacity")) || 80,
+      LOGIN_ID: "KINACHI@DEMO",
+      LOGIN_PASS: "DEMO",
+      ACTION_PIN: "229"
+    };
 
-    function todayIso() {
+    const STORE_KEY = "kinachi_dance_demo_data_v1";
+    const SAFE_DUMMY_MOBILE = "0000000000";
+
+    // Extra safety: block context menu & common inspect/source shortcuts outside inputs
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest("input, textarea, select")) return;
+      e.preventDefault();
+    });
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      if (e.key === "F12" || (ctrl && e.shiftKey && (k === "i" || k === "j" || k === "c")) || (ctrl && (k === "u" || k === "s"))) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    function addDaysYMD(days) {
       const d = new Date();
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
-    function addDaysIso(iso, days) {
-      const d = new Date(iso + 'T00:00:00');
       d.setDate(d.getDate() + days);
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
-    function shortDate(val) {
-      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return val || '';
-      const [y, m, d] = val.split('-');
-      return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
-    }
-    function formatMonthLabel(mk) {
-      if (!/^\d{4}-\d{2}$/.test(mk)) return mk;
-      const [y, m] = mk.split('-');
-      return `${MONTHS[Number(m) - 1]} ${y}`;
-    }
-
-    const TODAY = todayIso();
 
     function getSeedData() {
-      const mk = TODAY.substring(0, 7);
       return {
-        batches: [
-          { name: "Hip-Hop (6 PM)" },
-          { name: "Classical (5 PM)" },
-          { name: "Zumba (7 PM)" }
-        ],
         students: [
-          { id: "S1", name: "DEMO 1", phone: "1234567890", batch: "Hip-Hop (6 PM)", fee: 1500, joinDate: addDaysIso(TODAY, -20), validTill: addDaysIso(TODAY, 10), photoUrl: "" },
-          { id: "S2", name: "DEMO 2", phone: "1234567891", batch: "Classical (5 PM)", fee: 1200, joinDate: addDaysIso(TODAY, -34), validTill: addDaysIso(TODAY, -4), photoUrl: "" },
-          { id: "S3", name: "DEMO 3", phone: "1234567892", batch: "Zumba (7 PM)", fee: 1000, joinDate: addDaysIso(TODAY, -27), validTill: addDaysIso(TODAY, 3), photoUrl: "" }
+          { id: "DNC-101", name: "DEMO 1", mobile: SAFE_DUMMY_MOBILE, batch: "Hip-Hop (6 PM)", join_date: addDaysYMD(-12), expiry_date: addDaysYMD(18), fee_amount: 1500, payment_mode: "UPI", photo: "" },
+          { id: "DNC-102", name: "DEMO 2", mobile: SAFE_DUMMY_MOBILE, batch: "Bollywood (5 PM)", join_date: addDaysYMD(-27), expiry_date: addDaysYMD(3), fee_amount: 1200, payment_mode: "Cash", photo: "" },
+          { id: "DNC-103", name: "DEMO 3", mobile: SAFE_DUMMY_MOBILE, batch: "Contemporary (7 PM)", join_date: addDaysYMD(-36), expiry_date: addDaysYMD(-6), fee_amount: 1600, payment_mode: "UPI", photo: "" }
         ],
-        attendance: {
-          [TODAY]: { S1: "P", S3: "P" }
-        },
         payments: [
-          { studentName: "DEMO 1", amount: 1500, mode: "UPI", paidDate: addDaysIso(TODAY, -20), monthKey: mk },
-          { studentName: "DEMO 3", amount: 1000, mode: "Cash", paidDate: addDaysIso(TODAY, -27), monthKey: mk }
+          { student_id: "DNC-101", student_name: "DEMO 1", amount: 1500, payment_mode: "UPI", payment_date: addDaysYMD(-12), valid_till: addDaysYMD(18) },
+          { student_id: "DNC-102", student_name: "DEMO 2", amount: 1200, payment_mode: "Cash", payment_date: addDaysYMD(-2), valid_till: addDaysYMD(3) }
         ],
         enquiries: [
-          { name: "DEMO 4", phone: "1234567893", batch: "Hip-Hop (6 PM)", createdDate: TODAY, expiryDate: addDaysIso(TODAY, 5) }
+          { name: "Trial Lead 1", batch: "Hip-Hop (6 PM)", status: "Trial Booked" },
+          { name: "Trial Lead 2", batch: "Kids Batch (4 PM)", status: "Follow-up Pending" }
         ]
       };
     }
 
-    let DB = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || getSeedData();
-    let ACTIVE_BATCH = "ALL";
-    let SELECTED_DATE = TODAY;
-    let ACTIVE_STUDENT_ID = null;
-    let PENDING_PHOTO = "";
+    let state = loadState();
+    let activeFilter = "ALL";
+    let selectedRenewStudent = null;
+    let selectedDeleteStudent = null;
 
-    function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
-    }
-
-    let SOUND_ON = true;
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-    function playSound(type) {
-      if (!SOUND_ON) return;
+    function loadState() {
       try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        if (type === 'tap') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
-          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-          osc.start(now); osc.stop(now + 0.07);
-        } else if (type === 'pop') {
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
-          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-          osc.start(now); osc.stop(now + 0.11);
-        } else if (type === 'success') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.08); osc.frequency.setValueAtTime(783.99, now + 0.16);
-          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-          osc.start(now); osc.stop(now + 0.35);
-        } else if (type === 'error') {
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.linearRampToValueAtTime(140, now + 0.16);
-          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.start(now); osc.stop(now + 0.19);
-        }
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
       } catch (e) {}
-    }
-    function toggleSound() {
-      SOUND_ON = !SOUND_ON;
-      document.getElementById('soundToggle').textContent = SOUND_ON ? '🔊' : '🔇';
-      if (SOUND_ON) playSound('pop');
+      const seed = getSeedData();
+      localStorage.setItem(STORE_KEY, JSON.stringify(seed));
+      return seed;
     }
 
-    function setPanda(state) {
-      const stage = document.getElementById('pandaStage');
-      stage.classList.remove('panda-dance', 'panda-hide', 'panda-peek', 'panda-happy');
-      if (state === 'dance') stage.classList.add('panda-dance');
-      if (state === 'hide') stage.classList.add('panda-hide');
-      if (state === 'peek') stage.classList.add('panda-peek');
-      if (state === 'happy') stage.classList.add('panda-happy');
-    }
-    function updatePassPanda() {
-      const p = document.getElementById('loginPass');
-      setPanda(p.type === 'text' ? 'peek' : 'hide');
-    }
-    function togglePass() {
-      const p = document.getElementById('loginPass');
-      const b = document.getElementById('showPassBtn');
-      if (p.type === 'password') { p.type = 'text'; b.textContent = 'Hide'; setPanda('peek'); }
-      else { p.type = 'password'; b.textContent = 'Show'; setPanda('hide'); }
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
     }
 
-    function toast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
-
-    function handleLogin() {
-      const btn = document.getElementById('loginBtn');
-      btn.innerHTML = '<div class="spinner"></div> Entering Demo...';
-      btn.disabled = true;
-      setTimeout(() => {
-        playSound('success');
-        setPanda('happy');
-        btn.classList.add('success');
-        btn.innerHTML = '✓ Welcome!';
-        setTimeout(() => {
-          document.getElementById('loginScreen').classList.add('hide');
-          document.getElementById('app').classList.add('show');
-          document.getElementById('bottomNav').classList.remove('hidden');
-          initApp();
-        }, 420);
-      }, 300);
-    }
-
-    function initApp() {
-      document.getElementById('todayLabel').textContent = 'Today: ' + shortDate(TODAY);
-      const dp = document.getElementById('attDatePicker');
-      dp.max = TODAY;
-      dp.value = SELECTED_DATE;
-      populateBatchOptions();
-      renderBatchChips();
+    function resetDemoData() {
+      if (!confirm("Reset Dance demo back to default sample records?")) return;
+      state = getSeedData();
+      saveState();
+      populateMonthDropdown();
       renderAll();
+      showToast("Dance demo data reset.");
     }
 
-    function onDateChange() {
-      playSound('tap');
-      const dp = document.getElementById('attDatePicker');
-      if (!dp.value) return;
-      if (dp.value > TODAY) {
-        playSound('error');
-        dp.value = TODAY;
-        SELECTED_DATE = TODAY;
-        toast('Aage ki date mein attendance nahi laga sakte!');
-        return;
+    function toYMD(raw) {
+      if (!raw) return "";
+      const s = String(raw).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (isNaN(d.getTime())) return s.split("T")[0];
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDisplayDate(raw) {
+      const ymd = toYMD(raw);
+      if (!ymd) return "-";
+      const [y, m, d] = ymd.split("-");
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "DM").trim().split(/\s+/);
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function syncLockedCredentials() {
+      const uEl = document.getElementById("loginUser");
+      const pEl = document.getElementById("loginPass");
+      if (uEl) { uEl.value = CONFIG.LOGIN_ID; uEl.readOnly = true; }
+      if (pEl) { pEl.value = CONFIG.LOGIN_PASS; pEl.readOnly = true; }
+    }
+
+    function checkAuth() {
+      syncLockedCredentials();
+      if (sessionStorage.getItem("dance_demo_auth") === "true") {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appWrapper").style.display = "block";
+        populateMonthDropdown();
+        renderAll();
       }
-      SELECTED_DATE = dp.value;
-      renderStudents();
-      toast('Loaded ' + shortDate(SELECTED_DATE) + ' ✓');
     }
 
-    function daysDiff(target) {
-      const t = new Date(TODAY + 'T00:00:00');
-      const d = new Date(target + 'T00:00:00');
-      return Math.round((d - t) / 86400000);
+    function handleLogin(e) {
+      e.preventDefault();
+      syncLockedCredentials();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value.trim();
+      if (u === CONFIG.LOGIN_ID && p === CONFIG.LOGIN_PASS) {
+        sessionStorage.setItem("dance_demo_auth", "true");
+        document.getElementById("loginError").style.display = "none";
+        checkAuth();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
     }
-    function initials(name) {
-      return (name || 'D').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+    function logout() {
+      sessionStorage.removeItem("dance_demo_auth");
+      syncLockedCredentials();
+      document.getElementById("appWrapper").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
     }
-    function populateBatchOptions() {
-      const opts = DB.batches.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
-      document.getElementById('stBatch').innerHTML = opts;
-      document.getElementById('enqBatch').innerHTML = opts;
-      document.getElementById('stJoinDate').value = TODAY;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
     }
-    function renderBatchChips() {
-      const wrap = document.getElementById('batchChips');
-      let html = `<button class="chip ${ACTIVE_BATCH === 'ALL' ? 'active' : ''}" onclick="playSound('tap'); setBatch('ALL')">All Batches</button>`;
-      DB.batches.forEach(b => {
-        html += `<button class="chip ${ACTIVE_BATCH === b.name ? 'active' : ''}" onclick="playSound('tap'); setBatch('${b.name}')">${b.name}</button>`;
-      });
-      wrap.innerHTML = html;
+
+    function configureCapacity() {
+      const val = prompt("Enter total studio capacity:", CONFIG.TOTAL_CAPACITY);
+      const num = parseInt(val, 10);
+      if (num && num > 0) {
+        CONFIG.TOTAL_CAPACITY = num;
+        localStorage.setItem("dance_demo_capacity", num);
+        renderAll();
+        showToast(`Studio capacity updated to ${num}.`);
+      }
     }
-    function setBatch(name) {
-      ACTIVE_BATCH = name;
-      renderBatchChips();
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function jumpToFilter(code) {
+      switchTab("studentsTab", document.getElementById("tabBtnStudents"));
+      const btn = document.getElementById("fp" + code);
+      if (btn) setFilter(code, btn);
+    }
+
+    function setFilter(code, btn) {
+      activeFilter = code;
+      document.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
       renderStudents();
+    }
+
+    function getStatus(expiryStr) {
+      const ymd = toYMD(expiryStr);
+      if (!ymd) return { code: "ACTIVE", badge: "Active", cls: "sb-active" };
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const [y, m, d] = ymd.split("-").map(Number);
+      const diff = Math.ceil((new Date(y, m - 1, d) - today) / (1000 * 60 * 60 * 24));
+      if (diff < 0) return { code: "EXPIRED", badge: `Expired • ${Math.abs(diff)}d ago`, cls: "sb-expired" };
+      if (diff <= 5) return { code: "EXPIRING", badge: diff === 0 ? "Expires Today" : `Expiring • ${diff}d left`, cls: "sb-expiring" };
+      return { code: "ACTIVE", badge: `Active • ${diff}d left`, cls: "sb-active" };
+    }
+
+    function populateMonthDropdown() {
+      const sel = document.getElementById("monthSelect");
+      const monthsSet = new Set();
+      const now = new Date();
+      monthsSet.add(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
+      state.payments.forEach(p => { const ymd = toYMD(p.payment_date); if (ymd.length >= 7) monthsSet.add(ymd.slice(0, 7)); });
+      const fullMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      sel.innerHTML = Array.from(monthsSet).sort().reverse().map(ym => {
+        const [y, m] = ym.split("-");
+        return `<option value="${ym}">${fullMonths[parseInt(m, 10) - 1]} ${y}</option>`;
+      }).join("");
     }
 
     function renderAll() {
+      const occ = state.students.length;
+      const vac = Math.max(0, CONFIG.TOTAL_CAPACITY - occ);
+      const pct = CONFIG.TOTAL_CAPACITY > 0 ? Math.min(100, Math.round((occ / CONFIG.TOTAL_CAPACITY) * 100)) : 0;
+      let active = 0, expiring = 0, expired = 0;
+      state.students.forEach(s => {
+        const st = getStatus(s.expiry_date);
+        if (st.code === "ACTIVE") active++;
+        else if (st.code === "EXPIRING") expiring++;
+        else expired++;
+      });
+      document.getElementById("studentCountTab").textContent = occ;
+      document.getElementById("kpiOccupancy").textContent = `${occ} / ${CONFIG.TOTAL_CAPACITY}`;
+      document.getElementById("kpiVacant").textContent = `${vac} spots available`;
+      document.getElementById("stripActive").textContent = active;
+      document.getElementById("stripExpiring").textContent = expiring;
+      document.getElementById("stripExpired").textContent = expired;
+      document.getElementById("utilPct").textContent = `${pct}%`;
+      document.getElementById("utilBar").style.width = `${pct}%`;
+      document.getElementById("utilOccText").textContent = `${occ} Enrolled Students`;
+      document.getElementById("utilVacText").textContent = `${vac} Open Spots`;
+      renderRevenueBreakdown();
+      renderRecentTransactions();
       renderStudents();
-      renderExpiring();
-      renderEnquiries();
-      renderRevenue();
+      renderExpiringTab();
+      renderEnquiriesTab();
+    }
+
+    function renderRevenueBreakdown() {
+      const sel = document.getElementById("monthSelect");
+      const chosenYM = sel.value;
+      const chosenText = sel.options[sel.selectedIndex]?.text || "";
+      let total = 0, cash = 0, upi = 0;
+      state.payments.forEach(p => {
+        if (toYMD(p.payment_date).startsWith(chosenYM)) {
+          const amt = Number(p.amount) || 0;
+          total += amt;
+          if (String(p.payment_mode).toLowerCase() === "cash") cash += amt; else upi += amt;
+        }
+      });
+      document.getElementById("kpiMonthRev").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("kpiMonthLabel").textContent = chosenText;
+      document.getElementById("revTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("revCash").textContent = `₹${cash.toLocaleString("en-IN")}`;
+      document.getElementById("revUpi").textContent = `₹${upi.toLocaleString("en-IN")}`;
+    }
+
+    function renderRecentTransactions() {
+      const box = document.getElementById("recentTxList");
+      const recent = [...state.payments].reverse().slice(0, 6);
+      if (!recent.length) {
+        box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px 0; font-size:13px;">No fee transactions recorded yet.</div>`;
+        return;
+      }
+      box.innerHTML = recent.map(p => `
+        <div class="tx-item">
+          <div><div class="tx-name">${escapeHtml(p.student_name)}</div><div class="tx-meta">${formatDisplayDate(p.payment_date)} • Valid till ${formatDisplayDate(p.valid_till)}</div></div>
+          <div><div class="tx-amt">+₹${Number(p.amount) || 0}</div><div class="tx-mode">${escapeHtml(p.payment_mode)}</div></div>
+        </div>`).join("");
+    }
+
+    function sendDemoReminder(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      const digits = String(s.mobile || "").replace(/\D/g, "");
+      if (!digits || /^0+$/.test(digits)) {
+        showToast("Demo placeholder number — external WhatsApp redirect disabled.");
+        return;
+      }
+      const msg = `Hello *${s.name}*,\nYour dance class fee (₹${s.fee_amount}) is due/expiring on ${formatDisplayDate(s.expiry_date)}.\n*Batch:* ${s.batch}\nThank you — KINACHI DANCE DEMO`;
+      window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
     function renderStudents() {
-      const q = (document.getElementById('searchInput').value || '').toLowerCase();
-      const dayMap = DB.attendance[SELECTED_DATE] || {};
-      let presentCount = 0, dueTotal = 0;
-
-      DB.students.forEach(s => {
-        if (dayMap[s.id] === 'P') presentCount++;
-        if (daysDiff(s.validTill) < 0) dueTotal += Number(s.fee || 0);
+      const container = document.getElementById("studentCardsContainer");
+      const q = document.getElementById("searchBox").value.toLowerCase().trim();
+      const filtered = state.students.filter(s => {
+        const st = getStatus(s.expiry_date);
+        if (activeFilter !== "ALL" && st.code !== activeFilter) return false;
+        if (!q) return true;
+        return String(s.name).toLowerCase().includes(q) || String(s.mobile).includes(q) || String(s.batch).toLowerCase().includes(q);
       });
-
-      document.getElementById('kpiStudents').textContent = DB.students.length;
-      document.getElementById('kpiPresent').textContent = presentCount;
-      document.getElementById('kpiDue').textContent = '₹' + dueTotal.toLocaleString('en-IN');
-
-      const filtered = DB.students.filter(s => {
-        const matchBatch = ACTIVE_BATCH === 'ALL' || s.batch === ACTIVE_BATCH;
-        const matchQ = !q || s.name.toLowerCase().includes(q) || String(s.phone).includes(q);
-        return matchBatch && matchQ;
-      });
-
-      const list = document.getElementById('studentList');
-      if (!filtered.length) { list.innerHTML = '<div class="empty">No students found.</div>'; return; }
-
-      list.innerHTML = filtered.map(s => {
-        const diff = daysDiff(s.validTill);
-        const isExpired = diff < 0;
-        const isSoon = diff >= 0 && diff <= 5;
-        const att = dayMap[s.id] || '';
-        const avatarHtml = s.photoUrl ? `<img src="${s.photoUrl}" alt="${s.name}" />` : initials(s.name);
-        const cleanDate = shortDate(s.validTill);
-
-        let badgeHtml = `<span class="badge b-paid">PAID • Till ${cleanDate}</span>`;
-        if (isExpired) badgeHtml = `<span class="badge b-due">DUE ₹${s.fee} • Expired ${cleanDate}</span>`;
-        else if (isSoon) badgeHtml = `<span class="badge b-soon">Expiring in ${diff === 0 ? 'Today' : diff + 'd'} • ${cleanDate}</span>`;
-
-        const waText = encodeURIComponent(`Namaste ${s.name} ji, aapki ${s.batch} dance class fee (₹${s.fee}) ka reminder hai. Valid till: ${cleanDate}.`);
-
-        const actionHtml = (isExpired || isSoon) ? `
-          <div class="card-actions">
-            ${isExpired ? `<button class="btn-sm pay" onclick="playSound('pop'); openPayModal('${s.id}')">Mark Paid (PIN)</button>` : ''}
-            <a class="btn-sm wa" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}">WhatsApp Reminder</a>
-            <button class="btn-sm del" onclick="playSound('tap'); openDelModal('${s.id}')">🗑</button>
-          </div>` : `
-          <div class="card-actions">
-            <span style="flex:1;font-size:11px;color:var(--muted);font-weight:600;align-self:center;">Joined: ${shortDate(s.joinDate)}</span>
-            <a class="btn-sm wa" style="flex:0 0 42px;" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}" title="WhatsApp">💬</a>
-            <button class="btn-sm del" onclick="playSound('tap'); openDelModal('${s.id}')">🗑</button>
-          </div>`;
-
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); padding:32px;">No student records found.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(s => {
+        const st = getStatus(s.expiry_date);
+        const sJson = JSON.stringify(s).replace(/'/g, "&#39;");
+        const avatarContent = s.photo ? `<img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.name)}" />` : getInitials(s.name);
         return `
-          <div class="card">
-            <div class="card-row">
-              <div class="avatar">${avatarHtml}</div>
-              <div class="c-info">
-                <div class="c-name">${s.name}</div>
-                <div class="c-meta">${s.batch} • ₹${s.fee}/mo</div>
-                <div class="badges">${badgeHtml}</div>
+          <div class="member-card">
+            <div class="mc-top">
+              <div class="mc-left">
+                <div class="avatar-box">${avatarContent}</div>
+                <div>
+                  <div class="mc-name">${escapeHtml(s.name)}</div>
+                  <div class="mc-sub"><span>${escapeHtml(s.mobile)}</span><span class="batch-chip">${escapeHtml(s.batch)}</span></div>
+                </div>
               </div>
-              <div class="att-toggle">
-                <button class="att-btn ${att === 'P' ? 'p-active' : ''}" onclick="setAtt('${s.id}','P')">P</button>
-                <button class="att-btn ${att === 'A' ? 'a-active' : ''}" onclick="setAtt('${s.id}','A')">A</button>
-              </div>
+              <span class="status-badge ${st.cls}">${st.badge}</span>
             </div>
-            ${actionHtml}
+            <div class="mc-details">
+              <div><div class="mcd-label">BATCH</div><div class="mcd-val">${escapeHtml(s.batch)}</div></div>
+              <div><div class="mcd-label">FEE &amp; MODE</div><div class="mcd-val">₹${Number(s.fee_amount) || 0} • ${escapeHtml(s.payment_mode || "UPI")}</div></div>
+              <div><div class="mcd-label">ADMISSION DATE</div><div class="mcd-val">${formatDisplayDate(s.join_date)}</div></div>
+              <div><div class="mcd-label">VALID TILL</div><div class="mcd-val">${formatDisplayDate(s.expiry_date)}</div></div>
+            </div>
+            <div class="mc-actions">
+              <button class="act-btn act-paid" onclick='openRenewModal(${sJson})'>✓ Paid</button>
+              <button type="button" class="act-btn act-wa" onclick="sendDemoReminder('${escapeHtml(s.id)}')">Reminder</button>
+              <button class="act-btn" onclick='openEditModal(${sJson})'>Edit</button>
+              <button class="act-btn act-del" onclick='openDeleteModal(${sJson})'>Delete</button>
+            </div>
           </div>`;
-      }).join('');
+      }).join("");
     }
 
-    function renderExpiring() {
-      const soon = DB.students.filter(s => { const d = daysDiff(s.validTill); return d >= 0 && d <= 5; });
-      const expired = DB.students.filter(s => daysDiff(s.validTill) < 0);
-      document.getElementById('kpiExpiringCount').textContent = soon.length;
-      document.getElementById('kpiExpiredCount').textContent = expired.length;
-
-      const combined = [...expired, ...soon];
-      const list = document.getElementById('expiringList');
-      if (!combined.length) { list.innerHTML = '<div class="empty">Sabki fees clear hai! 🎉</div>'; return; }
-
-      list.innerHTML = combined.map(s => {
-        const diff = daysDiff(s.validTill);
-        const cleanDate = shortDate(s.validTill);
-        const badge = diff < 0
-          ? `<span class="badge b-due">Expired ${Math.abs(diff)}d ago • ${cleanDate}</span>`
-          : `<span class="badge b-soon">${diff === 0 ? 'Expires Today' : 'Expires in ' + diff + 'd'} • ${cleanDate}</span>`;
-        const waText = encodeURIComponent(`Namaste ${s.name} ji, aapki ${s.batch} dance class fee (₹${s.fee}) ${diff < 0 ? 'expire ho chuki hai' : 'jald expire hone wali hai'}. Valid till: ${cleanDate}.`);
+    function renderExpiringTab() {
+      const box = document.getElementById("expiringListContainer");
+      const due = state.students.filter(s => getStatus(s.expiry_date).code !== "ACTIVE");
+      if (!due.length) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:13px;">All students are currently active.</div>`;
+        return;
+      }
+      box.innerHTML = due.map(s => {
+        const st = getStatus(s.expiry_date);
+        const sJson = JSON.stringify(s).replace(/'/g, "&#39;");
         return `
-          <div class="card">
-            <div class="card-row">
-              <div class="avatar">${s.photoUrl ? `<img src="${s.photoUrl}" alt="${s.name}" />` : initials(s.name)}</div>
-              <div class="c-info">
-                <div class="c-name">${s.name}</div>
-                <div class="c-meta">${s.batch} • ₹${s.fee}/mo</div>
-                <div class="badges">${badge}</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              ${diff < 0 ? `<button class="btn-sm pay" onclick="playSound('pop'); openPayModal('${s.id}')">Mark Paid</button>` : ''}
-              <a class="btn-sm wa" target="_blank" href="https://wa.me/91${s.phone}?text=${waText}">WhatsApp Reminder</a>
-            </div>
+          <div class="tx-item">
+            <div><div class="tx-name">${escapeHtml(s.name)} <span class="batch-chip">${escapeHtml(s.batch)}</span></div><div class="tx-meta">${st.badge} • ₹${Number(s.fee_amount) || 0}</div></div>
+            <button class="act-btn act-paid" onclick='openRenewModal(${sJson})'>Renew</button>
           </div>`;
-      }).join('');
+      }).join("");
     }
 
-    function renderEnquiries() {
-      const list = document.getElementById('enquiryList');
-      if (!DB.enquiries.length) { list.innerHTML = '<div class="empty">No enquiries yet.</div>'; return; }
-      list.innerHTML = DB.enquiries.map(e => {
-        const diff = daysDiff(e.expiryDate);
-        const cleanExp = shortDate(e.expiryDate);
-        const badge = diff < 0
-          ? `<span class="badge b-due">Expired (${cleanExp})</span>`
-          : `<span class="badge b-soon">Expires in ${diff === 0 ? 'Today' : diff + 'd'} (${cleanExp})</span>`;
-        const waText = encodeURIComponent(`Namaste ${e.name} ji, ${e.batch} trial class kaisi lagi? Seat book karne ke liye reply karein.`);
-        return `
-          <div class="card">
-            <div class="c-info">
-              <div class="c-name">${e.name}</div>
-              <div class="c-meta">${e.batch} • ${e.phone}</div>
-              <div class="badges">${badge}</div>
-            </div>
-            <div class="card-actions">
-              <a class="btn-sm wa" target="_blank" href="https://wa.me/91${e.phone}?text=${waText}">WhatsApp Follow-up</a>
-            </div>
-          </div>`;
-      }).join('');
+    function renderEnquiriesTab() {
+      const box = document.getElementById("enquiriesContainer");
+      box.innerHTML = (state.enquiries || []).map(e => `
+        <div class="tx-item">
+          <div><div class="tx-name">${escapeHtml(e.name)}</div><div class="tx-meta">${escapeHtml(e.batch)}</div></div>
+          <span class="batch-chip">${escapeHtml(e.status)}</span>
+        </div>`).join("");
     }
 
-    function renderRevenue() {
-      const thisMonthKey = TODAY.substring(0, 7);
-      const byMonth = {};
-      let allTime = 0;
-
-      DB.payments.forEach(p => {
-        const amt = Number(p.amount || 0);
-        allTime += amt;
-        byMonth[p.monthKey] = (byMonth[p.monthKey] || 0) + amt;
-      });
-
-      const sel = document.getElementById('revMonthSelect');
-      const prevVal = sel.value || thisMonthKey;
-      const monthKeys = Object.keys(byMonth);
-      if (!monthKeys.includes(thisMonthKey)) monthKeys.push(thisMonthKey);
-      monthKeys.sort().reverse();
-
-      sel.innerHTML = `<option value="ALL">All Months</option>` + monthKeys.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join('');
-      sel.value = (prevVal === 'ALL' || monthKeys.includes(prevVal)) ? prevVal : thisMonthKey;
-
-      const activeMonth = sel.value;
-      const filteredTx = DB.payments.filter(p => activeMonth === 'ALL' || p.monthKey === activeMonth);
-      let total = 0, upi = 0, cash = 0;
-      filteredTx.forEach(p => {
-        total += Number(p.amount || 0);
-        if (String(p.mode).toUpperCase() === 'UPI') upi += Number(p.amount || 0);
-        else cash += Number(p.amount || 0);
-      });
-
-      document.getElementById('revHeroLabel').textContent = activeMonth === 'ALL' ? 'All-Time Total Collection' : `${formatMonthLabel(activeMonth)} Collection`;
-      document.getElementById('revThisMonth').textContent = '₹' + total.toLocaleString('en-IN');
-      document.getElementById('revUPI').textContent = '₹' + upi.toLocaleString('en-IN');
-      document.getElementById('revCash').textContent = '₹' + cash.toLocaleString('en-IN');
-      document.getElementById('revAllTime').textContent = '₹' + allTime.toLocaleString('en-IN');
-
-      const txList = document.getElementById('revTxList');
-      txList.innerHTML = !filteredTx.length ? '<div class="empty">Is mahine koi payment record nahi hai.</div>' :
-        filteredTx.slice().reverse().map(p => `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div style="font-weight:800;font-size:14px;">${p.studentName}</div>
-              <div style="font-size:11px;color:var(--muted);font-weight:600;">${shortDate(p.paidDate)} • ${p.mode}</div>
-            </div>
-            <div style="font-size:16px;font-weight:900;color:var(--green);">+₹${Number(p.amount).toLocaleString('en-IN')}</div>
-          </div>`).join('');
-
-      const sumKeys = Object.keys(byMonth).sort().reverse();
-      document.getElementById('monthHistoryList').innerHTML = !sumKeys.length ? '<div class="empty">No payments recorded yet.</div>' :
-        sumKeys.map(k => `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
-               onclick="document.getElementById('revMonthSelect').value='${k}'; renderRevenue();">
-            <div style="font-weight:800;">${formatMonthLabel(k)}</div>
-            <div style="font-size:17px;font-weight:900;color:var(--maroon);">₹${byMonth[k].toLocaleString('en-IN')}</div>
-          </div>`).join('');
-    }
-
-    function setAtt(studentId, status) {
-      playSound('pop');
-      if (!DB.attendance[SELECTED_DATE]) DB.attendance[SELECTED_DATE] = {};
-      DB.attendance[SELECTED_DATE][studentId] = status;
-      saveDB();
-      renderStudents();
-      toast('Saved for ' + shortDate(SELECTED_DATE) + ' ✓');
-    }
-
-    function switchTab(tab, btn) {
-      playSound('tap');
-      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-      document.getElementById('view-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function previewStudentPhoto(input) {
-      const preview = document.getElementById('photoPreview');
-      const placeholder = document.getElementById('photoPlaceholder');
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          PENDING_PHOTO = e.target.result;
-          preview.src = PENDING_PHOTO;
-          preview.classList.remove('hidden');
-          placeholder.classList.add('hidden');
-          playSound('pop');
-        };
-        reader.readAsDataURL(input.files[0]);
+    function setPhotoPreview(dataUrl) {
+      const circle = document.getElementById("photoCircle");
+      const img = document.getElementById("photoPreviewImg");
+      document.getElementById("sPhotoData").value = dataUrl || "";
+      if (dataUrl) {
+        img.src = dataUrl;
+        circle.classList.add("has-photo");
+      } else {
+        img.src = "";
+        circle.classList.remove("has-photo");
       }
     }
 
-    function openAddStudentModal() {
-      PENDING_PHOTO = "";
-      document.getElementById('photoPreview').classList.add('hidden');
-      document.getElementById('photoPlaceholder').classList.remove('hidden');
-      document.getElementById('stPhoto').value = '';
-      document.getElementById('stName').value = '';
-      document.getElementById('stPhone').value = '';
-      document.getElementById('stFee').value = '';
-      document.getElementById('stJoinDate').value = TODAY;
-      document.getElementById('addStudentModal').classList.add('open');
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => setPhotoPreview(String(reader.result || ""));
+      reader.readAsDataURL(file);
     }
-    function openEnquiryModal() {
-      document.getElementById('enqName').value = '';
-      document.getElementById('enqPhone').value = '';
-      document.getElementById('enqDays').value = '7';
-      document.getElementById('enquiryModal').classList.add('open');
+
+    function openAddModal() {
+      document.getElementById("modalTitle").textContent = "New Student Admission";
+      document.getElementById("saveBtn").textContent = "Save Student";
+      document.getElementById("studentForm").reset();
+      document.getElementById("studentId").value = "";
+      document.getElementById("sBatch").value = "Hip-Hop (6 PM)";
+      document.getElementById("sFee").value = "1500";
+      document.getElementById("sJoin").value = addDaysYMD(0);
+      setPhotoPreview("");
+      autoSetExpiry();
+      document.getElementById("studentModal").classList.add("open");
     }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function setEnqDays(d) { document.getElementById('enqDays').value = d; }
 
-    function submitStudent() {
-      const name = document.getElementById('stName').value.trim();
-      const phone = document.getElementById('stPhone').value.replace(/\D/g, '');
-      const batch = document.getElementById('stBatch').value;
-      const fee = Number(document.getElementById('stFee').value);
-      const joinDate = document.getElementById('stJoinDate').value || TODAY;
+    function openEditModal(s) {
+      document.getElementById("modalTitle").textContent = `Edit Student — ${s.name}`;
+      document.getElementById("saveBtn").textContent = "Update Student";
+      document.getElementById("studentId").value = s.id;
+      document.getElementById("sName").value = s.name;
+      document.getElementById("sMobile").value = s.mobile;
+      document.getElementById("sBatch").value = s.batch || "Hip-Hop (6 PM)";
+      document.getElementById("sFee").value = s.fee_amount;
+      document.getElementById("sJoin").value = toYMD(s.join_date);
+      document.getElementById("sExpiry").value = toYMD(s.expiry_date);
+      document.getElementById("sMode").value = s.payment_mode || "UPI";
+      setPhotoPreview(s.photo || "");
+      document.getElementById("studentModal").classList.add("open");
+    }
 
-      if (!name || !fee) { playSound('error'); toast('Fill Name & Fee'); return; }
-      if (phone.length !== 10) { playSound('error'); toast('Valid 10-digit number daalo!'); return; }
+    function autoSetExpiry() {
+      const joinVal = document.getElementById("sJoin").value;
+      if (!joinVal) return;
+      const [y, m, d] = joinVal.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + 30);
+      document.getElementById("sExpiry").value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
 
-      DB.students.unshift({
-        id: 'S' + Date.now(),
-        name, phone, batch, fee,
-        joinDate,
-        validTill: addDaysIso(joinDate, 30),
-        photoUrl: PENDING_PHOTO
-      });
-      DB.payments.push({
-        studentName: name, amount: fee, mode: 'UPI',
-        paidDate: joinDate, monthKey: joinDate.substring(0, 7)
-      });
-      saveDB();
-      playSound('success');
-      closeModal('addStudentModal');
+    function saveStudent(e) {
+      e.preventDefault();
+      const id = document.getElementById("studentId").value;
+      const obj = {
+        id: id || "DNC-" + Date.now().toString().slice(-4),
+        name: document.getElementById("sName").value.trim(),
+        mobile: document.getElementById("sMobile").value.trim(),
+        batch: document.getElementById("sBatch").value,
+        join_date: document.getElementById("sJoin").value,
+        expiry_date: document.getElementById("sExpiry").value,
+        fee_amount: Number(document.getElementById("sFee").value) || 0,
+        payment_mode: document.getElementById("sMode").value,
+        photo: document.getElementById("sPhotoData").value || ""
+      };
+      if (id) {
+        state.students = state.students.map(x => x.id === id ? obj : x);
+        showToast("Student updated.");
+      } else {
+        state.students.unshift(obj);
+        state.payments.push({ student_id: obj.id, student_name: obj.name, amount: obj.fee_amount, payment_mode: obj.payment_mode, payment_date: obj.join_date, valid_till: obj.expiry_date });
+        showToast("New student saved.");
+      }
+      saveState();
+      populateMonthDropdown();
       renderAll();
-      toast('Student Added ✓');
+      closeModal("studentModal");
     }
 
-    function submitEnquiry() {
-      const name = document.getElementById('enqName').value.trim();
-      const phone = document.getElementById('enqPhone').value.replace(/\D/g, '');
-      const batch = document.getElementById('enqBatch').value;
-      const validityDays = Number(document.getElementById('enqDays').value || 7);
-
-      if (!name) { playSound('error'); toast('Fill Name'); return; }
-      if (phone.length !== 10) { playSound('error'); toast('Valid 10-digit number daalo!'); return; }
-
-      DB.enquiries.unshift({
-        name, phone, batch,
-        createdDate: TODAY,
-        expiryDate: addDaysIso(TODAY, validityDays)
-      });
-      saveDB();
-      playSound('success');
-      closeModal('enquiryModal');
-      renderEnquiries();
-      toast('Enquiry Saved ✓');
+    function openRenewModal(s) {
+      selectedRenewStudent = s;
+      document.getElementById("renewSubText").innerHTML = `Student: <strong>${escapeHtml(s.name)}</strong> • Current Validity: <strong>${formatDisplayDate(s.expiry_date)}</strong> (+30 days).`;
+      document.getElementById("rAmount").value = Number(s.fee_amount) || 0;
+      document.getElementById("rMode").value = s.payment_mode === "Cash" ? "Cash" : "UPI";
+      document.getElementById("rPin").value = "";
+      document.getElementById("rPinErr").style.display = "none";
+      document.getElementById("renewModal").classList.add("open");
     }
 
-    function openPayModal(id) {
-      ACTIVE_STUDENT_ID = id;
-      const s = DB.students.find(x => x.id === id);
-      document.getElementById('payStudentInfo').textContent = `${s.name} • Fee: ₹${s.fee} • Valid Till: ${shortDate(s.validTill)}`;
-      document.getElementById('payModal').classList.add('open');
-    }
-
-    function confirmPay() {
-      const mode = document.getElementById('payMode').value;
-      const s = DB.students.find(x => x.id === ACTIVE_STUDENT_ID);
-      if (!s) return;
-      const base = daysDiff(s.validTill) < 0 ? TODAY : s.validTill;
-      s.validTill = addDaysIso(base, 30);
-      DB.payments.push({
-        studentName: s.name, amount: Number(s.fee), mode,
-        paidDate: TODAY, monthKey: TODAY.substring(0, 7)
-      });
-      saveDB();
-      playSound('success');
-      closeModal('payModal');
+    function confirmRenew(e) {
+      e.preventDefault();
+      if (document.getElementById("rPin").value.trim() !== CONFIG.ACTION_PIN) {
+        document.getElementById("rPinErr").style.display = "block";
+        return;
+      }
+      const s = selectedRenewStudent;
+      const amt = Number(document.getElementById("rAmount").value) || 0;
+      const mode = document.getElementById("rMode").value;
+      const newExp = addDaysYMD(30);
+      state.students = state.students.map(x => x.id === s.id ? { ...x, expiry_date: newExp, fee_amount: amt, payment_mode: mode } : x);
+      state.payments.push({ student_id: s.id, student_name: s.name, amount: amt, payment_mode: mode, payment_date: addDaysYMD(0), valid_till: newExp });
+      saveState();
+      populateMonthDropdown();
       renderAll();
-      toast('Paid ✓ Valid Till: ' + shortDate(s.validTill));
+      closeModal("renewModal");
+      showToast(`Validity extended till ${formatDisplayDate(newExp)}.`);
     }
 
-    function openDelModal(id) {
-      ACTIVE_STUDENT_ID = id;
-      const s = DB.students.find(x => x.id === id);
-      document.getElementById('delStudentInfo').textContent = `Delete ${s.name}? This cannot be undone.`;
-      document.getElementById('delModal').classList.add('open');
+    function openDeleteModal(s) {
+      selectedDeleteStudent = s;
+      document.getElementById("delModalTitle").textContent = "Delete Student Record?";
+      document.getElementById("delConfirmText").innerHTML = `Delete <strong>${escapeHtml(s.name)}</strong>?`;
+      document.getElementById("delStep1").style.display = "block";
+      document.getElementById("delStep2").style.display = "none";
+      document.getElementById("dPin").value = "";
+      document.getElementById("dPinErr").style.display = "none";
+      document.getElementById("deleteModal").classList.add("open");
     }
 
-    function confirmDelete() {
-      DB.students = DB.students.filter(s => s.id !== ACTIVE_STUDENT_ID);
-      saveDB();
-      playSound('success');
-      closeModal('delModal');
+    function showDeletePinStep() {
+      document.getElementById("delModalTitle").textContent = "Authorization Required";
+      document.getElementById("delPinText").innerHTML = `Enter authorization PIN to delete <strong>${escapeHtml(selectedDeleteStudent.name)}</strong>:`;
+      document.getElementById("delStep1").style.display = "none";
+      document.getElementById("delStep2").style.display = "block";
+    }
+
+    function confirmDelete(e) {
+      e.preventDefault();
+      if (document.getElementById("dPin").value.trim() !== CONFIG.ACTION_PIN) {
+        document.getElementById("dPinErr").style.display = "block";
+        return;
+      }
+      state.students = state.students.filter(x => x.id !== selectedDeleteStudent.id);
+      state.payments = state.payments.filter(p => p.student_id !== selectedDeleteStudent.id);
+      saveState();
       renderAll();
-      toast('Deleted ✓');
+      closeModal("deleteModal");
+      showToast("Student deleted.");
     }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function escapeHtml(val) {
+      return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    checkAuth();
   </script>
 
   <script>
@@ -1202,18 +1452,23 @@
       const gate = document.getElementById('ktAuthGate');
 
       function decodeJwt(token) {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
-          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-        ).join(''));
-        return JSON.parse(jsonPayload);
+        try {
+          const base64Url = token.split('.')[1];
+          const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+          const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+            '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+          ).join(''));
+          return JSON.parse(jsonPayload);
+        } catch (e) {
+          return null;
+        }
       }
 
       function onGoogleLogin(response) {
         try {
           const data = decodeJwt(response.credential);
-          const user = { name: data.name, email: data.email, picture: data.picture || '' };
+          if (!data || !data.email) throw new Error('Invalid token');
+          const user = { name: data.name || '', email: data.email, picture: data.picture || '' };
           localStorage.setItem('kinachi_user', JSON.stringify(user));
           gate.style.display = 'none';
           document.body.style.overflow = '';
