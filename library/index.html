@@ -90,7 +90,10 @@
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
     }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
 
     .login-screen {
       min-height: 100vh;
@@ -133,6 +136,14 @@
       margin-bottom: 14px;
     }
     .login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .locked-input {
+      background: #f3f4f6 !important;
+      color: #111827 !important;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: not-allowed;
+      border-color: #d1d5db !important;
+    }
     .login-error {
       background: var(--red-bg);
       color: var(--red);
@@ -533,7 +544,7 @@
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
+  <!-- LOGIN SCREEN (LOCKED DEMO CREDENTIALS) -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-icon">
@@ -541,16 +552,16 @@
       </div>
       <h2>DEMO LIBRARY</h2>
       <p>Owner &amp; Admin Management Login</p>
-      <div class="demo-hint">Protected demo workspace. Enter your Admin ID, password, and authorization PIN to continue.</div>
+      <div class="demo-hint">Demo credentials are pre-filled and locked. Click <strong>Sign In</strong> to continue.</div>
       <div class="login-error" id="loginError">Invalid Admin ID or Password.</div>
       <form onsubmit="handleLogin(event)">
         <div class="login-field">
-          <label for="loginUser">Admin User ID</label>
-          <input type="text" id="loginUser" class="input" value="" placeholder="Enter Admin User ID" required autocomplete="username" />
+          <label for="loginUser">Admin User ID (Locked)</label>
+          <input type="text" id="loginUser" class="input locked-input" value="KINACHI@DEMO" readonly aria-readonly="true" tabindex="-1" autocomplete="username" />
         </div>
         <div class="login-field">
-          <label for="loginPass">Password / PIN</label>
-          <input type="password" id="loginPass" class="input" value="" placeholder="Enter password or PIN" required autocomplete="current-password" />
+          <label for="loginPass">Password / PIN (Locked)</label>
+          <input type="text" id="loginPass" class="input locked-input" value="DEMO" readonly aria-readonly="true" tabindex="-1" autocomplete="current-password" />
         </div>
         <button type="submit" class="act-btn act-paid" style="width:100%; padding:12px; font-size:14px; margin-top:4px;">Sign In</button>
       </form>
@@ -773,13 +784,27 @@
   <script>
     const CONFIG = {
       TOTAL_SEATS: Number(localStorage.getItem("demo_total_seats")) || 120,
-      LOGIN_ID: "KINACHI TECH",
-      LOGIN_PASS: "KINACHI DEMO",
+      LOGIN_ID: "KINACHI@DEMO",
+      LOGIN_PASS: "DEMO",
       ACTION_PIN: "229"
     };
 
     const STORE_KEY = "kinachi_lib_demo_data_v2";
     const SAFE_DUMMY_MOBILE = "0000000000";
+
+    // Extra safety: block context menu & common inspect/source shortcuts outside inputs
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest("input, textarea, select")) return;
+      e.preventDefault();
+    });
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      if (e.key === "F12" || (ctrl && e.shiftKey && (k === "i" || k === "j" || k === "c")) || (ctrl && (k === "u" || k === "s"))) {
+        e.preventDefault();
+        return false;
+      }
+    });
 
     function addDaysYMD(days) {
       const d = new Date();
@@ -851,7 +876,15 @@
       return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
+    function syncLockedCredentials() {
+      const uEl = document.getElementById("loginUser");
+      const pEl = document.getElementById("loginPass");
+      if (uEl) { uEl.value = CONFIG.LOGIN_ID; uEl.readOnly = true; }
+      if (pEl) { pEl.value = CONFIG.LOGIN_PASS; pEl.readOnly = true; }
+    }
+
     function checkAuth() {
+      syncLockedCredentials();
       if (sessionStorage.getItem("lib_demo_auth") === "true") {
         document.getElementById("loginScreen").style.display = "none";
         document.getElementById("appWrapper").style.display = "block";
@@ -862,6 +895,7 @@
 
     function handleLogin(e) {
       e.preventDefault();
+      syncLockedCredentials();
       const u = document.getElementById("loginUser").value.trim();
       const p = document.getElementById("loginPass").value.trim();
       if (u === CONFIG.LOGIN_ID && p === CONFIG.LOGIN_PASS) {
@@ -875,8 +909,7 @@
 
     function logout() {
       sessionStorage.removeItem("lib_demo_auth");
-      document.getElementById("loginUser").value = "";
-      document.getElementById("loginPass").value = "";
+      syncLockedCredentials();
       document.getElementById("appWrapper").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
     }
@@ -1197,18 +1230,23 @@
       const gate = document.getElementById('ktAuthGate');
 
       function decodeJwt(token) {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
-          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-        ).join(''));
-        return JSON.parse(jsonPayload);
+        try {
+          const base64Url = token.split('.')[1];
+          const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+          const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+            '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+          ).join(''));
+          return JSON.parse(jsonPayload);
+        } catch (e) {
+          return null;
+        }
       }
 
       function onGoogleLogin(response) {
         try {
           const data = decodeJwt(response.credential);
-          const user = { name: data.name, email: data.email, picture: data.picture || '' };
+          if (!data || !data.email) throw new Error('Invalid token');
+          const user = { name: data.name || '', email: data.email, picture: data.picture || '' };
           localStorage.setItem('kinachi_user', JSON.stringify(user));
           gate.style.display = 'none';
           document.body.style.overflow = '';
