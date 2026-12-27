@@ -303,9 +303,6 @@
     .fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     label { font-size: 0.82rem; font-weight: 600; }
     .input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
-    .otp-row { display: flex; gap: 8px; }
-    .otp-box { display: none; margin-top: 8px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-    .otp-verified { display: none; margin-top: 6px; font-size: 0.8rem; font-weight: 600; color: #059669; }
     .form-msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 500; display: none; text-align: center; }
     .form-msg.ok { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
     .form-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
@@ -833,7 +830,8 @@
       </div>
     </div>
   </section>
-  <!-- CONTACT (WITH HONEYPOT + MOBILE SMS OTP VERIFICATION + SVG SOCIAL LOGOS) -->
+
+  <!-- CONTACT (WITH HONEYPOT + FAKE NUMBER BLOCKER + MATH CAPTCHA MODAL + SVG SOCIAL LOGOS) -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header">
@@ -882,23 +880,8 @@
             </div>
             <div class="fg"><label for="inqName">Full Name *</label><input id="inqName" class="input" type="text" required maxlength="80" placeholder="Your full name" /></div>
             <div class="fg">
-              <label for="inqPhone">WhatsApp / Mobile Number * (OTP Verification)</label>
-              <div class="otp-row">
-                <input id="inqPhone" class="input" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" oninput="resetPhoneOtpState()" />
-                <button type="button" id="sendOtpBtn" class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="sendPhoneOtp()">Send OTP</button>
-              </div>
-              <div id="otpBox" class="otp-box">
-                <div class="otp-row">
-                  <input id="inqOtp" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
-                  <button type="button" id="verifyOtpBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="verifyPhoneOtp()">Verify</button>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.78rem; color:var(--navy-muted);">
-                  <span id="otpTimerText">OTP sent via SMS</span>
-                  <button type="button" id="resendOtpBtn" onclick="sendPhoneOtp()" disabled style="background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;">Resend</button>
-                </div>
-              </div>
-              <div id="phoneVerifiedBadge" class="otp-verified">✓ Mobile number verified</div>
-              <div id="recaptcha-container"></div>
+              <label for="inqPhone">WhatsApp / Mobile Number *</label>
+              <input id="inqPhone" class="input" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" />
             </div>
             <div class="fg">
               <label for="inqBiz">Solution Needed *</label>
@@ -1041,6 +1024,24 @@
     </div>
   </div>
 
+  <!-- CAPTCHA MODAL (BOT CHECK ON SEND INQUIRY) -->
+  <div class="preview-backdrop" id="captchaModal" onclick="if(event.target === this) closeCaptchaModal()">
+    <div class="auth-modal-card">
+      <button type="button" class="auth-modal-close" onclick="closeCaptchaModal()" aria-label="Close">&times;</button>
+      <div class="auth-modal-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Quick Bot Check</h3>
+      <p>Solve this to confirm you're human and send your inquiry.</p>
+      <form class="auth-form" onsubmit="verifyCaptchaAndSend(event)">
+        <label id="captchaQuestion" for="captchaAnswer">Loading...</label>
+        <input id="captchaAnswer" class="input" type="number" inputmode="numeric" required placeholder="Enter answer" />
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Confirm &amp; Send Inquiry</button>
+      </form>
+      <div id="captchaStatus" class="auth-status"></div>
+    </div>
+  </div>
+
   <!-- SLEEK IPHONE PREVIEW MODAL -->
   <div class="preview-backdrop" id="previewModal" onclick="if(event.target === this) closeMobilePreview()">
     <div class="preview-dialog">
@@ -1068,6 +1069,7 @@
       <a id="previewLiveLink" href="#" class="btn btn-outline btn-sm" style="width:100%;">Open Full Live Demo</a>
     </div>
   </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
@@ -1078,9 +1080,7 @@
       updateProfile,
       sendEmailVerification,
       sendPasswordResetEmail,
-      signOut,
-      RecaptchaVerifier,
-      signInWithPhoneNumber
+      signOut
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 
     const GIS_CLIENT_ID = "702351139314-b80vvvpnpjoqfiobe7cpi0lr35a1fn96.apps.googleusercontent.com";
@@ -1106,9 +1106,7 @@
     let pendingAction = null;
     let authMode = "login";
     let gisInitialized = false;
-    let otpConfirmation = null;
-    let phoneVerifiedNumber = "";
-    let otpTimerId = null;
+    let expectedCaptchaSum = null;
 
     /* ===== EXTRA SAFETY LAYER ===== */
     document.addEventListener("contextmenu", (e) => {
@@ -1128,6 +1126,7 @@
         closeMobilePreview();
         closeAuthModal();
         closeResetModal();
+        closeCaptchaModal();
         dismissWelcomePopup();
       }
     });
@@ -1389,100 +1388,6 @@
       }
     });
 
-    /* ===== PHONE SMS OTP FLOW ===== */
-    function startOtpCooldown(sec = 30) {
-      clearInterval(otpTimerId);
-      const resendBtn = document.getElementById("resendOtpBtn");
-      const timerText = document.getElementById("otpTimerText");
-      let left = sec;
-      resendBtn.disabled = true;
-      timerText.textContent = `Resend in ${left}s`;
-      otpTimerId = setInterval(() => {
-        left -= 1;
-        if (left <= 0) {
-          clearInterval(otpTimerId);
-          resendBtn.disabled = false;
-          timerText.textContent = "Didn't get OTP?";
-        } else {
-          timerText.textContent = `Resend in ${left}s`;
-        }
-      }, 1000);
-    }
-
-    window.resetPhoneOtpState = function() {
-      const digits = document.getElementById("inqPhone").value.replace(/\D/g, "");
-      if (digits !== phoneVerifiedNumber) {
-        phoneVerifiedNumber = "";
-        otpConfirmation = null;
-        document.getElementById("phoneVerifiedBadge").style.display = "none";
-      }
-    };
-
-    window.sendPhoneOtp = async function() {
-      const status = document.getElementById("inqStatus");
-      const phone = document.getElementById("inqPhone").value.replace(/\D/g, "");
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-        status.className = "form-msg err";
-        status.textContent = "Please enter a valid 10-digit Indian mobile number first.";
-        status.style.display = "block";
-        return;
-      }
-      const sendBtn = document.getElementById("sendOtpBtn");
-      sendBtn.disabled = true;
-      sendBtn.textContent = "Sending...";
-      status.style.display = "none";
-      try {
-        if (!window.inqRecaptcha) {
-          window.inqRecaptcha = new RecaptchaVerifier(auth, "recaptcha-container", { size: "invisible" });
-        }
-        otpConfirmation = await signInWithPhoneNumber(auth, "+91" + phone, window.inqRecaptcha);
-        document.getElementById("otpBox").style.display = "block";
-        startOtpCooldown(30);
-        status.className = "form-msg ok";
-        status.textContent = "OTP sent via SMS! Enter the 6-digit code to verify.";
-        status.style.display = "block";
-      } catch (err) {
-        status.className = "form-msg err";
-        status.textContent = "Could not send OTP. Check Firebase Phone Auth / Authorized Domains / SMS quota.";
-        status.style.display = "block";
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = "Send OTP";
-      }
-    };
-
-    window.verifyPhoneOtp = async function() {
-      const status = document.getElementById("inqStatus");
-      const code = document.getElementById("inqOtp").value.replace(/\D/g, "");
-      const phone = document.getElementById("inqPhone").value.replace(/\D/g, "");
-      if (!otpConfirmation || code.length !== 6) {
-        status.className = "form-msg err";
-        status.textContent = "Please enter the valid 6-digit OTP.";
-        status.style.display = "block";
-        return;
-      }
-      const verifyBtn = document.getElementById("verifyOtpBtn");
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = "Verifying...";
-      try {
-        const gisBackup = currentUser && currentUser.provider === "google_gis" ? { ...currentUser } : null;
-        await otpConfirmation.confirm(code);
-        phoneVerifiedNumber = phone;
-        document.getElementById("phoneVerifiedBadge").style.display = "block";
-        document.getElementById("otpBox").style.display = "none";
-        if (gisBackup) { currentUser = gisBackup; updateAuthUI(); }
-        status.className = "form-msg ok";
-        status.textContent = "Mobile number verified! You can now click Send Inquiry.";
-        status.style.display = "block";
-      } catch (err) {
-        status.className = "form-msg err";
-        status.textContent = "Invalid OTP. Please check and try again.";
-        status.style.display = "block";
-      } finally {
-        verifyBtn.disabled = false;
-        verifyBtn.textContent = "Verify";
-      }
-    };
     /* ===== WELCOME POPUP ===== */
     window.dismissWelcomePopup = function() {
       sessionStorage.setItem("kinachi_welcome_dismissed", "1");
@@ -1580,9 +1485,63 @@
       document.getElementById("mobileDrawer").classList.toggle("open");
     };
 
-    /* ===== INQUIRY FORM WITH SAFETY LAYER + PHONE OTP CHECK ===== */
-    function sendInquiryPayload() {
-      const btn = document.getElementById("inqSubmitBtn");
+    /* ===== PHONE VALIDATION (BLOCKS 0000000000, REPEATS & FAKE SEQUENCES) ===== */
+    function isValidIndianPhone(digits) {
+      if (!/^[6-9]\d{9}$/.test(digits)) return false;
+      if (/^(\d)\1{9}$/.test(digits)) return false; // 0000000000, 9999999999, etc.
+      const blocked = new Set([
+        "1234567890",
+        "0123456789",
+        "9876543210",
+        "6789012345",
+        "7890123456",
+        "8901234567"
+      ]);
+      return !blocked.has(digits);
+    }
+
+    /* ===== CAPTCHA MODAL ===== */
+    function openCaptchaModal() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      expectedCaptchaSum = a + b;
+
+      const q = document.getElementById("captchaQuestion");
+      const ans = document.getElementById("captchaAnswer");
+      const st = document.getElementById("captchaStatus");
+      q.textContent = `What is ${a} + ${b}? *`;
+      ans.value = "";
+      st.className = "auth-status";
+      st.textContent = "";
+
+      document.getElementById("captchaModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => ans.focus(), 50);
+    }
+
+    window.closeCaptchaModal = function() {
+      document.getElementById("captchaModal").classList.remove("open");
+      document.body.style.overflow = "";
+    };
+
+    window.verifyCaptchaAndSend = function(e) {
+      e.preventDefault();
+      const userAns = Number(document.getElementById("captchaAnswer").value);
+      const st = document.getElementById("captchaStatus");
+
+      if (expectedCaptchaSum === null || userAns !== expectedCaptchaSum) {
+        st.className = "auth-status err";
+        st.textContent = "Incorrect answer. Please try again.";
+        return;
+      }
+
+      expectedCaptchaSum = null;
+      closeCaptchaModal();
+      sendInquiryPayload(true);
+    };
+
+    /* ===== INQUIRY FORM WITH SAFETY LAYER + FAKE NUMBER BLOCKER + CAPTCHA ===== */
+    function validateInquiryFields() {
       const status = document.getElementById("inqStatus");
       const honeypot = document.getElementById("inqWebsite");
 
@@ -1591,7 +1550,7 @@
         status.textContent = "Inquiry received! We will contact you on WhatsApp within 24 hours.";
         status.style.display = "block";
         document.getElementById("inquiryForm").reset();
-        return;
+        return false;
       }
 
       const lastTs = Number(localStorage.getItem(INQUIRY_COOLDOWN_KEY) || "0");
@@ -1601,27 +1560,39 @@
         status.className = "form-msg err";
         status.textContent = `Please wait ${waitSec}s before sending another inquiry.`;
         status.style.display = "block";
-        return;
+        return false;
       }
 
       const nameVal = document.getElementById("inqName").value.trim();
       const phoneVal = document.getElementById("inqPhone").value.replace(/\D/g, "");
       const bizVal = document.getElementById("inqBiz").value;
+
+      if (nameVal.length < 2 || !bizVal) {
+        status.className = "form-msg err";
+        status.textContent = "Please fill Name and Solution Needed.";
+        status.style.display = "block";
+        return false;
+      }
+
+      if (!isValidIndianPhone(phoneVal)) {
+        status.className = "form-msg err";
+        status.textContent = "Please enter a real 10-digit Indian mobile number (0000000000 or repeated digits are not allowed).";
+        status.style.display = "block";
+        return false;
+      }
+      return true;
+    }
+
+    function sendInquiryPayload(captchaPassed = false) {
+      if (!captchaPassed) return;
+      if (!validateInquiryFields()) return;
+
+      const btn = document.getElementById("inqSubmitBtn");
+      const status = document.getElementById("inqStatus");
+      const nameVal = document.getElementById("inqName").value.trim();
+      const phoneVal = document.getElementById("inqPhone").value.replace(/\D/g, "");
+      const bizVal = document.getElementById("inqBiz").value;
       const msgVal = document.getElementById("inqMsg").value.trim();
-
-      if (nameVal.length < 2 || !/^[6-9]\d{9}$/.test(phoneVal)) {
-        status.className = "form-msg err";
-        status.textContent = "Please enter a valid name and 10-digit Indian mobile number.";
-        status.style.display = "block";
-        return;
-      }
-
-      if (phoneVerifiedNumber !== phoneVal) {
-        status.className = "form-msg err";
-        status.textContent = "Please verify your mobile number with OTP before sending the inquiry.";
-        status.style.display = "block";
-        return;
-      }
 
       btn.disabled = true;
       btn.textContent = "Sending...";
@@ -1636,7 +1607,8 @@
           name: nameVal.slice(0, 80),
           email: currentUser ? currentUser.email : "",
           phone: phoneVal,
-          phoneVerified: true,
+          phoneVerified: false,
+          captchaVerified: true,
           business: bizVal,
           message: msgVal.slice(0, 1000),
           source: location.hostname || "kinachitech.in"
@@ -1644,11 +1616,8 @@
       })
       .then(() => {
         localStorage.setItem(INQUIRY_COOLDOWN_KEY, String(Date.now()));
-        phoneVerifiedNumber = "";
-        otpConfirmation = null;
-        document.getElementById("phoneVerifiedBadge").style.display = "none";
         status.className = "form-msg ok";
-        status.textContent = "Inquiry received! Your verified number has been submitted.";
+        status.textContent = "Inquiry received! We will contact you on WhatsApp within 24 hours.";
         status.style.display = "block";
         document.getElementById("inquiryForm").reset();
       })
@@ -1665,12 +1634,13 @@
 
     window.submitInquiry = function(e) {
       e.preventDefault();
+      if (!validateInquiryFields()) return;
       if (!(currentUser && currentUser.email)) {
-        pendingAction = sendInquiryPayload;
+        pendingAction = openCaptchaModal;
         openAuthModal("Sign in with Google or your verified email to send your inquiry.");
         return;
       }
-      sendInquiryPayload();
+      openCaptchaModal();
     };
   </script>
 </body>
