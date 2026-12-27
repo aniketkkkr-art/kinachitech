@@ -185,10 +185,11 @@
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: 0.18s ease; }
     .btn-primary { background: var(--blue); color: var(--white); }
-    .btn-primary:hover { background: var(--blue-hover); box-shadow: 0 6px 16px rgba(37,99,235,0.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 6px 16px rgba(37,99,235,0.22); }
     .btn-outline { background: var(--white); color: var(--navy); border-color: var(--border); }
-    .btn-outline:hover { background: var(--surface); border-color: #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: var(--surface); border-color: #cbd5e1; }
     .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 7px; border-radius: 8px; color: var(--navy); cursor: pointer; }
     .mobile-drawer { display: none; border-top: 1px solid var(--border); background: var(--white); padding: 16px 24px 20px; flex-direction: column; gap: 14px; }
@@ -266,7 +267,6 @@
     @media (max-width: 820px) { .trust-strip { grid-template-columns: repeat(2, 1fr); } }
     .trust-stat b { display: block; font-size: 1.05rem; font-weight: 800; }
     .trust-stat span { font-size: 0.82rem; color: var(--navy-muted); }
-
     .price-card { padding: 30px; display: flex; flex-direction: column; }
     .price-card.featured { border-color: var(--blue); box-shadow: var(--shadow-sm); position: relative; }
     .price-badge { position: absolute; top: -12px; left: 24px; background: var(--blue); color: var(--white); font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
@@ -303,6 +303,9 @@
     .fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     label { font-size: 0.82rem; font-weight: 600; }
     .input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
+    .otp-row { display: flex; gap: 8px; }
+    .otp-box { display: none; margin-top: 8px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .otp-verified { display: none; margin-top: 6px; font-size: 0.8rem; font-weight: 600; color: #059669; }
     .form-msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 500; display: none; text-align: center; }
     .form-msg.ok { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
     .form-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
@@ -354,55 +357,12 @@
       box-shadow: 0 28px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.08);
       position: relative;
     }
-    .phone-inner {
-      background: #f4f6f8;
-      border-radius: 34px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 530px;
-    }
-    .iphone-statusbar {
-      height: 30px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #0f172a;
-      position: relative;
-      flex-shrink: 0;
-      border-bottom: 1px solid rgba(0,0,0,0.04);
-    }
-    .dynamic-island {
-      width: 78px;
-      height: 19px;
-      background: #0b1220;
-      border-radius: 999px;
-      position: absolute;
-      left: 50%;
-      top: 5px;
-      transform: translateX(-50%);
-    }
+    .phone-inner { background: #f4f6f8; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; height: 530px; }
+    .iphone-statusbar { height: 30px; background: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 10.5px; font-weight: 700; color: #0f172a; position: relative; flex-shrink: 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .dynamic-island { width: 78px; height: 19px; background: #0b1220; border-radius: 999px; position: absolute; left: 50%; top: 5px; transform: translateX(-50%); }
     .phone-screen { flex: 1; overflow-y: auto; background: #f4f6f8; display: flex; flex-direction: column; }
-    .iphone-homebar {
-      height: 16px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border-top: 1px solid rgba(0,0,0,0.04);
-    }
-    .iphone-homebar::after {
-      content: "";
-      width: 104px;
-      height: 4px;
-      border-radius: 999px;
-      background: #cbd5e1;
-    }
+    .iphone-homebar { height: 16px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-top: 1px solid rgba(0,0,0,0.04); }
+    .iphone-homebar::after { content: ""; width: 104px; height: 4px; border-radius: 999px; background: #cbd5e1; }
     .phone-caption { font-size: 0.82rem; color: #e2e8f0; text-align: center; }
     .preview-controls { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .nav-slide-btn { padding: 8px 16px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); color: var(--white); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
@@ -873,7 +833,7 @@
       </div>
     </div>
   </section>
-  <!-- CONTACT (WITH HONEYPOT ANTI-BOT FIELD + SVG SOCIAL LOGOS) -->
+  <!-- CONTACT (WITH HONEYPOT + MOBILE SMS OTP VERIFICATION + SVG SOCIAL LOGOS) -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header">
@@ -921,7 +881,25 @@
               <input id="inqWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <div class="fg"><label for="inqName">Full Name *</label><input id="inqName" class="input" type="text" required maxlength="80" placeholder="Your full name" /></div>
-            <div class="fg"><label for="inqPhone">WhatsApp / Mobile Number *</label><input id="inqPhone" class="input" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" /></div>
+            <div class="fg">
+              <label for="inqPhone">WhatsApp / Mobile Number * (OTP Verification)</label>
+              <div class="otp-row">
+                <input id="inqPhone" class="input" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" oninput="resetPhoneOtpState()" />
+                <button type="button" id="sendOtpBtn" class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="sendPhoneOtp()">Send OTP</button>
+              </div>
+              <div id="otpBox" class="otp-box">
+                <div class="otp-row">
+                  <input id="inqOtp" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
+                  <button type="button" id="verifyOtpBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="verifyPhoneOtp()">Verify</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.78rem; color:var(--navy-muted);">
+                  <span id="otpTimerText">OTP sent via SMS</span>
+                  <button type="button" id="resendOtpBtn" onclick="sendPhoneOtp()" disabled style="background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;">Resend</button>
+                </div>
+              </div>
+              <div id="phoneVerifiedBadge" class="otp-verified">✓ Mobile number verified</div>
+              <div id="recaptcha-container"></div>
+            </div>
             <div class="fg">
               <label for="inqBiz">Solution Needed *</label>
               <select id="inqBiz" required>
@@ -1100,14 +1078,16 @@
       updateProfile,
       sendEmailVerification,
       sendPasswordResetEmail,
-      signOut
+      signOut,
+      RecaptchaVerifier,
+      signInWithPhoneNumber
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 
     const GIS_CLIENT_ID = "702351139314-b80vvvpnpjoqfiobe7cpi0lr35a1fn96.apps.googleusercontent.com";
     const API_URL = "https://script.google.com/macros/s/AKfycbx5EgPerHl-197Ai9TpjVyfdPVkU3vMAIkzIbhLeMpA1UWtomxpExrtAKdn2-C75z2D/exec";
     const GIS_SESSION_KEY = "kinachi_gis_user_v1";
     const INQUIRY_COOLDOWN_KEY = "kinachi_last_inq_ts";
-    const INQUIRY_COOLDOWN_MS = 45000; // 45-second anti-spam cooldown
+    const INQUIRY_COOLDOWN_MS = 45000;
 
     const firebaseConfig = {
       apiKey: "AIzaSyB7bglh9KAOZZk4BsMqLUEuzoYvTuNeN9s",
@@ -1126,31 +1106,24 @@
     let pendingAction = null;
     let authMode = "login";
     let gisInitialized = false;
+    let otpConfirmation = null;
+    let phoneVerifiedNumber = "";
+    let otpTimerId = null;
 
-    /* ===== EXTRA SAFETY LAYER (ANTI-INSPECT / COPY / SHORTCUTS) ===== */
+    /* ===== EXTRA SAFETY LAYER ===== */
     document.addEventListener("contextmenu", (e) => {
       if (e.target.closest("input, textarea, select")) return;
       e.preventDefault();
     });
-
-    document.addEventListener("dragstart", (e) => {
-      e.preventDefault();
-    });
-
+    document.addEventListener("dragstart", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
       const k = (e.key || "").toLowerCase();
       const ctrl = e.ctrlKey || e.metaKey;
       const shift = e.shiftKey;
-
-      if (
-        e.key === "F12" ||
-        (ctrl && shift && (k === "i" || k === "j" || k === "c")) ||
-        (ctrl && (k === "u" || k === "s"))
-      ) {
+      if (e.key === "F12" || (ctrl && shift && (k === "i" || k === "j" || k === "c")) || (ctrl && (k === "u" || k === "s"))) {
         e.preventDefault();
         return false;
       }
-
       if (e.key === "Escape") {
         closeMobilePreview();
         closeAuthModal();
@@ -1163,16 +1136,8 @@
       try {
         const base64Url = token.split(".")[1];
         const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-        const jsonPayload = decodeURIComponent(
-          atob(base64)
-            .split("")
-            .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-            .join("")
-        );
-        return JSON.parse(jsonPayload);
-      } catch (e) {
-        return null;
-      }
+        return JSON.parse(decodeURIComponent(atob(base64).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+      } catch (e) { return null; }
     }
 
     function showAuthStatus(msg, type = "err") {
@@ -1180,25 +1145,21 @@
       box.textContent = msg;
       box.className = "auth-status " + type;
     }
-
     function clearAuthStatus() {
       const box = document.getElementById("authStatusBox");
       box.className = "auth-status";
       box.textContent = "";
     }
-
     function showResetStatus(msg, type = "err") {
       const box = document.getElementById("resetStatusBox");
       box.textContent = msg;
       box.className = "auth-status " + type;
     }
-
     function clearResetStatus() {
       const box = document.getElementById("resetStatusBox");
       box.className = "auth-status";
       box.textContent = "";
     }
-
     function friendlyAuthError(err) {
       const code = (err && err.code) || "";
       if (code === "auth/invalid-email") return "Please enter a valid email address.";
@@ -1224,21 +1185,16 @@
       const isSignup = mode === "signup";
       document.getElementById("tabLogin").classList.toggle("active", !isSignup);
       document.getElementById("tabSignup").classList.toggle("active", isSignup);
-
       document.getElementById("nameWrap").style.display = isSignup ? "block" : "none";
       document.getElementById("authName").required = isSignup;
-
       document.getElementById("confirmPassWrap").style.display = isSignup ? "block" : "none";
       const confirmInp = document.getElementById("authPassConfirm");
       confirmInp.required = isSignup;
       if (!isSignup) confirmInp.value = "";
-
       document.getElementById("termsWrap").style.display = isSignup ? "flex" : "none";
       document.getElementById("authTerms").required = isSignup;
-
       document.getElementById("forgotPassBtn").style.display = isSignup ? "none" : "block";
-      document.getElementById("emailAuthSubmitBtn").textContent =
-        isSignup ? "Create Account & Verify" : "Sign In with Email";
+      document.getElementById("emailAuthSubmitBtn").textContent = isSignup ? "Create Account & Verify" : "Sign In with Email";
     };
 
     function logUserToSheet(user) {
@@ -1272,17 +1228,9 @@
       if (currentUser && currentUser.email) {
         signInBtn.style.display = "none";
         userPill.style.display = "inline-flex";
-        const label = currentUser.name
-          ? currentUser.name.split(" ")[0]
-          : currentUser.email.split("@")[0];
-        document.getElementById("userNameShort").textContent = label;
+        document.getElementById("userNameShort").textContent = currentUser.name ? currentUser.name.split(" ")[0] : currentUser.email.split("@")[0];
         const avatar = document.getElementById("userAvatar");
-        if (currentUser.picture) {
-          avatar.src = currentUser.picture;
-          avatar.style.display = "block";
-        } else {
-          avatar.style.display = "none";
-        }
+        if (currentUser.picture) { avatar.src = currentUser.picture; avatar.style.display = "block"; } else { avatar.style.display = "none"; }
         if (notice) notice.style.display = "none";
         if (nameInput && !nameInput.value && currentUser.name) nameInput.value = currentUser.name;
         if (welcome) welcome.classList.remove("show");
@@ -1294,7 +1242,6 @@
       }
     }
 
-    /* ===== DIRECT GOOGLE IDENTITY SERVICES (GIS) ===== */
     function handleGoogleCredentialResponse(response) {
       clearAuthStatus();
       const payload = decodeJwtPayload(response.credential);
@@ -1302,13 +1249,7 @@
         showAuthStatus("Could not read Google account details. Please try again.", "err");
         return;
       }
-      currentUser = {
-        uid: payload.sub || "",
-        email: payload.email || "",
-        name: payload.name || "",
-        picture: payload.picture || "",
-        provider: "google_gis"
-      };
+      currentUser = { uid: payload.sub || "", email: payload.email || "", name: payload.name || "", picture: payload.picture || "", provider: "google_gis" };
       try { localStorage.setItem(GIS_SESSION_KEY, JSON.stringify(currentUser)); } catch (e) {}
       updateAuthUI();
       closeAuthModal();
@@ -1323,21 +1264,11 @@
         return;
       }
       if (!gisInitialized) {
-        window.google.accounts.id.initialize({
-          client_id: GIS_CLIENT_ID,
-          callback: handleGoogleCredentialResponse,
-          auto_select: false
-        });
+        window.google.accounts.id.initialize({ client_id: GIS_CLIENT_ID, callback: handleGoogleCredentialResponse, auto_select: false });
         gisInitialized = true;
       }
       wrap.innerHTML = "";
-      window.google.accounts.id.renderButton(wrap, {
-        theme: "outline",
-        size: "large",
-        shape: "pill",
-        text: "continue_with",
-        width: 310
-      });
+      window.google.accounts.id.renderButton(wrap, { theme: "outline", size: "large", shape: "pill", text: "continue_with", width: 310 });
     }
 
     window.openAuthModal = function(reason) {
@@ -1347,57 +1278,42 @@
       document.body.style.overflow = "hidden";
       renderGoogleButton();
     };
-
     window.closeAuthModal = function() {
       document.getElementById("authModal").classList.remove("open");
       document.body.style.overflow = "";
     };
-
     window.openResetModal = function() {
       clearResetStatus();
-      const currentEmail = document.getElementById("authEmail").value.trim();
-      document.getElementById("resetEmailInput").value = currentEmail;
+      document.getElementById("resetEmailInput").value = document.getElementById("authEmail").value.trim();
       document.getElementById("authModal").classList.remove("open");
       document.getElementById("resetPassModal").classList.add("open");
       document.body.style.overflow = "hidden";
     };
-
     window.closeResetModal = function() {
       document.getElementById("resetPassModal").classList.remove("open");
       document.getElementById("authModal").classList.add("open");
     };
-
     window.submitResetPassword = async function(e) {
       e.preventDefault();
       clearResetStatus();
       const email = document.getElementById("resetEmailInput").value.trim();
-      if (!email) {
-        showResetStatus("Please enter your email address.", "err");
-        return;
-      }
+      if (!email) return showResetStatus("Please enter your email address.", "err");
       const btn = document.getElementById("resetSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Sending...";
+      btn.disabled = true; btn.textContent = "Sending...";
       try {
         await sendPasswordResetEmail(auth, email);
-        showResetStatus("If an account exists for this email, a password reset link has been sent. Please check your Inbox or Spam/Junk folder.", "ok");
+        showResetStatus("If an account exists for this email, a password reset link has been sent. Please check Inbox or Spam/Junk.", "ok");
       } catch (err) {
         showResetStatus(friendlyAuthError(err), "err");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Send Reset Link";
+        btn.disabled = false; btn.textContent = "Send Reset Link";
       }
     };
-
     window.requireAuth = function(callback, reason) {
       if (currentUser && currentUser.email) callback();
-      else {
-        pendingAction = callback;
-        openAuthModal(reason || "Sign in with Google or Email/Password.");
-      }
+      else { pendingAction = callback; openAuthModal(reason || "Sign in with Google or Email/Password."); }
     };
 
-    /* ===== EMAIL / PASSWORD AUTH ===== */
     window.handleEmailAuthSubmit = async function(e) {
       e.preventDefault();
       clearAuthStatus();
@@ -1405,58 +1321,33 @@
       const pass = document.getElementById("authPass").value;
       const btn = document.getElementById("emailAuthSubmitBtn");
       btn.disabled = true;
-
       try {
         if (authMode === "signup") {
           const fullName = document.getElementById("authName").value.trim();
           const pass2 = document.getElementById("authPassConfirm").value;
           const agreed = document.getElementById("authTerms").checked;
-
-          if (!fullName) {
-            showAuthStatus("Please enter your full name.", "err");
-            btn.disabled = false;
-            return;
-          }
-          if (pass !== pass2) {
-            showAuthStatus("Passwords do not match. Please re-enter carefully.", "err");
-            btn.disabled = false;
-            return;
-          }
-          if (!agreed) {
-            showAuthStatus("Please agree to the Terms & Conditions and Privacy Policy to create an account.", "err");
-            btn.disabled = false;
-            return;
-          }
-
+          if (!fullName) { showAuthStatus("Please enter your full name.", "err"); btn.disabled = false; return; }
+          if (pass !== pass2) { showAuthStatus("Passwords do not match.", "err"); btn.disabled = false; return; }
+          if (!agreed) { showAuthStatus("Please agree to the Terms & Privacy Policy.", "err"); btn.disabled = false; return; }
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           await updateProfile(cred.user, { displayName: fullName });
           await sendEmailVerification(cred.user);
           await signOut(auth);
-
           switchAuthTab("login");
           document.getElementById("authEmail").value = email;
           document.getElementById("authPass").value = "";
-          showAuthStatus("Account created! A verification link has been sent to your email. Please verify your email (check Inbox or Spam/Junk), then sign in.", "ok");
+          showAuthStatus("Account created! Verification link sent to your email.", "ok");
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, pass);
           await cred.user.reload();
           if (!cred.user.emailVerified) {
             await sendEmailVerification(cred.user);
             await signOut(auth);
-            showAuthStatus("Your email is not verified yet. We have sent a new verification link to your inbox (please check Spam/Junk as well).", "err");
-            btn.disabled = false;
-            return;
+            showAuthStatus("Email not verified yet. A new verification link was sent.", "err");
+            btn.disabled = false; return;
           }
-          currentUser = {
-            uid: cred.user.uid,
-            email: cred.user.email || "",
-            name: cred.user.displayName || "",
-            picture: cred.user.photoURL || "",
-            provider: "email_password"
-          };
-          updateAuthUI();
-          closeAuthModal();
-          runPendingAction();
+          currentUser = { uid: cred.user.uid, email: cred.user.email || "", name: cred.user.displayName || "", picture: cred.user.photoURL || "", provider: "email_password" };
+          updateAuthUI(); closeAuthModal(); runPendingAction();
         }
       } catch (err) {
         showAuthStatus(friendlyAuthError(err), "err");
@@ -1466,11 +1357,7 @@
     };
 
     function runPendingAction() {
-      if (typeof pendingAction === "function") {
-        const fn = pendingAction;
-        pendingAction = null;
-        fn();
-      }
+      if (typeof pendingAction === "function") { const fn = pendingAction; pendingAction = null; fn(); }
     }
 
     window.logoutFirebase = async function() {
@@ -1479,9 +1366,7 @@
       try { localStorage.removeItem(GIS_SESSION_KEY); } catch (e) {}
       if (window.google && window.google.accounts && window.google.accounts.id) {
         window.google.accounts.id.disableAutoSelect();
-        if (gisEmail) {
-          try { window.google.accounts.id.revoke(gisEmail, () => {}); } catch (e) {}
-        }
+        if (gisEmail) try { window.google.accounts.id.revoke(gisEmail, () => {}); } catch (e) {}
       }
       try { await signOut(auth); } catch (e) {}
       updateAuthUI();
@@ -1490,25 +1375,13 @@
     (function restoreGisSession() {
       try {
         const saved = localStorage.getItem(GIS_SESSION_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.email) {
-            currentUser = parsed;
-            updateAuthUI();
-          }
-        }
+        if (saved) { const parsed = JSON.parse(saved); if (parsed && parsed.email) { currentUser = parsed; updateAuthUI(); } }
       } catch (e) {}
     })();
 
     onAuthStateChanged(auth, (user) => {
       if (user && user.emailVerified) {
-        currentUser = {
-          uid: user.uid,
-          email: user.email || "",
-          name: user.displayName || "",
-          picture: user.photoURL || "",
-          provider: "email_password"
-        };
+        currentUser = { uid: user.uid, email: user.email || "", name: user.displayName || "", picture: user.photoURL || "", provider: "email_password" };
         updateAuthUI();
       } else if (currentUser && currentUser.provider === "email_password") {
         currentUser = null;
@@ -1516,6 +1389,100 @@
       }
     });
 
+    /* ===== PHONE SMS OTP FLOW ===== */
+    function startOtpCooldown(sec = 30) {
+      clearInterval(otpTimerId);
+      const resendBtn = document.getElementById("resendOtpBtn");
+      const timerText = document.getElementById("otpTimerText");
+      let left = sec;
+      resendBtn.disabled = true;
+      timerText.textContent = `Resend in ${left}s`;
+      otpTimerId = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(otpTimerId);
+          resendBtn.disabled = false;
+          timerText.textContent = "Didn't get OTP?";
+        } else {
+          timerText.textContent = `Resend in ${left}s`;
+        }
+      }, 1000);
+    }
+
+    window.resetPhoneOtpState = function() {
+      const digits = document.getElementById("inqPhone").value.replace(/\D/g, "");
+      if (digits !== phoneVerifiedNumber) {
+        phoneVerifiedNumber = "";
+        otpConfirmation = null;
+        document.getElementById("phoneVerifiedBadge").style.display = "none";
+      }
+    };
+
+    window.sendPhoneOtp = async function() {
+      const status = document.getElementById("inqStatus");
+      const phone = document.getElementById("inqPhone").value.replace(/\D/g, "");
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        status.className = "form-msg err";
+        status.textContent = "Please enter a valid 10-digit Indian mobile number first.";
+        status.style.display = "block";
+        return;
+      }
+      const sendBtn = document.getElementById("sendOtpBtn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+      status.style.display = "none";
+      try {
+        if (!window.inqRecaptcha) {
+          window.inqRecaptcha = new RecaptchaVerifier(auth, "recaptcha-container", { size: "invisible" });
+        }
+        otpConfirmation = await signInWithPhoneNumber(auth, "+91" + phone, window.inqRecaptcha);
+        document.getElementById("otpBox").style.display = "block";
+        startOtpCooldown(30);
+        status.className = "form-msg ok";
+        status.textContent = "OTP sent via SMS! Enter the 6-digit code to verify.";
+        status.style.display = "block";
+      } catch (err) {
+        status.className = "form-msg err";
+        status.textContent = "Could not send OTP. Check Firebase Phone Auth / Authorized Domains / SMS quota.";
+        status.style.display = "block";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send OTP";
+      }
+    };
+
+    window.verifyPhoneOtp = async function() {
+      const status = document.getElementById("inqStatus");
+      const code = document.getElementById("inqOtp").value.replace(/\D/g, "");
+      const phone = document.getElementById("inqPhone").value.replace(/\D/g, "");
+      if (!otpConfirmation || code.length !== 6) {
+        status.className = "form-msg err";
+        status.textContent = "Please enter the valid 6-digit OTP.";
+        status.style.display = "block";
+        return;
+      }
+      const verifyBtn = document.getElementById("verifyOtpBtn");
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Verifying...";
+      try {
+        const gisBackup = currentUser && currentUser.provider === "google_gis" ? { ...currentUser } : null;
+        await otpConfirmation.confirm(code);
+        phoneVerifiedNumber = phone;
+        document.getElementById("phoneVerifiedBadge").style.display = "block";
+        document.getElementById("otpBox").style.display = "none";
+        if (gisBackup) { currentUser = gisBackup; updateAuthUI(); }
+        status.className = "form-msg ok";
+        status.textContent = "Mobile number verified! You can now click Send Inquiry.";
+        status.style.display = "block";
+      } catch (err) {
+        status.className = "form-msg err";
+        status.textContent = "Invalid OTP. Please check and try again.";
+        status.style.display = "block";
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "Verify";
+      }
+    };
     /* ===== WELCOME POPUP ===== */
     window.dismissWelcomePopup = function() {
       sessionStorage.setItem("kinachi_welcome_dismissed", "1");
@@ -1613,13 +1580,12 @@
       document.getElementById("mobileDrawer").classList.toggle("open");
     };
 
-    /* ===== INQUIRY FORM WITH SAFETY LAYER (HONEYPOT + COOLDOWN + STRICT VALIDATION) ===== */
+    /* ===== INQUIRY FORM WITH SAFETY LAYER + PHONE OTP CHECK ===== */
     function sendInquiryPayload() {
       const btn = document.getElementById("inqSubmitBtn");
       const status = document.getElementById("inqStatus");
       const honeypot = document.getElementById("inqWebsite");
 
-      // 1. Silent Honeypot Bot Drop
       if (honeypot && honeypot.value.trim() !== "") {
         status.className = "form-msg ok";
         status.textContent = "Inquiry received! We will contact you on WhatsApp within 24 hours.";
@@ -1628,7 +1594,6 @@
         return;
       }
 
-      // 2. Cooldown Rate Limit (45s)
       const lastTs = Number(localStorage.getItem(INQUIRY_COOLDOWN_KEY) || "0");
       const now = Date.now();
       if (now - lastTs < INQUIRY_COOLDOWN_MS) {
@@ -1639,7 +1604,6 @@
         return;
       }
 
-      // 3. Strict Client-Side Validation
       const nameVal = document.getElementById("inqName").value.trim();
       const phoneVal = document.getElementById("inqPhone").value.replace(/\D/g, "");
       const bizVal = document.getElementById("inqBiz").value;
@@ -1648,6 +1612,13 @@
       if (nameVal.length < 2 || !/^[6-9]\d{9}$/.test(phoneVal)) {
         status.className = "form-msg err";
         status.textContent = "Please enter a valid name and 10-digit Indian mobile number.";
+        status.style.display = "block";
+        return;
+      }
+
+      if (phoneVerifiedNumber !== phoneVal) {
+        status.className = "form-msg err";
+        status.textContent = "Please verify your mobile number with OTP before sending the inquiry.";
         status.style.display = "block";
         return;
       }
@@ -1665,6 +1636,7 @@
           name: nameVal.slice(0, 80),
           email: currentUser ? currentUser.email : "",
           phone: phoneVal,
+          phoneVerified: true,
           business: bizVal,
           message: msgVal.slice(0, 1000),
           source: location.hostname || "kinachitech.in"
@@ -1672,8 +1644,11 @@
       })
       .then(() => {
         localStorage.setItem(INQUIRY_COOLDOWN_KEY, String(Date.now()));
+        phoneVerifiedNumber = "";
+        otpConfirmation = null;
+        document.getElementById("phoneVerifiedBadge").style.display = "none";
         status.className = "form-msg ok";
-        status.textContent = "Inquiry received! We will contact you on WhatsApp within 24 hours.";
+        status.textContent = "Inquiry received! Your verified number has been submitted.";
         status.style.display = "block";
         document.getElementById("inquiryForm").reset();
       })
