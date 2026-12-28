@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>KinachiTech Admin CRM</title>
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --navy: #0b1f3a;
+      --muted: #52637a;
+      --blue: #2563eb;
+      --green: #059669;
+      --red: #dc2626;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--navy); padding-bottom: 40px; }
+    .hdr { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hdr h1 { font-size: 1rem; font-weight: 800; }
+    .hdr small { display: block; font-size: 0.75rem; color: var(--muted); }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-green { background: #ecfdf5; border-color: #a7f3d0; color: var(--green); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .link-btn { background: none; border: none; color: var(--blue); font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi b { display: block; font-size: 1.25rem; margin-top: 4px; }
+    .kpi small { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.9rem; font-family: inherit; }
+    .err-msg { color: var(--red); font-size: 0.82rem; font-weight: 600; margin-top: 8px; min-height: 18px; }
+    .ok-msg { color: var(--green); font-size: 0.82rem; font-weight: 600; margin-top: 8px; min-height: 18px; }
+    .item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fff; }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .badge { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .badge.paid { background: #ecfdf5; color: var(--green); border: 1px solid #a7f3d0; }
+    .badge.pending { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+    .badge.new { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+    .meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; display: none; z-index: 60; max-width: 92vw; text-align: center; }
+    .toast.show { display: block; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 31, 58, 0.52); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; width: 100%; max-width: 400px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <h1>KinachiTech Admin CRM</h1>
+      <small id="adminEmailLabel">Locked</small>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-sm" onclick="loadAllData()">↻ Sync</button>
+      <button class="btn btn-sm" onclick="logoutAdmin()">Lock</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ADMIN LOGIN CARD -->
+    <div class="card" id="loginCard" style="max-width:420px; margin:28px auto;">
+      <h2 style="font-size:1.15rem; margin-bottom:6px;">Admin Sign In</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">Authorized admin email aur password daalein.</p>
+      <form onsubmit="handleAdminLogin(event)" autocomplete="off">
+        <div style="margin-bottom:10px;">
+          <label for="adminEmailInput">Admin Email</label>
+          <input id="adminEmailInput" type="email" required autocomplete="off" placeholder="Enter admin email" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="adminPassInput">Password</label>
+          <input id="adminPassInput" type="password" required autocomplete="new-password" placeholder="Enter password" />
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" type="submit">Unlock CRM</button>
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" class="link-btn" onclick="openForgotModal()">Forgot password?</button>
+        </div>
+        <div id="loginError" class="err-msg"></div>
+      </form>
+    </div>
+
+    <!-- MAIN CRM -->
+    <div id="crmApp" class="hidden">
+      <div class="kpis">
+        <div class="card kpi"><small>Collected</small><b id="kpiCollected" style="color:var(--green);">₹0</b></div>
+        <div class="card kpi"><small>Pending Due</small><b id="kpiDue" style="color:var(--red);">₹0</b></div>
+        <div class="card kpi"><small>Clients</small><b id="kpiClients">0</b></div>
+        <div class="card kpi"><small>Inquiries</small><b id="kpiInquiries">0</b></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabClients" onclick="switchTab('clients')">Clients & Payments</button>
+        <button class="tab" id="tabInquiries" onclick="switchTab('inquiries')">Inquiries</button>
+        <button class="tab" id="tabInvoices" onclick="switchTab('invoices')">Invoices</button>
+      </div>
+
+      <section id="secClients">
+        <div class="card">
+          <h3 style="font-size:0.98rem; margin-bottom:12px;">+ Add New Client</h3>
+          <form onsubmit="addClient(event)">
+            <div class="grid2" style="margin-bottom:10px;">
+              <div><label>Client Name *</label><input id="cName" required placeholder="Rahul Sharma" /></div>
+              <div><label>Phone (WhatsApp) *</label><input id="cPhone" required placeholder="919876543210" /></div>
+              <div><label>Email (for Auto PDF Invoice)</label><input id="cEmail" type="email" placeholder="client@example.com" /></div>
+              <div>
+                <label>Business Type</label>
+                <select id="cBiz">
+                  <option>Library Management App</option>
+                  <option>Dance Class Management App</option>
+                  <option>Gym Management App</option>
+                  <option>Custom Business App</option>
+                  <option>Business Website</option>
+                </select>
+              </div>
+              <div><label>Total Amount (₹) *</label><input id="cTotal" type="number" min="0" required placeholder="6999" /></div>
+              <div><label>Advance Paid (₹)</label><input id="cAdvance" type="number" min="0" value="0" /></div>
+            </div>
+            <div style="margin-bottom:10px;"><label>Notes</label><input id="cNotes" placeholder="Demo approved, handover in 7 days" /></div>
+            <button class="btn btn-primary" type="submit">Save Client</button>
+          </form>
+        </div>
+        <div id="clientsList"></div>
+      </section>
+
+      <section id="secInquiries" class="hidden">
+        <div id="inquiriesList"></div>
+      </section>
+
+      <section id="secInvoices" class="hidden">
+        <div id="invoicesList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-backdrop" id="forgotModal" onclick="if(event.target===this)closeForgotModal()">
+    <div class="modal-box">
+      <h3 style="font-size:1.05rem; margin-bottom:6px;">Forgot Password</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Apna registered admin email type karein.</p>
+      <form onsubmit="handleForgotPassword(event)" autocomplete="off">
+        <div style="margin-bottom:10px;">
+          <label for="forgotEmailInput">Registered Email</label>
+          <input id="forgotEmailInput" type="email" required autocomplete="off" placeholder="Type your email" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn btn-sm" onclick="closeForgotModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Verify & Reset</button>
+        </div>
+        <div id="forgotStatus" class="err-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwGBA9bb4z65i2tGc6B_lVElyg4sOGDM1fRBczEYZQqvazczcKT3cN19CpjfRkdhhcE/exec";
+    const ALLOWED_EMAIL = "aniketkkkr@gmail.com";
+    const ADMIN_PASS = "ANIKET55KINACHI";
+    const SESSION_KEY = "kinachi_admin_auth_v1";
+
+    let adminEmail = "";
+    let state = { inquiries: [], clients: [], invoices: [] };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function fmtINR(n) {
+      return "₹" + Number(n || 0).toLocaleString("en-IN");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPassInput").value;
+      const errEl = document.getElementById("loginError");
+
+      if (email !== ALLOWED_EMAIL) {
+        errEl.textContent = "Only authorized admin email is allowed.";
+        return;
+      }
+      if (pass !== ADMIN_PASS) {
+        errEl.textContent = "Invalid password.";
+        return;
+      }
+
+      errEl.textContent = "";
+      adminEmail = email;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email, ok: true }));
+      document.getElementById("adminEmailInput").value = "";
+      document.getElementById("adminPassInput").value = "";
+      initApp();
+    }
+
+    function logoutAdmin() {
+      adminEmail = "";
+      sessionStorage.removeItem(SESSION_KEY);
+      state = { inquiries: [], clients: [], invoices: [] };
+      document.getElementById("adminEmailInput").value = "";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("crmApp").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+      document.getElementById("adminEmailLabel").textContent = "Locked";
+    }
+
+    function openForgotModal() {
+      document.getElementById("forgotEmailInput").value = "";
+      const st = document.getElementById("forgotStatus");
+      st.textContent = "";
+      st.className = "err-msg";
+      document.getElementById("forgotModal").classList.add("open");
+      setTimeout(() => document.getElementById("forgotEmailInput").focus(), 50);
+    }
+
+    function closeForgotModal() {
+      document.getElementById("forgotModal").classList.remove("open");
+    }
+
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById("forgotEmailInput").value.trim().toLowerCase();
+      const st = document.getElementById("forgotStatus");
+
+      if (email !== ALLOWED_EMAIL) {
+        st.className = "err-msg";
+        st.textContent = "This email is not authorized for reset.";
+        return;
+      }
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ type: "send_reset_email", email })
+        });
+      } catch (_) {}
+
+      st.className = "ok-msg";
+      st.textContent = "Reset request sent to " + ALLOWED_EMAIL + ". Check inbox/spam or update ADMIN_PASS in code.";
+    }
+
+    function initApp() {
+      if (!adminEmail) {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && parsed.ok && parsed.email === ALLOWED_EMAIL) {
+            adminEmail = parsed.email;
+          }
+        } catch (_) {}
+      }
+      if (adminEmail !== ALLOWED_EMAIL) return;
+
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("crmApp").classList.remove("hidden");
+      document.getElementById("adminEmailLabel").textContent = adminEmail;
+      loadAllData();
+    }
+
+    function switchTab(name) {
+      ["clients", "inquiries", "invoices"].forEach(t => {
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === name);
+        document.getElementById("sec" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== name);
+      });
+    }
+
+    async function loadAllData() {
+      if (adminEmail !== ALLOWED_EMAIL) return;
+      try {
+        const res = await fetch(`${API_URL}?action=get_admin_data&email=${encodeURIComponent(adminEmail)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || "Unauthorized email");
+          return;
+        }
+        state.inquiries = data.inquiries || [];
+        state.clients = data.clients || [];
+        state.invoices = data.invoices || [];
+        renderAll();
+        showToast("Synced with Google Sheet");
+      } catch (err) {
+        showToast("Sync failed: " + err.message);
+      }
+    }
+
+    function renderAll() {
+      const totalCollected = state.clients.reduce((sum, c) => sum + Number(c.advance_paid || 0), 0);
+      const totalDue = state.clients.reduce((sum, c) => sum + Number(c.due_amount || 0), 0);
+      document.getElementById("kpiCollected").textContent = fmtINR(totalCollected);
+      document.getElementById("kpiDue").textContent = fmtINR(totalDue);
+      document.getElementById("kpiClients").textContent = state.clients.length;
+      document.getElementById("kpiInquiries").textContent = state.inquiries.length;
+
+      renderClients();
+      renderInquiries();
+      renderInvoices();
+    }
+
+    function renderClients() {
+      const el = document.getElementById("clientsList");
+      if (!state.clients.length) {
+        el.innerHTML = `<div class="card" style="color:var(--muted);">Abhi koi client add nahi hai.</div>`;
+        return;
+      }
+      el.innerHTML = state.clients.slice().reverse().map(c => {
+        const isPaid = String(c.status).toLowerCase() === "paid";
+        const phoneClean = String(c.phone || "").replace(/\D/g, "");
+        const waPhone = phoneClean.length === 10 ? "91" + phoneClean : phoneClean;
+        const reminderMsg = encodeURIComponent(
+          `Hello ${c.name}, KinachiTech se payment reminder: aapka ${c.business || "project"} ke liye ${fmtINR(c.due_amount)} balance due hai.`
+        );
+        return `
+          <div class="item">
+            <div class="item-top">
+              <div>
+                <strong>${esc(c.name)}</strong>
+                <div style="font-size:0.8rem; color:var(--muted);">${esc(c.business || "")} • ${esc(c.client_id || "")}</div>
+              </div>
+              <span class="badge ${isPaid ? "paid" : "pending"}">${isPaid ? "Paid" : "Pending"}</span>
+            </div>
+            <div class="meta">
+              <span>Total: <b>${fmtINR(c.total_amount)}</b></span>
+              <span>Advance: <b style="color:var(--green);">${fmtINR(c.advance_paid)}</b></span>
+              <span>Due: <b style="color:var(--red);">${fmtINR(c.due_amount)}</b></span>
+              ${c.invoice_no ? `<span>Invoice: <b>${esc(c.invoice_no)}</b></span>` : ""}
+            </div>
+            <div class="actions">
+              ${!isPaid ? `<button class="btn btn-green btn-sm" onclick="markPaid('${esc(c.client_id)}', this)">✓ Paid & Send Invoice</button>` : ""}
+              ${waPhone ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPhone}?text=${reminderMsg}">WhatsApp Reminder</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInquiries() {
+      const el = document.getElementById("inquiriesList");
+      if (!state.inquiries.length) {
+        el.innerHTML = `<div class="card" style="color:var(--muted);">Koi inquiry nahi mili.</div>`;
+        return;
+      }
+      el.innerHTML = state.inquiries.slice().reverse().map((q, idx) => {
+        const phoneClean = String(q.phone || "").replace(/\D/g, "");
+        const waPhone = phoneClean.length === 10 ? "91" + phoneClean : phoneClean;
+        return `
+          <div class="item">
+            <div class="item-top">
+              <div><strong>${esc(q.name)}</strong> <span style="font-size:0.82rem; color:var(--muted);">• ${esc(q.business || "")}</span></div>
+              <span class="badge new">${esc(q.status || "New")}</span>
+            </div>
+            <div class="meta">
+              <span>📞 ${esc(q.phone || "—")}</span>
+              <span>✉️ ${esc(q.email || "—")}</span>
+            </div>
+            ${q.message ? `<p style="font-size:0.88rem; margin-bottom:10px;">${esc(q.message)}</p>` : ""}
+            <div class="actions">
+              ${waPhone ? `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPhone}?text=${encodeURIComponent("Hello " + (q.name || "") + ", KinachiTech se baat kar rahe hain aapki inquiry ke regarding.")}">WhatsApp Reply</a>` : ""}
+              <button class="btn btn-primary btn-sm" onclick="prefillClientFromInquiry(${state.inquiries.length - 1 - idx})">Convert to Client</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInvoices() {
+      const el = document.getElementById("invoicesList");
+      if (!state.invoices.length) {
+        el.innerHTML = `<div class="card" style="color:var(--muted);">Abhi koi invoice generate nahi hua.</div>`;
+        return;
+      }
+      el.innerHTML = state.invoices.slice().reverse().map(inv => `
+        <div class="item">
+          <div class="item-top">
+            <div><strong>${esc(inv.invoice_no)}</strong> — ${esc(inv.client_name)}</div>
+            <span class="badge paid">${esc(inv.status || "Sent")}</span>
+          </div>
+          <div class="meta">
+            <span>Amount: <b>${fmtINR(inv.amount)}</b></span>
+            <span>Email: ${esc(inv.email || "—")}</span>
+          </div>
+          ${inv.pdf_url ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="${esc(inv.pdf_url)}">Open PDF Invoice</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function prefillClientFromInquiry(index) {
+      const q = state.inquiries[index];
+      if (!q) return;
+      document.getElementById("cName").value = q.name || "";
+      document.getElementById("cPhone").value = q.phone || "";
+      document.getElementById("cEmail").value = q.email || "";
+      document.getElementById("cNotes").value = q.message || "";
+      switchTab("clients");
+      showToast("Form filled from inquiry");
+    }
+
+    async function addClient(e) {
+      e.preventDefault();
+      const payload = {
+        type: "add_client",
+        adminEmail,
+        name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        business: document.getElementById("cBiz").value,
+        plan: "Standard",
+        total_amount: Number(document.getElementById("cTotal").value || 0),
+        advance_paid: Number(document.getElementById("cAdvance").value || 0),
+        notes: document.getElementById("cNotes").value.trim()
+      };
+      await fetch(API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      e.target.reset();
+      showToast("Client saved! Syncing...");
+      setTimeout(loadAllData, 1400);
+    }
+
+    async function markPaid(clientId, btn) {
+      if (!confirm("Mark this client as PAID and send PDF invoice via email?")) return;
+      btn.disabled = true;
+      btn.textContent = "Generating PDF...";
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ type: "mark_paid_and_invoice", adminEmail, client_id: clientId })
+        });
+        showToast("Paid marked & invoice triggered!");
+        setTimeout(loadAllData, 2200);
+      } catch (err) {
+        showToast("Error: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "✓ Paid & Send Invoice";
+      }
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
