@@ -1589,7 +1589,7 @@
 
       if (!expectedCaptchaCode || userCode !== expectedCaptchaCode) {
         st.className = "auth-status err";
-        st.textContent = "Galat captcha! Exact bade-chhote letters (case-sensitive) daalein.";
+        st.textContent = "Incorrect captcha. Please enter the exact case-sensitive characters.";
         drawImageCaptcha();
         document.getElementById("captchaAnswer").value = "";
         return;
