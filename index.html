@@ -1030,7 +1030,7 @@
     </div>
   </div>
 
-  <!-- IMAGE CAPTCHA MODAL (CANVAS DISTORTED CODE) -->
+  <!-- IMAGE CAPTCHA MODAL (STRICT CASE-SENSITIVE CANVAS) -->
   <div class="preview-backdrop" id="captchaModal" onclick="if(event.target === this) closeCaptchaModal()">
     <div class="auth-modal-card">
       <button type="button" class="auth-modal-close" onclick="closeCaptchaModal()" aria-label="Close">&times;</button>
@@ -1038,13 +1038,13 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
       <h3>Image Bot Check</h3>
-      <p>Type the distorted characters shown in the image below.</p>
+      <p>Type the exact characters shown below (case-sensitive).</p>
       <form class="auth-form" onsubmit="verifyCaptchaAndSend(event)">
         <div class="captcha-box">
           <canvas id="captchaCanvas" class="captcha-canvas" width="240" height="54"></canvas>
           <button type="button" class="captcha-refresh" onclick="drawImageCaptcha()">↻ New</button>
         </div>
-        <input id="captchaAnswer" class="input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter captcha text" />
+        <input id="captchaAnswer" class="input" type="text" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Exact text (e.g. aB3dEf)" />
         <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Confirm &amp; Send Inquiry</button>
       </form>
       <div id="captchaStatus" class="auth-status"></div>
@@ -1509,12 +1509,12 @@
       return !blocked.has(digits);
     }
 
-    /* ===== REAL IMAGE CAPTCHA (CANVAS) ===== */
+    /* ===== REAL IMAGE CAPTCHA (MIXED CASE + STRICT MATCH) ===== */
     window.drawImageCaptcha = function() {
       const canvas = document.getElementById("captchaCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
       let code = "";
       for (let i = 0; i < 6; i++) {
         code += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -1551,13 +1551,13 @@
       // Distorted characters
       for (let i = 0; i < code.length; i++) {
         const ch = code.charAt(i);
-        const x = 24 + i * 33 + (Math.random() * 6 - 3);
+        const x = 22 + i * 33 + (Math.random() * 5 - 2.5);
         const y = 34 + (Math.random() * 8 - 4);
         const angle = (Math.random() * 0.44 - 0.22);
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
-        ctx.font = `800 ${24 + Math.floor(Math.random() * 5)}px Inter, sans-serif`;
+        ctx.font = `800 ${24 + Math.floor(Math.random() * 4)}px Inter, sans-serif`;
         ctx.fillStyle = i % 2 === 0 ? "#0b1f3a" : "#1d4ed8";
         ctx.fillText(ch, 0, 0);
         ctx.restore();
@@ -1584,12 +1584,12 @@
 
     window.verifyCaptchaAndSend = function(e) {
       e.preventDefault();
-      const userCode = document.getElementById("captchaAnswer").value.trim().toUpperCase();
+      const userCode = document.getElementById("captchaAnswer").value.trim();
       const st = document.getElementById("captchaStatus");
 
       if (!expectedCaptchaCode || userCode !== expectedCaptchaCode) {
         st.className = "auth-status err";
-        st.textContent = "Incorrect image captcha. A new image has been generated.";
+        st.textContent = "Galat captcha! Exact bade-chhote letters (case-sensitive) daalein.";
         drawImageCaptcha();
         document.getElementById("captchaAnswer").value = "";
         return;
