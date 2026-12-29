@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://kinachitech.netlify.app/sitemap.xml
+
+Sitemap: https://kinachitech.in/sitemap.xml
