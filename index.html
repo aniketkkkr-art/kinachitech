@@ -77,21 +77,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+
   <style>
     :root {
       --navy: #0b1f3a;
       --navy-muted: #475569;
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
+      --sky: #0ea5e9;
       --surface: #f8fafc;
       --white: #ffffff;
       --border: #e2e8f0;
       --green: #059669;
       --green-bg: #ecfdf5;
-      --radius: 14px;
+      --radius: 16px;
       --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.04);
-      --shadow-sm: 0 6px 20px rgba(11, 31, 58, 0.06);
-      --shadow-md: 0 18px 40px rgba(11, 31, 58, 0.10);
+      --shadow-sm: 0 8px 24px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 20px 44px rgba(11, 31, 58, 0.11);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -136,18 +139,40 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* Subtle professional scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
     }
 
     .nav {
@@ -170,7 +195,12 @@
       height: 38px;
       border-radius: 11px;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.04);
     }
 
     .brand-name {
@@ -188,14 +218,36 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       font-size: 0.92rem;
       font-weight: 500;
       color: var(--navy-muted);
     }
 
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--blue);
+      transition: width 0.25s var(--ease);
+    }
+
     .nav-links a:hover {
       color: var(--navy);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .nav-actions {
@@ -211,23 +263,24 @@
       justify-content: center;
       gap: 8px;
       padding: 11px 20px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
     }
 
     .btn-primary {
-      background: var(--blue);
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
       color: var(--white);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
-      background: var(--blue-dark);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
     }
 
     .btn-outline {
@@ -239,6 +292,7 @@
     .btn-outline:hover {
       border-color: #cbd5e1;
       background: var(--surface);
+      transform: translateY(-1px);
     }
 
     .btn-sm {
@@ -309,21 +363,28 @@
       border-bottom: 1px solid #f1f5f9;
     }
 
+    /* Balanced 2-column Hero so right side never feels empty */
     .hero {
-      padding: 76px 0 68px;
-      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.08), transparent 45%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      padding: 72px 0 68px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.11), transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.07), transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-inner {
-      max-width: 780px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 36px;
+      align-items: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: #eff6ff;
       color: var(--blue);
@@ -333,32 +394,46 @@
       border: 1px solid #dbeafe;
     }
 
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
     .hero h1 {
-      font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+      font-size: clamp(2.2rem, 4.4vw, 3.25rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
+      letter-spacing: -0.032em;
+      line-height: 1.1;
       margin-bottom: 18px;
     }
 
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: var(--navy-muted);
-      max-width: 650px;
-      margin-bottom: 28px;
+      max-width: 600px;
+      margin-bottom: 26px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
       font-size: 0.88rem;
       color: var(--navy-muted);
       font-weight: 500;
@@ -367,15 +442,109 @@
     .hero-meta span {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .hero-meta svg {
       color: var(--green);
       flex-shrink: 0;
     }
+
+    .hero-showcase {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      animation: floatSoft 6s ease-in-out infinite;
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+    }
+
+    .showcase-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .showcase-live i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    .showcase-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .showcase-kpi {
+      background: var(--surface);
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .showcase-kpi small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--navy-muted);
+      font-weight: 600;
+    }
+
+    .showcase-kpi b {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .showcase-modules {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .showcase-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .showcase-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--blue);
+      font-weight: 700;
+    }
     .section {
-      padding: 78px 0;
+      padding: 80px 0;
     }
 
     .section-soft {
@@ -385,15 +554,15 @@
     }
 
     .section-header {
-      max-width: 650px;
+      max-width: 660px;
       margin-bottom: 44px;
     }
 
     .section-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--blue);
       margin-bottom: 8px;
       display: block;
@@ -403,7 +572,7 @@
       font-size: clamp(1.75rem, 3vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
       margin-bottom: 10px;
     }
 
@@ -432,12 +601,13 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-xs);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
     .product-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
     }
 
     .product-top {
@@ -519,12 +689,18 @@
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: var(--shadow-xs);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
     }
 
     .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: #eff6ff;
       color: var(--blue);
       display: grid;
@@ -583,6 +759,7 @@
       font-weight: 600;
       background: #f0fdf4;
     }
+
     .about-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.95fr;
@@ -628,7 +805,7 @@
 
     .mv-box strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--blue);
@@ -678,9 +855,14 @@
     .pillar-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
       box-shadow: var(--shadow-xs);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
     }
 
     .pillar-num {
@@ -705,18 +887,31 @@
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      background: var(--navy);
+      gap: 20px;
+      background: linear-gradient(135deg, #0b1f3a 0%, #132e54 100%);
       color: var(--white);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: 18px;
+      padding: 26px 28px;
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-stat {
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .trust-stat:last-child {
+      border-right: none;
+      padding-right: 0;
     }
 
     .trust-stat b {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: #93c5fd;
+      letter-spacing: -0.02em;
     }
 
     .trust-stat span {
@@ -758,6 +953,12 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .price-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
     }
 
     .price-card.featured {
@@ -935,7 +1136,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s ease;
+      transition: all 0.2s var(--ease);
       box-shadow: var(--shadow-xs);
     }
 
@@ -1074,37 +1275,46 @@
     }
 
     footer {
-      background: var(--surface);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border-top: 1px solid var(--border);
-      padding: 48px 0 28px;
+      padding: 52px 0 28px;
     }
 
     .foot-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 32px;
-      margin-bottom: 32px;
+      grid-template-columns: 1.45fr 0.95fr 1.25fr;
+      gap: 36px;
+      margin-bottom: 34px;
     }
 
     footer h4 {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy-muted);
+      letter-spacing: 0.08em;
+      color: var(--navy);
       margin-bottom: 14px;
+      font-weight: 700;
     }
 
     footer ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 0.92rem;
+      gap: 10px;
+      font-size: 0.9rem;
       color: var(--navy-muted);
     }
 
+    footer ul a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
     footer ul a:hover {
-      color: var(--navy);
+      color: var(--blue);
+      transform: translateX(2px);
     }
 
     .foot-bottom {
@@ -1864,7 +2074,15 @@
       color: #fff;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-showcase {
+        animation: none;
+      }
+
       .nav-links {
         display: none;
       }
@@ -1884,18 +2102,46 @@
         grid-template-columns: 1fr;
       }
 
+      .trust-stat {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 12px;
+        padding-right: 0;
+      }
+
+      .trust-stat:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
       .mv-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 560px) {
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
       .nav-actions .btn-primary {
         display: none;
       }
 
       .card-actions {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .hero-showcase,
+      .eyebrow-dot,
+      .showcase-live i {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1952,32 +2198,65 @@
   </header>
 
   <section class="hero" id="top">
-    <div class="container hero-inner">
-      <div class="eyebrow">Custom Management Web Apps &amp; Business Portals</div>
-      <h1>Smart Software for Business Operations</h1>
-      <p>Fast, mobile-first management apps for libraries, dance academies, gyms, and local businesses—running directly on your own Google Sheets and Google Drive so you always own 100% of your data.</p>
-      <div class="hero-cta">
-        <a href="#products" class="btn btn-primary">Explore Products &amp; Previews</a>
-        <a href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20request%20a%20free%20demo%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Custom Management Web Apps &amp; Business Portals</div>
+        <h1>Smart Software for <span>Business Operations</span></h1>
+        <p>Fast, mobile-first management apps for libraries, dance academies, gyms, and local businesses—running directly on your own Google Sheets and Google Drive so you always own 100% of your data.</p>
+        <div class="hero-cta">
+          <a href="#products" class="btn btn-primary">Explore Products &amp; Previews</a>
+          <a href="https://wa.me/919189363717?text=Hello%20KinachiTech%2C%20I%20would%20like%20to%20request%20a%20free%20demo%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>Starts at ₹6,999+ One-Time</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>100% Google Drive Ownership</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>3 Months Free Support</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>₹3,600+/yr Optional Care</span>
+        </div>
       </div>
-      <div class="hero-meta">
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>Starts at ₹6,999+ One-Time</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>100% Google Drive Ownership</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>3 Months Free Support</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" /></svg>₹3,600+/yr Optional Care</span>
-      </div>
+
+      <aside class="hero-showcase" aria-label="KinachiTech Workspace Preview">
+        <div class="showcase-top">
+          <strong>Workspace Architecture</strong>
+          <span class="showcase-live"><i></i>Sheets Synced</span>
+        </div>
+        <div class="showcase-kpis">
+          <div class="showcase-kpi">
+            <small>DATA OWNERSHIP</small>
+            <b>100% Drive</b>
+          </div>
+          <div class="showcase-kpi">
+            <small>HANDOVER SLA</small>
+            <b>7–10 Days</b>
+          </div>
+        </div>
+        <div class="showcase-modules">
+          <div class="showcase-item">
+            <span>Library Seat &amp; Fee Engine</span>
+            <span class="showcase-tag">Live Demo</span>
+          </div>
+          <div class="showcase-item">
+            <span>Dance Batch &amp; Attendance</span>
+            <span class="showcase-tag">Live Demo</span>
+          </div>
+          <div class="showcase-item">
+            <span>1-Tap WhatsApp Reminders</span>
+            <span class="showcase-tag">PIN Secured</span>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
   <section class="section" id="products">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Products</span>
         <h2>Management Software Built for Daily Operations</h2>
         <p>Preview mobile screens interactively or launch the live demos to test every feature firsthand. Note: Sample records are shown in demos for preview only.</p>
       </div>
       <div class="grid-2">
-        <article class="product-card">
+        <article class="product-card reveal">
           <div class="product-top"><span class="product-tag">Library Management</span><span class="screen-count">4 Mobile Screens</span></div>
           <h3>Library Management App</h3>
           <p>Track seat occupancy, shift admissions, 30-day fee validity, monthly revenue, and PIN-protected renewals in seconds.</p>
@@ -1992,7 +2271,7 @@
             <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='library'; }, 'Sign in to open the live Library demo.')">Open Live Demo</button>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card reveal">
           <div class="product-top"><span class="product-tag">Dance Academy</span><span class="screen-count">4 Mobile Screens</span></div>
           <h3>Dance Class Management App</h3>
           <p>Manage student profiles with photos, batch-wise attendance, expiring fees, trial enquiries, and UPI/Cash collections.</p>
@@ -2007,7 +2286,7 @@
             <button type="button" class="btn btn-primary" onclick="requireAuth(() => { window.location.href='dance'; }, 'Sign in to open the live Dance demo.')">Open Live Demo</button>
           </div>
         </article>
-        <article class="product-card">
+        <article class="product-card reveal">
           <div class="product-top"><span class="product-tag soon">Gym Management</span><span class="screen-count">Coming Soon</span></div>
           <h3>Gym Management App</h3>
           <p>Built for fitness centers needing membership plans, renewal alerts, attendance logs, and monthly collection tracking.</p>
@@ -2019,7 +2298,7 @@
           </ul>
           <div class="card-actions single"><a href="#contact" class="btn btn-outline">Request Early Access</a></div>
         </article>
-        <article class="product-card">
+        <article class="product-card reveal">
           <div class="product-top"><span class="product-tag">Custom Build</span><span class="screen-count">Tailored Workflow</span></div>
           <h3>Custom Business Software</h3>
           <p>Need a dedicated portal for your coaching center, hostel, clinic, or local shop? We build around your exact workflow.</p>
@@ -2037,29 +2316,29 @@
 
   <section class="section section-soft" id="why-us">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Why KinachiTech</span>
         <h2>Built for Ownership, Security &amp; Speed</h2>
         <p>Practical software designed for real business operations—with zero vendor lock-in.</p>
       </div>
       <div class="grid-3">
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div>
           <h3>100% Data Ownership &amp; Backup</h3>
           <p>Every record lives directly in your own Google Sheets and Google Drive. You keep full access, version history, and CSV export control at all times.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg></div>
           <h3>One-Time Setup + Optional Care</h3>
           <p>Pay once for your setup with 3 months of free initial support after handover. From Year 2, optional annual care starts at ₹3,600+/yr.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /></svg></div>
           <h3>Mobile &amp; Desktop Ready</h3>
           <p>Works smoothly on Android, iPhone, tablets, and laptops—no heavy downloads or expensive computer upgrades required.</p>
         </div>
       </div>
-      <div class="compare-wrap">
+      <div class="compare-wrap reveal">
         <table class="compare-table">
           <thead>
             <tr><th>Feature</th><th>Paper Registers</th><th>Generic Monthly Apps</th><th>KinachiTech</th></tr>
@@ -2077,34 +2356,60 @@
   </section>
   <section class="section" id="about">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">About Us</span>
         <h2>Empowering Local Businesses with Ownership-First Software</h2>
         <p>Independent software studio built on transparency, data control, and direct founder-led support.</p>
       </div>
-      <div class="about-grid">
+      <div class="about-grid reveal">
         <div class="about-card">
           <h3>Who We Are</h3>
           <p>Founded by <strong>Aniket Kumar</strong> in <strong>Daltonganj, Palamu, Jharkhand</strong>, <strong>KinachiTech</strong> is an independent software studio focused on building fast, reliable, and easy-to-use management web applications for growing local businesses across India.</p>
           <p>Every solution is mobile-first, tailored to your real workflow, and built around one core promise: <strong>your business data should always remain 100% yours.</strong></p>
           <div class="mv-grid">
-            <div class="mv-box"><strong>Our Mission</strong><span>To digitize local Indian businesses with clean, custom-built web software that saves hours of manual tracking and improves fee collections.</span></div>
-            <div class="mv-box"><strong>Our Vision</strong><span>To become the most trusted technology partner for independent business owners who value data ownership and direct support.</span></div>
+            <div class="mv-box">
+              <strong>Our Mission</strong>
+              <span>To digitize local Indian businesses with clean, custom-built web software that saves hours of manual tracking and improves fee collections.</span>
+            </div>
+            <div class="mv-box">
+              <strong>Our Vision</strong>
+              <span>To become the most trusted technology partner for independent business owners who value data ownership and direct support.</span>
+            </div>
           </div>
         </div>
         <div class="founder-card">
           <h3>Founder's Note</h3>
           <blockquote class="founder-quote">"My goal is to give every library, academy, and local brand clean, custom-built software they can actually own—backed by honest pricing and direct support."</blockquote>
-          <div class="founder-meta"><strong>Aniket Kumar</strong>Founder &amp; Developer, KinachiTech<br />Daltonganj, Palamu, Jharkhand – 822101</div>
+          <div class="founder-meta">
+            <strong>Aniket Kumar</strong>
+            Founder &amp; Developer, KinachiTech<br />
+            Daltonganj, Palamu, Jharkhand – 822101
+          </div>
         </div>
       </div>
-      <div class="pillars-grid">
-        <div class="pillar-card"><div class="pillar-num">PILLAR 01</div><h4>100% Google Drive Ownership</h4><p>Your records run directly on your own Google Sheets and Google Drive.</p></div>
-        <div class="pillar-card"><div class="pillar-num">PILLAR 02</div><h4>Transparent Pricing</h4><p>One-time setup with 3 months free support and optional ₹3,600+/yr care.</p></div>
-        <div class="pillar-card"><div class="pillar-num">PILLAR 03</div><h4>Security &amp; Controlled Access</h4><p>Google Sign-In, verified email login, and 3-digit PIN protection.</p></div>
-        <div class="pillar-card"><div class="pillar-num">PILLAR 04</div><h4>Real-World Workflows</h4><p>Seat occupancy, batch-wise attendance, and 1-tap WhatsApp reminders.</p></div>
+      <div class="pillars-grid reveal">
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 01</div>
+          <h4>100% Google Drive Ownership</h4>
+          <p>Your records run directly on your own Google Sheets and Google Drive.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 02</div>
+          <h4>Transparent Pricing</h4>
+          <p>One-time setup with 3 months free support and optional ₹3,600+/yr care.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 03</div>
+          <h4>Security &amp; Controlled Access</h4>
+          <p>Google Sign-In, verified email login, and 3-digit PIN protection.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 04</div>
+          <h4>Real-World Workflows</h4>
+          <p>Seat occupancy, batch-wise attendance, and 1-tap WhatsApp reminders.</p>
+        </div>
       </div>
-      <div class="trust-strip">
+      <div class="trust-strip reveal">
         <div class="trust-stat"><b>100%</b><span>Client Data Ownership</span></div>
         <div class="trust-stat"><b>7–10 Days</b><span>Business Days Delivery</span></div>
         <div class="trust-stat"><b>3 Months</b><span>Free Initial Support</span></div>
@@ -2115,27 +2420,39 @@
 
   <section class="section section-soft" id="process">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">How It Works</span>
         <h2>Simple Three-Step Deployment</h2>
         <p>From first demo to live handover in <strong>7–10 business days</strong> after approval.</p>
       </div>
-      <div class="grid-3">
-        <div class="step-card"><div class="step-num">STEP 01 • DAY 1</div><h3>View Demo &amp; Share Details</h3><p>Test our live demo and share your business name, fee plans, shifts, or custom workflow.</p></div>
-        <div class="step-card"><div class="step-num">STEP 02 • 7–10 BUSINESS DAYS</div><h3>Custom Build &amp; Sheet Setup</h3><p>We configure your branded app, connect your Google Sheet &amp; Drive, and verify every workflow.</p></div>
-        <div class="step-card"><div class="step-num">STEP 03 • HANDOVER</div><h3>Live Launch &amp; 3 Months Support</h3><p>Receive your live app with admin PIN control plus 3 months of free initial support.</p></div>
+      <div class="grid-3 reveal">
+        <div class="step-card">
+          <div class="step-num">STEP 01 • DAY 1</div>
+          <h3>View Demo &amp; Share Details</h3>
+          <p>Test our live demo and share your business name, fee plans, shifts, or custom workflow.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02 • 7–10 BUSINESS DAYS</div>
+          <h3>Custom Build &amp; Sheet Setup</h3>
+          <p>We configure your branded app, connect your Google Sheet &amp; Drive, and verify every workflow.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03 • HANDOVER</div>
+          <h3>Live Launch &amp; 3 Months Support</h3>
+          <p>Receive your live app with admin PIN control plus 3 months of free initial support.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="pricing">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Pricing</span>
         <h2>Transparent One-Time Pricing</h2>
         <p>Clear upfront setup cost with <strong>3 months free initial support</strong> and optional <strong>₹3,600+/yr</strong> annual care.</p>
       </div>
-      <div class="grid-3">
+      <div class="grid-3 reveal">
         <div class="price-card featured">
           <span class="price-badge">Most Popular</span>
           <h3>Starter Management App</h3>
@@ -2177,22 +2494,22 @@
           <a href="#contact" class="btn btn-outline" style="width:100%;">Discuss Project</a>
         </div>
       </div>
-      <div class="maintenance-grid">
+      <div class="maintenance-grid reveal">
         <div class="maintenance-item"><strong>Delivery Timeline</strong>Final app handover takes 7–10 business days after demo approval.</div>
         <div class="maintenance-item"><strong>No Hidden Charges</strong>Logo, business name, and fee plans are included in standard scope.</div>
         <div class="maintenance-item"><strong>Optional Annual Care (₹3,600+/yr)</strong>Priority WhatsApp support, minor updates, and Sheet/Script checks.</div>
       </div>
-      <div class="pricing-footnote">Works on Android • iPhone • Tablet • Laptop | Optional Play Store publishing uses your own developer account ($25 one-time Google fee).</div>
+      <div class="pricing-footnote reveal">Works on Android • iPhone • Tablet • Laptop | Optional Play Store publishing uses your own developer account ($25 one-time Google fee).</div>
     </div>
   </section>
   <section class="section section-soft" id="faq">
     <div class="container">
-      <div class="section-header" style="margin-bottom:32px;">
+      <div class="section-header reveal" style="margin-bottom:32px;">
         <span class="section-label">FAQ</span>
         <h2>Frequently Asked Questions</h2>
         <p>Quick answers about data ownership, delivery time, support, and setup.</p>
       </div>
-      <div class="faq-list">
+      <div class="faq-list reveal">
         <details class="faq-item" open>
           <summary>Where is my student, member, or payment data stored?</summary>
           <div class="faq-answer">Directly in your own Google Sheets and Google Drive. You keep full ownership, exportability, and backup control at all times.</div>
@@ -2215,12 +2532,12 @@
 
   <section class="section" id="contact">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Contact</span>
         <h2>Request a Demo or Custom Quote</h2>
         <p>WhatsApp &amp; email inquiries answered within 24 hours (Mon–Sat).</p>
       </div>
-      <div class="contact-grid">
+      <div class="contact-grid reveal">
         <div class="contact-info">
           <h3>Get in Touch</h3>
           <p>Reach out directly for live demo links, pricing details, or custom project discussions.</p>
@@ -2543,6 +2860,28 @@
     let authMode = "login";
     let gisInitialized = false;
     let expectedCaptchaCode = "";
+
+    /* Subtle Scroll Reveal Animation */
+    (function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!els.length) return;
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      els.forEach((el) => io.observe(el));
+    })();
 
     document.addEventListener("contextmenu", (e) => {
       if (e.target.closest("input, textarea, select")) return;
