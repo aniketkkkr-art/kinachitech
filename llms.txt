@@ -1,0 +1,41 @@
+# KinachiTech
+
+> KinachiTech is an independent software studio founded by Aniket Kumar in Daltonganj, Palamu, Jharkhand, India. It builds custom, mobile-first management web applications and business websites with 100% client data ownership on Google Sheets and Google Drive.
+
+## About & Contact
+- Business Name: KinachiTech
+- Founder & Developer: Aniket Kumar
+- Location: Daltonganj, Palamu, Jharkhand - 822101, India
+- Website: https://kinachitech.in/
+- Email: kinachitech@gmail.com
+- WhatsApp / Phone: +91 91893 63717
+- Instagram: https://www.instagram.com/kinachitech
+- Facebook: https://www.facebook.com/kinachitech
+- YouTube: https://www.youtube.com/@kinachitech
+
+## Core Architecture & Policies
+- Data Ownership: 100% stored on the client's own Google Sheets and Google Drive (no vendor lock-in).
+- Security: Google Sign-In, verified email authentication (Firebase), and 3-digit admin PIN protection.
+- Delivery Time: 7-10 business days after demo approval.
+- Initial Support: 3 months free support included with every setup.
+- Optional Annual Care: ₹3,600+/year from Year 2.
+- Support SLA: WhatsApp & email within 24 hours (Mon-Sat).
+
+## Products & Solutions
+- Library Management App: Seat occupancy tracking, shift management, 30-day fee validity, revenue dashboard (Cash/UPI), and 1-tap WhatsApp fee reminders.
+- Dance Class Management App: Student profiles, daily batch attendance, expiring fee alerts, trial enquiry tracking, and revenue reports.
+- Gym Management App: Membership plans, renewals, and attendance tracking.
+- Business Website: Mobile-first corporate website with inquiry form linked to Google Sheets, WhatsApp chat, and SEO schema.
+- Custom Business App: Tailored workflows for coaching centers, hostels, clinics, and local shops.
+
+## Pricing (One-Time Setup)
+- Business Website: ₹5,999 starting
+- Starter Management App (Library / Dance): ₹6,999+
+- Custom Business App: ₹9,999+
+- Optional Annual Care (Year 2 onwards): ₹3,600+/year
+- Optional Google Play Store Publishing: Uses the client's own developer account ($25 one-time Google fee).
+
+## Public Pages
+- Home: https://kinachitech.in/
+- Privacy Policy: https://kinachitech.in/privacy
+- Terms & Conditions: https://kinachitech.in/terms
